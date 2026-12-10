@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.1 — 2026-12-10
+
+- `LICENSE` now holds only the standard MIT text, so GitHub recognises the license. The note on what it covers
+  moved to the "License" section of the README, and the documentation license moved to `docs/LICENSE-DOCS.md`
+  (no change to the licenses themselves).
+
 ## 2.0.0 — 2026-12-10 — localization toolkit
 
 Version 1.0 mapped every text of the game. Version 2.0 adds the way back: from translated `.po` files to a new ROM
@@ -49,7 +55,7 @@ ROM → extraction → .pot → (translation) → .po → checks → rebuilt ROM
 - `docs/KNOWN_ISSUES.md`: limits, each marked confirmed / hypothesis / pending.
 - `docs/TESTING.md`: synthetic tests, round trip, in-game checklist.
 - `QUICKSTART.md`, `ROADMAP.md`, `CONTRIBUTING.md`, `AGENTS.md`, this changelog.
-- `LICENSE` (MIT, code) and `LICENSE-DOCS.md` (CC BY 4.0, documentation and data). The README states what they do
+- `LICENSE` (MIT, code) and `docs/LICENSE-DOCS.md` (CC BY 4.0, documentation and data). The README states what they do
   and do not cover.
 
 ### Changed

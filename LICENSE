@@ -19,10 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----------------------------------------------------------------------------
-Scope: this license covers the source code in `tools/` (including
-`tools/kit/`, `tools/textdoc/`, `tools/mm2rdoc/` and `tools/testes/`).
-Documentation and research data are licensed separately, see LICENSE-DOCS.md.
-Neither license covers Metal Max 2: Reloaded or any of its contents; see the
-"License" section of README.md.

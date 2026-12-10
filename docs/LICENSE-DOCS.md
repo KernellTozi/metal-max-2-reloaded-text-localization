@@ -25,4 +25,4 @@ repository. Credit the effective author of a contribution when it is known (see 
 *Metal Max 2: Reloaded*, its program, text, graphics, fonts, music and every other part of the game are the
 property of KADOKAWA / Enterbrain and their licensors. This license grants no right over them and does not
 permit sharing ROMs, extracted files, the game's text or translations that contain it. See the "License" section
-of README.md.
+of [README.md](../README.md).

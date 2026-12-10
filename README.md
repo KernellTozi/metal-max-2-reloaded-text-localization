@@ -127,8 +127,8 @@ python -X utf8 -B tools/04_codigos_e_medidas.py   # control-code census and size
 
 | Part | License |
 |---|---|
-| Code and tools (`tools/`) | [MIT](LICENSE) |
-| Documentation (`*.md`, `docs/`) and research data (`data/`) | [CC BY 4.0](LICENSE-DOCS.md) |
+| Code and tools (`tools/`, including `tools/kit/`, `tools/textdoc/`, `tools/mm2rdoc/` and `tools/testes/`) | [MIT](LICENSE) |
+| Documentation (`*.md`, `docs/`) and research data (`data/`) | [CC BY 4.0](docs/LICENSE-DOCS.md) |
 
 Copyright (c) 2026 Kernell Tozi and contributors. Credit the effective author of each contribution (see the Git history).
 
