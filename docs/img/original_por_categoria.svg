@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12">
+<rect width="900" height="440" fill="#ffffff"/>
+<text x="20" y="28" font-size="17" font-weight="600" fill="#1f2328">Original text per category (Japanese, characters)</text>
+<rect x="20" y="42" width="12" height="12" fill="#3b6fb6"/><text x="38" y="52" fill="#1f2328">Japanese</text>
+<text x="292" y="85.0" text-anchor="end" dominant-baseline="middle" fill="#1f2328">Dialogue</text>
+<rect x="300" y="74" width="510.0" height="13" fill="#3b6fb6"/>
+<text x="815.0" y="84" fill="#57606a">400,018</text>
+<text x="292" y="115.0" text-anchor="end" dominant-baseline="middle" fill="#1f2328">Descriptions</text>
+<rect x="300" y="104" width="60.8" height="13" fill="#3b6fb6"/>
+<text x="365.8" y="114" fill="#57606a">47,650</text>
+<text x="292" y="145.0" text-anchor="end" dominant-baseline="middle" fill="#1f2328">System and battle messages</text>
+<rect x="300" y="134" width="44.3" height="13" fill="#3b6fb6"/>
+<text x="349.3" y="144" fill="#57606a">34,754</text>
+<text x="292" y="175.0" text-anchor="end" dominant-baseline="middle" fill="#1f2328">Name lists</text>
+<rect x="300" y="164" width="30.4" height="13" fill="#3b6fb6"/>
+<text x="335.4" y="174" fill="#57606a">23,871</text>
+<text x="292" y="205.0" text-anchor="end" dominant-baseline="middle" fill="#1f2328">Script literals (debug)</text>
+<rect x="300" y="194" width="26.2" height="13" fill="#3b6fb6"/>
+<text x="331.2" y="204" fill="#57606a">20,511</text>
+<text x="292" y="235.0" text-anchor="end" dominant-baseline="middle" fill="#1f2328">Executable strings</text>
+<rect x="300" y="224" width="18.1" height="13" fill="#3b6fb6"/>
+<text x="323.1" y="234" fill="#57606a">14,169</text>
+<text x="292" y="265.0" text-anchor="end" dominant-baseline="middle" fill="#1f2328">listas_internas</text>
+<rect x="300" y="254" width="9.0" height="13" fill="#3b6fb6"/>
+<text x="314.0" y="264" fill="#57606a">7,037</text>
+<text x="292" y="295.0" text-anchor="end" dominant-baseline="middle" fill="#1f2328">Staff credits</text>
+<rect x="300" y="284" width="6.2" height="13" fill="#3b6fb6"/>
+<text x="311.2" y="294" fill="#57606a">4,859</text>
+<text x="292" y="325.0" text-anchor="end" dominant-baseline="middle" fill="#1f2328">Speaker names</text>
+<rect x="300" y="314" width="1.5" height="13" fill="#3b6fb6"/>
+<text x="306.5" y="324" fill="#57606a">1,187</text>
+<text x="292" y="355.0" text-anchor="end" dominant-baseline="middle" fill="#1f2328">Plain text files</text>
+<rect x="300" y="344" width="1.0" height="13" fill="#3b6fb6"/>
+<text x="305.5" y="354" fill="#57606a">366</text>
+<text x="292" y="385.0" text-anchor="end" dominant-baseline="middle" fill="#1f2328">Menu labels</text>
+<rect x="300" y="374" width="1.0" height="13" fill="#3b6fb6"/>
+<text x="305.4" y="384" fill="#57606a">348</text>
+<text x="20" y="428" fill="#57606a">Characters of displayed text, control codes removed.</text>
+</svg>

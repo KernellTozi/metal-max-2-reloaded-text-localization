@@ -1,0 +1,110 @@
+{
+ "varredura_candidatos": {
+  "registros": 1487,
+  "max_linhas_pagina": 6,
+  "linhas_pagina_p99": 1,
+  "linhas_pagina_moda": 1,
+  "max_chars_linha": 188,
+  "chars_linha_p99": 125,
+  "chars_linha_moda": 3
+ },
+ "executavel": {
+  "registros": 1839,
+  "max_linhas_pagina": 15,
+  "linhas_pagina_p99": 9,
+  "linhas_pagina_moda": 1,
+  "max_chars_linha": 108,
+  "chars_linha_p99": 22,
+  "chars_linha_moda": 4
+ },
+ "menu_interface": {
+  "registros": 12,
+  "max_linhas_pagina": 2,
+  "linhas_pagina_p99": 2,
+  "linhas_pagina_moda": 2,
+  "max_chars_linha": 15,
+  "chars_linha_p99": 15,
+  "chars_linha_moda": 15
+ },
+ "texto_simples": {
+  "registros": 25,
+  "max_linhas_pagina": 1,
+  "linhas_pagina_p99": 1,
+  "linhas_pagina_moda": 1,
+  "max_chars_linha": 22,
+  "chars_linha_p99": 22,
+  "chars_linha_moda": 16
+ },
+ "scripts": {
+  "registros": 2182,
+  "max_linhas_pagina": 2,
+  "linhas_pagina_p99": 2,
+  "linhas_pagina_moda": 1,
+  "max_chars_linha": 103,
+  "chars_linha_p99": 49,
+  "chars_linha_moda": 3
+ },
+ "mensagens_sistema": {
+  "registros": 2182,
+  "max_linhas_pagina": 24,
+  "linhas_pagina_p99": 11,
+  "linhas_pagina_moda": 1,
+  "max_chars_linha": 39,
+  "chars_linha_p99": 18,
+  "chars_linha_moda": 1
+ },
+ "tabelas": {
+  "registros": 3032,
+  "max_linhas_pagina": 6,
+  "linhas_pagina_p99": 4,
+  "linhas_pagina_moda": 1,
+  "max_chars_linha": 49,
+  "chars_linha_p99": 17,
+  "chars_linha_moda": 7
+ },
+ "descricoes": {
+  "registros": 1908,
+  "max_linhas_pagina": 13,
+  "linhas_pagina_p99": 11,
+  "linhas_pagina_moda": 1,
+  "max_chars_linha": 22,
+  "chars_linha_p99": 18,
+  "chars_linha_moda": 12
+ },
+ "listas_internas": {
+  "registros": 826,
+  "max_linhas_pagina": 1,
+  "linhas_pagina_p99": 1,
+  "linhas_pagina_moda": 1,
+  "max_chars_linha": 14,
+  "chars_linha_p99": 14,
+  "chars_linha_moda": 9
+ },
+ "creditos": {
+  "registros": 450,
+  "max_linhas_pagina": 1,
+  "linhas_pagina_p99": 1,
+  "linhas_pagina_moda": 1,
+  "max_chars_linha": 29,
+  "chars_linha_p99": 24,
+  "chars_linha_moda": 5
+ },
+ "dialogos": {
+  "registros": 19973,
+  "max_linhas_pagina": 21,
+  "linhas_pagina_p99": 3,
+  "linhas_pagina_moda": 3,
+  "max_chars_linha": 44,
+  "chars_linha_p99": 17,
+  "chars_linha_moda": 10
+ },
+ "nomes_falantes": {
+  "registros": 225,
+  "max_linhas_pagina": 1,
+  "linhas_pagina_p99": 1,
+  "linhas_pagina_moda": 1,
+  "max_chars_linha": 9,
+  "chars_linha_p99": 9,
+  "chars_linha_moda": 5
+ }
+}

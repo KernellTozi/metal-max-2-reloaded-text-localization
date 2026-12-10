@@ -1,0 +1,125 @@
+pak	membro	classe	screen
+Menu/pack_data.pak	028_ICON05.TEX	jp_texto	field menu
+Menu/pack_data.pak	039_ICON101.TEX	outro_idioma	status screen
+Menu/pack_data.pak	046_ICON108.TEX	jp_texto	status screen (personality)
+Menu/pack_data.pak	053_ICON11.TEX	jp_texto	item/vehicle menu
+Menu/pack_data.pak	067_ICON136_01.TEX	outro_idioma	elevator panel
+Menu/pack_data.pak	083_ICON157.TEX	jp_texto	gauge
+Menu/pack_data.pak	084_ICON158.TEX	jp_texto	crafting
+Menu/pack_data.pak	085_ICON159.TEX	jp_texto	crafting
+Menu/pack_data.pak	090_ICON167.TEX	jp_texto	vehicle menu
+Menu/pack_data.pak	091_ICON168.TEX	logo	logo
+Menu/pack_data.pak	092_ICON169.TEX	logo	logo
+Menu/pack_data.pak	095_ICON171.TEX	jp_texto	services menu
+Menu/pack_data.pak	096_ICON172.TEX	jp_texto	ranking
+Menu/pack_data.pak	105_ICON20.TEX	jp_texto	battle commands
+Menu/pack_data.pak	107_ICON200_01.TEX	jp_texto	control panel
+Menu/pack_data.pak	118_ICON201_01.TEX	jp_texto	control panel
+Menu/pack_data.pak	119_ICON201_02.TEX	jp_texto	control panel
+Menu/pack_data.pak	128_ICON206.TEX	jp_texto	control panel
+Menu/pack_data.pak	143_ICON230.TEX	jp_texto	control panel
+Menu/pack_data.pak	144_ICON231.TEX	jp_texto	control panel
+Menu/pack_data.pak	145_ICON232.TEX	jp_texto	control panel
+Menu/pack_data.pak	151_ICON25.TEX	jp_texto	equipment
+Menu/pack_data.pak	155_ICON30.TEX	jp_texto	part condition
+Menu/pack_data.pak	164_ICON309.TEX	jp_texto	bonus
+Menu/pack_data.pak	169_ICON32.TEX	jp_texto	weapon types
+Menu/pack_data.pak	170_ICON33.TEX	jp_texto	attributes
+Menu/pack_data.pak	171_ICON34.TEX	jp_texto	equipment categories
+Menu/pack_data.pak	172_ICON36.TEX	jp_texto	part condition
+Menu/pack_data.pak	173_ICON37.TEX	jp_texto	range
+Menu/pack_data.pak	175_ICON40.TEX	jp_texto	bounty hunt (WANTED)
+Menu/pack_data.pak	176_ICON41.TEX	jp_texto	slots
+Menu/pack_data.pak	181_ICON46.TEX	jp_texto	garage
+Menu/pack_data.pak	182_ICON48.TEX	jp_texto	skills
+Menu/pack_data.pak	183_ICON49.TEX	jp_texto	status screen
+Menu/pack_data.pak	185_ICON51.TEX	jp_texto	shop
+Menu/pack_data.pak	191_ICON60.TEX	jp_texto	menu
+Menu/pack_data.pak	195_ICON64.TEX	jp_texto	guide
+Menu/pack_data.pak	200_ICON71.TEX	jp_texto	shop
+Menu/pack_data.pak	205_ICON76.TEX	jp_texto	roulette
+Menu/pack_data.pak	231_ICON94.TEX	jp_texto	garage
+Menu/pack_data.pak	232_ICON95.TEX	jp_texto	rental
+Menu/pack_data.pak	239_ICON98.TEX	jp_texto	status screen
+Menu/pack_data.pak	240_ICON99.TEX	jp_texto	status screen
+Menu/pack_data.pak	277_PIC102.TEX	outro_idioma	panel
+Menu/pack_data.pak	278_PIC103.TEX	outro_idioma	panel
+Menu/pack_data.pak	279_PIC104.TEX	jp_texto	panel (organizer)
+Menu/pack_data.pak	288_PIC112.TEX	jp_texto	tank status
+Menu/pack_data.pak	289_PIC113.TEX	jp_texto	bounty stamp
+Menu/pack_data.pak	295_PIC119.TEX	jp_texto	Download Play
+Menu/pack_data.pak	298_PIC121.TEX	outro_idioma	panel
+Menu/pack_data.pak	299_PIC122.TEX	jp_texto	main console
+Menu/pack_data.pak	310_PIC60.TEX	outro_idioma	poster
+Menu/pack_data.pak	314_PIC82.TEX	logo	boot screen
+Menu/pack_data.pak	315_PIC83.TEX	logo	boot screen
+Menu/pack_data.pak	316_PIC85.TEX	jp_texto	panel
+Menu/pack_data.pak	317_PIC88.TEX	outro_idioma	panel
+Menu/pack_data.pak	318_PIC90.TEX	jp_texto	panel (download)
+Menu/pack_data.pak	319_PIC91.TEX	jp_texto	panel
+Menu/pack_data.pak	322_PIC95.TEX	jp_texto	panel
+Menu/pack_data.pak	323_PIC96.TEX	jp_texto	panel
+Menu/pack_data.pak	324_PIC97.TEX	outro_idioma	panel
+Menu/pack_data.pak	325_PIC98.TEX	jp_texto	roulette
+Menu/pack_data.pak	326_PIC99.TEX	logo	title
+SubMenu/pack_data.pak	001_BASE.NCGR	jp_texto	shop / equipment
+SubMenu/pack_data.pak	003_BASE1.NCGR	jp_texto	hunter names
+SubMenu/pack_data.pak	005_HT_NAME_B0.NCGR	jp_texto	hunter names
+SubMenu/pack_data.pak	007_HT_NAME_B2.NCGR	jp_texto	status screen
+SubMenu/pack_data.pak	012_H_ST_B3.NCGR	jp_texto	shop
+SubMenu/pack_data.pak	054_LOVE_BG0.NCGR	jp_texto	affinity
+SubMenu/pack_data.pak	097_SPR_OBJ.NCGR	jp_texto	classes
+SubMenu/pack_data.pak	128_VENDOR1.NCGR	jp_texto	ranking
+SubMenu/pack_data.pak	131_VENDORKINGAKU.NSCR	jp_texto	ranking
+SubMenu/Town/pack_data.pak	(several)	jp_texto	town map
+SubMenu/Town/pack_data.pak	041_TAKION_SETUMEI.NSCR	jp_texto	Download Play
+SubMenu/Town/pack_data.pak	042_TITLE_D.NCGR	jp_texto	title screen
+SubMenu/Town/pack_data.pak	005_LOGO_CATTLE.NSCR, 006_LOGO_EB.NSCR, 009_LOGO_INC.NSCR, 010_LOGO_KADO.NSCR, 003_LOGO.NCGR, 007_LOGO_INC.NCGR	logo	boot logos
+SubMenu/Town/pack_data.pak	000_CESA_ATTENTION.NSCR	jp_texto	CESA notice
+SubMenu/Town/pack_data.pak	039_TAKION_SETUMEI.NCGR	jp_texto	CESA notice
+EVENT/TXT01/pack_data.pak	000_OP_FONT.NCGR	jp_texto	opening
+EVENT/tex/pack_data.pak	070_EVE01FONT01.TEX	jp_texto	opening
+EVENT/tex/pack_data.pak	071_EVE01FONT02.TEX	jp_texto	opening
+OP/tex/pack_data.pak	003_LO_P03.TEX	logo	title
+OP/tex/pack_data.pak	004_LO_P04.TEX	logo	title
+OP/tex/pack_data.pak	010_OP_TEXT02.TEX	logo	title
+ED/tex/pack_data.pak	006_END01.TEX	jp_texto	ending
+Mini/GEKO/pack_data.pak	000_GEKO_BET.NSCR	jp_texto	frog race
+Mini/GEKO/pack_data.pak	001_GEKO_ODDS.NSCR	jp_texto	frog race
+Mini/GEKO/tex/pack_data.pak	012_GEKO_BACK01.TEX	outro_idioma	frog race
+Mini/GEKO/tex/pack_data.pak	014_GEKO_BACK03.TEX	outro_idioma	frog race
+Mini/GEKO/tex/pack_data.pak	017_GEKO_MSG00.TEX	jp_texto	frog race
+Mini/GEKO/tex/pack_data.pak	019_MM2R_GEKO_GOAL.TEX	outro_idioma	frog race
+Mini/GEKO/tex/pack_data.pak	020_TITLE_01.TEX	jp_texto	frog race (title)
+Mini/GEKO/tex/pack_data.pak	021_TITLE_02.TEX	jp_texto	frog race (title)
+Mini/GEKO/tex/pack_data.pak	022_TITLE_03.TEX	jp_texto	frog race (title)
+Mini/TANK/pack_data.pak	005_SENSHA_BG0.NSCR	jp_texto	tank minigame
+Mini/TANK/pack_data.pak	006_SENSHA_ITEMFONT.NSCR	jp_texto	tank minigame
+Mini/TANK/tex/pack_data.pak	000_BANG_A.TEX	jp_texto	tank minigame (title)
+Mini/TANK/tex/pack_data.pak	021_SENSHA_SCREEN.TEX	jp_texto	tank minigame
+Mini/TANK/tex/pack_data.pak	022_SENSHA_TIMEUP.TEX	outro_idioma	tank minigame
+Mini/SLOT/tex/pack_data.pak	008_SLOT_F01.TEX	outro_idioma	slot machine
+Mini/SLOT/tex/pack_data.pak	010_SLOT_F11.TEX	outro_idioma	slot machine
+Mini/SLOT/tex/pack_data.pak	012_SLOT_F21.TEX	outro_idioma	slot machine
+Mini/SLOT/tex/pack_data.pak	062_SLOT_X01.TEX	jp_texto	slot machine
+Mini/SHARE/tex/pack_data.pak	003_COUNT_04.TEX	outro_idioma	minigames
+Battle/enemy/ez356/tex/pack_data.pak	023_MOJI_01.TEX	jp_texto	boss (roulette)
+SubMap/tex/pack_data.pak	1231_H08R01F01KAN4.TEX	outro_idioma	sign
+SubMap/tex/pack_data.pak	1420_H15F01NEON01.TEX	outro_idioma	neon sign
+SubMap/tex/pack_data.pak	1421_H15F01NEON02.TEX	outro_idioma	neon sign
+SubMap/tex/pack_data.pak	1703_H26B01NUM01.TEX	numeros	floor sign
+SubMap/tex/pack_data.pak	1924_H31KAN01.TEX	jp_texto	sign (salon)
+SubMap/tex/pack_data.pak	2158_HA_WANTEDA.TEX	outro_idioma	poster
+SubMap/tex/pack_data.pak	2161_HOUSE_OBJ01.TEX	outro_idioma	sign
+SubMap/tex/pack_data.pak	2193_IN24_CON.TEX	jp_texto	sign
+SubMap/tex/pack_data.pak	2397_T01R02B01TAT01.TEX	jp_texto	sign (car wash)
+SubMap/tex/pack_data.pak	2643_T03HOU06.TEX	outro_idioma	sign
+SubMap/tex/pack_data.pak	3223_T11R01KAMIB01.TEX	jp_texto	shop icons
+SubMap/tex/pack_data.pak	3224_T11R01KAMIB02.TEX	jp_texto	shop icons
+SubMap/tex/pack_data.pak	3290_T12R01KAMIA01.TEX	jp_texto	shop icon
+SubMap/tex/pack_data.pak	3291_T12R01KAMIA02.TEX	jp_texto	shop icon
+SubMap/tex/pack_data.pak	784_D14F03NUM10N.TEX	numeros	floor sign
+SubMap/tex/pack_data.pak	818_D14MOZI02.TEX	outro_idioma	sign
+SubMap/tex/pack_data.pak	2589_T02R01KAN01.TEX	jp_texto	sign
+World/tex/pack_data.pak	192_KANBAN.TEX	jp_texto	sign (world map)
+pack_data.pak	015_WTD16.NFTR	jp_texto	WANTED poster font

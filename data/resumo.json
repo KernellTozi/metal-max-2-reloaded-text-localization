@@ -1,0 +1,20 @@
+{
+ "arquivos_lidos": 16665,
+ "registros": 34141,
+ "falhas": 0,
+ "arquivos_com_texto_faltando": 0,
+ "por_categoria": {
+  "dialogos": 19973,
+  "tabelas": 3032,
+  "scripts": 2182,
+  "mensagens_sistema": 2182,
+  "descricoes": 1908,
+  "executavel": 1839,
+  "varredura_candidatos": 1487,
+  "listas_internas": 826,
+  "creditos": 450,
+  "nomes_falantes": 225,
+  "texto_simples": 25,
+  "menu_interface": 12
+ }
+}

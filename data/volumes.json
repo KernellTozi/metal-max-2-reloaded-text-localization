@@ -1,0 +1,70 @@
+{
+ "original": {
+  "executavel": {
+   "registros": 1836,
+   "caracteres": 14169,
+   "bytes_utf8": 41441,
+   "restos_origem": 11922
+  },
+  "menu_interface": {
+   "registros": 12,
+   "caracteres": 348,
+   "bytes_utf8": 660,
+   "restos_origem": 144
+  },
+  "texto_simples": {
+   "registros": 25,
+   "caracteres": 366,
+   "bytes_utf8": 466,
+   "restos_origem": 49
+  },
+  "scripts": {
+   "registros": 2182,
+   "caracteres": 20511,
+   "bytes_utf8": 38757,
+   "restos_origem": 8036
+  },
+  "mensagens_sistema": {
+   "registros": 2181,
+   "caracteres": 34754,
+   "bytes_utf8": 103315,
+   "restos_origem": 29276
+  },
+  "tabelas": {
+   "registros": 3032,
+   "caracteres": 23871,
+   "bytes_utf8": 71476,
+   "restos_origem": 20276
+  },
+  "descricoes": {
+   "registros": 1908,
+   "caracteres": 47650,
+   "bytes_utf8": 142858,
+   "restos_origem": 41440
+  },
+  "listas_internas": {
+   "registros": 826,
+   "caracteres": 7037,
+   "bytes_utf8": 7037,
+   "restos_origem": 0
+  },
+  "creditos": {
+   "registros": 449,
+   "caracteres": 4859,
+   "bytes_utf8": 10851,
+   "restos_origem": 1399
+  },
+  "dialogos": {
+   "registros": 19956,
+   "caracteres": 400018,
+   "bytes_utf8": 1198257,
+   "restos_origem": 313568
+  },
+  "nomes_falantes": {
+   "registros": 225,
+   "caracteres": 1187,
+   "bytes_utf8": 3561,
+   "restos_origem": 1109
+  }
+ }
+}
