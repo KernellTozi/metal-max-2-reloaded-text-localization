@@ -23,7 +23,10 @@ def regra(campo: str, regex: str):
 
 
 REGRAS_PADRAO = [
-    (regra('categoria', r'^(listas_internas|scripts_nut|varredura_candidatos)$'), 'interno', 'lista interna, literal de script ou ruído'),
+    (regra('categoria', r'^(listas_internas|varredura_candidatos)$'), 'interno', 'lista interna ou ruído da varredura'),
+    # Literais de script NÃO são internos por padrão (no MM4 eram quase só depuração, mas isso varia por jogo):
+    # o projeto.py do jogo classifica os investigados (depuração, chaves de busca) antes desta regra.
+    (regra('categoria', r'^scripts(_nut)?$'), 'provavel', 'literal de script: confirmar se aparece no jogo'),
     (regra('arquivo', r'(?i)test|debug|dummy'), 'interno', 'arquivo de teste/depuração'),
     (lambda r: bool(_DEBUG.search(r['texto'])), 'interno', 'entrada dummy/debug/reserva'),
 ]

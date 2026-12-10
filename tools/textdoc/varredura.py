@@ -230,3 +230,31 @@ def trechos_com_forma_de_string(b: bytes, sjis: bool = True) -> bytes:
             if all(c == '\n' or ord(c) >= 0x20 for c in t):
                 out += b'\0' + m.group() + b'\0'
     return bytes(out)
+
+
+def regioes_com_forma_de_string(b: bytes, sjis: bool = True):
+    """Como trechos_com_forma_de_string, mas devolve INTERVALOS no arquivo original: [(ini, fim, [codec])].
+    Usado pela auditoria de cobertura por intervalos (passo 12), que precisa dos deslocamentos reais."""
+    out = []
+    i, n = 0, len(b) - len(b) % 2
+    while i < n:
+        j = i
+        while j < n and b[j:j + 2] != b'\0\0':
+            j += 2
+        if j > i:
+            try:
+                t = b[i:j].decode('utf-16le')
+                if all(c == '\n' or (ord(c) >= 0x20 and not 0xD800 <= ord(c) <= 0xDFFF and ord(c) < 0xE000) for c in t):
+                    out.append((i, j, ['utf-16le']))
+            except UnicodeDecodeError:
+                pass
+        i = j + 2
+    if sjis:
+        for m in re.finditer(rb'(?<=\x00)[^\x00]{2,}(?=\x00)', b):
+            try:
+                t = m.group().decode('cp932')
+            except UnicodeDecodeError:
+                continue
+            if all(c == '\n' or ord(c) >= 0x20 for c in t):
+                out.append((m.start(), m.end(), ['cp932']))
+    return out

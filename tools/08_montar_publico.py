@@ -8,12 +8,15 @@
 Ao fim, CONFERE que nenhum arquivo de dados públicos tem caracteres do idioma de origem (lição do MM4: argumentos
 de códigos e observações carregavam japonês sem ninguém perceber).
 Uso: python -X utf8 -B ferramentas/08_montar_publico.py
+Ferramenta do MANTENEDOR (precisa das saídas locais e do projeto privado): no repositório público ela não é
+necessária. Sai com código 1 se achar qualquer conteúdo proibido — nesse caso NÃO publique.
 """
 from pathlib import Path
 import collections
 import hashlib
 import re
 import shutil
+import sys
 from comum import P, SAIDA, RAIZ, FERR
 from textdoc import registros as R
 from textdoc.alfabetos import PERFIS
@@ -101,8 +104,23 @@ def main():
             for rx in proibidas:
                 if rx.search(t):
                     ruins.append(f'{f.relative_to(PUB).as_posix()} ({rx.pattern})')
+    # tipos de arquivo que nunca podem ir para o público (ROM, dados do jogo, traduções, patches, imagens extraídas)
+    tipos_proibidos = {'.nds', '.srl', '.bin', '.pak', '.nftr', '.nut', '.msg', '.nam', '.set', '.arr', '.ncgr',
+                       '.nclr', '.nscr', '.tex', '.po', '.pot', '.mo', '.bps', '.ips', '.xdelta', '.vcdiff', '.png',
+                       '.bmp', '.gif', '.bak', '.tmp'}
+    for f in PUB.rglob('*'):
+        rel = f.relative_to(PUB).as_posix()
+        if f.is_file() and f.suffix.lower() in tipos_proibidos and not rel.startswith('docs/img/'):
+            ruins.append(f'{rel} (tipo de arquivo proibido)')
+        if f.is_file() and f.stat().st_size > 5_000_000:
+            ruins.append(f'{rel} (arquivo grande demais para o repositório)')
     print('mapa:', len(mapa), 'linhas; pacote de texto em', TXT)
-    print('CONFERÊNCIA:', 'ok, nenhum texto do jogo nos dados públicos' if not ruins else f'ATENÇÃO, texto do jogo em: {ruins}')
+    if ruins:
+        print('CONFERÊNCIA FALHOU — não publique. Problemas:')
+        for r in ruins:
+            print('  ', r)
+        sys.exit(1)
+    print('CONFERÊNCIA: ok, nenhum texto do jogo, caminho local ou arquivo proibido no público')
 
 
 if __name__ == '__main__':

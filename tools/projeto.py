@@ -63,6 +63,25 @@ def PARTE_COM_TEXTO(arquivo, dados):
     return None
 
 
+def REGIOES_COM_TEXTO(arquivo, dados):
+    """Passo 12 (auditoria por intervalos): onde, no arquivo ORIGINAL, o formato pode guardar texto.
+    Mesmo critério de PARTE_COM_TEXTO, mas com deslocamentos reais. None = arquivo inteiro."""
+    a = arquivo.lower()
+    if a.endswith('.msg'):
+        import struct
+        out, i = [], 0
+        while i + 8 <= len(dados):
+            tag, tam = struct.unpack_from('<4sI', dados, i)
+            if tag in (b'TEXT', b'NAME'):
+                out.append((i + 8, i + 8 + tam, ['utf-16le']))
+            i += 8 + tam
+        return out
+    if _E_SYS(arquivo):
+        from textdoc.varredura import regioes_com_forma_de_string
+        return regioes_com_forma_de_string(dados)
+    return None
+
+
 # Ordem das categorias nos .pot e nomes em inglês para gráficos e docs
 CATEGORIAS = ['dialogos', 'nomes_falantes', 'mensagens_sistema', 'tabelas', 'descricoes', 'creditos', 'menu_interface', 'executavel',
               'texto_simples', 'scripts', 'varredura_candidatos']
@@ -101,11 +120,41 @@ RUIDO_REVISADO = (
     'pak/xls/npc/T06/pack_data.pak/026_T06_DOCKE_2F.MSG',  # 4 caracteres do texto lido desalinhado; as 3 páginas saíram
 )
 
+# Passo 12: trechos isolados revisados à mão — bytes de código/tabelas lidos como UTF-16 (kanji raros do JIS
+# nível 2, letras ASCII no meio, sem NUL antes). Chave 'origem/arquivo', valor = deslocamento do trecho no arquivo.
+# Alguns trechos (2 a 4 'caracteres' colados antes de duas strings reais) são o fim de uma tabela de ponteiros.
+RUIDO_TRECHOS = {
+    'rom/sys/arm9.bin': (0xa718, 0x6193c, 0x670c4, 0x7dd34, 0xb2f54, 0xb744a, 0x104e52, 0x105d7c, 0x1069ee, 0x107f90,
+                         0x10909a, 0x109718, 0x10f4b0, 0x1109d0, 0x111970, 0x117a6a, 0x117cdc, 0x117eb4, 0x118568,
+                         0x1185bc, 0x118806, 0x118dd2, 0x10907a, 0x11a7c4),
+    'child/rom/sys/arm9.bin': (0x6ff4, 0x506de, 0x526c8, 0x57a70),
+}
+# Strings do executável SEM ponteiro direto que, revisadas, são ruído (não exportar). Deslocamento no arquivo.
+EXE_RUIDO = {'rom/sys/arm9.bin': (0x118B5A, 0x11965E), 'child/rom/sys/arm9.bin': (0x5823A,)}
+# Strings reais SEM ponteiro direto que o filtro automático recusa (kanji raro do JIS nível 2, sem kana).
+EXE_ACEITAR = {'rom/sys/arm9.bin': (0x113482, 0x113522, 0x11466e)}
+
 # Resíduos (passo 6): regras extras do jogo, antes das padrão. (função(registro) -> bool, visibilidade, motivo)
 from textdoc.residuos import regra  # noqa: E402
+import json as _json  # noqa: E402
+
+
+def _info(campo, valor=True):
+    def ler(r):
+        i = r.get('info') or {}
+        return (i if isinstance(i, dict) else _json.loads(i)).get(campo) == valor   # dict (lido) ou texto JSON
+    return ler
+
+
+# Literais de script (.NUT): só o que foi investigado sai como interno; o resto fica 'provavel' (confirmar no jogo).
 REGRAS_RESIDUO = [
-    # (regra('arquivo', r'^debug/'), 'interno', 'menu de depuração'),
-    # (regra('arquivo', r'name_npc'), 'visivel', 'nomes de NPC (rótulo de quem fala)'),
+    (lambda r: r['categoria'] == 'scripts' and _info('chave_nome')(r), 'interno',
+     'chave de busca de NAME_NPC/NAME_TOWN (CRC32 do nome em Shift-JIS): NÃO traduzir no script'),
+    (lambda r: r['categoria'] == 'scripts' and 'samples/' in r['arquivo'], 'interno', 'código-fonte de exemplo do Squirrel'),
+    (lambda r: r['categoria'] == 'scripts' and _info('depuracao')(r), 'interno',
+     'depuração: função Debug/SelectD, print com \\n, arquivo de teste ou ★'),
+    (lambda r: r['categoria'] == 'scripts', 'provavel', 'literal de script fora de função de depuração: confirmar no jogo'),
+    (regra('categoria', r'^texto_simples$'), 'interno', 'nota de desenvolvimento (.TXT/.BAT)'),
 ]
 
 # Fase 6: tabelas sem texto do jogo que também vão para repositorio/data/

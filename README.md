@@ -1,8 +1,14 @@
-# Metal Max 2: Reloaded — complete text documentation (Japanese)
+# Metal Max 2: Reloaded — text documentation and localization toolkit (Japanese)
 
 A technical map of **every piece of text** in *Metal Max 2: Reloaded* (Nintendo DS, Enterbrain / KADOKAWA GAMES, 2011), extracted byte by byte from the original Japanese cartridge, including the Download Play child program stored inside it.
 
-It exists to help fans translate the game into **any language**. Everything the game can show is located here: dialogue, shop window titles, system and battle messages, item, enemy, skill and vehicle names, descriptions, the hunting guide, WANTED information, staff credits, strings inside the executable and its overlays, the DS menu title and the text drawn inside images. Each text has the key that finds it in its file. The docs also cover the file formats, the control codes and the size limits you need to put a translation back.
+It exists to help fans translate the game into **any language**, from the original ROM to a translated ROM and a patch:
+
+```
+ROM → extraction → .pot → (your translation) → .po → checks → rebuilt ROM → .bps / .xdelta patch
+```
+
+ Everything the game can show is located here: dialogue, shop window titles, system and battle messages, item, enemy, skill and vehicle names, descriptions, the hunting guide, WANTED information, staff credits, strings inside the executable and its overlays, the DS menu title and the text drawn inside images. Each text has the key that finds it in its file. The docs also cover the file formats, the control codes and the size limits you need to put a translation back.
 
 > **This repository does not contain the game, and it does not contain the game's text.** It holds documentation, tools and a text map (IDs, addresses, sizes, codes, hashes). The tools regenerate the Japanese text from **your own legally obtained copy**.
 
@@ -12,9 +18,9 @@ It exists to help fans translate the game into **any language**. Everything the 
 
 | Folder | What is in it |
 |---|---|
-| [`docs/`](docs/) | [File formats](docs/FILE_FORMATS.md) · [Control codes](docs/CONTROL_CODES.md) · [Translation guide](docs/TRANSLATION_GUIDE.md) · [Text in images](docs/TEXT_IN_IMAGES.md) · [Sources and hashes](docs/SOURCES.md) · [Data dictionary](docs/DATA_DICTIONARY.md) |
-| [`tools/`](tools/) | Python tools (standard library; Pillow only for the optional contact sheets). They unpack the ROM, redo the whole extraction, export gettext templates and check a translated build for leftovers. |
-| [`data/`](data/) | The data files, all **without the text**: <ul><li>map of all 32,654 texts (file, key, offset, bytes, pages, codes, script label, hash);</li><li>inventory of the 16,665 files;</li><li>coverage proof;</li><li>control-code census;</li><li>size budgets;</li><li>list of images with text.</li></ul> |
+| [`docs/`](docs/) | [File formats](docs/FILE_FORMATS.md) · [Control codes](docs/CONTROL_CODES.md) · [Translation guide](docs/TRANSLATION_GUIDE.md) · [Putting a translation back](docs/REINSERTION.md) · [Known issues](docs/KNOWN_ISSUES.md) · [Testing](docs/TESTING.md) · [Text in images](docs/TEXT_IN_IMAGES.md) · [Sources and hashes](docs/SOURCES.md) · [Data dictionary](docs/DATA_DICTIONARY.md) |
+| [`tools/`](tools/) | Python tools (standard library; Pillow only for the optional contact sheets). They unpack the ROM, redo the whole extraction, export gettext templates, check a translation, rebuild the ROM, make patches and check a translated build for leftovers. Synthetic self-tests in `tools/testes/`. |
+| [`data/`](data/) | The data files, all **without the text**: <ul><li>map of all 32,638 texts (file, key, offset, bytes, pages, codes, script label, hash);</li><li>inventory of the 16,665 files;</li><li>coverage proof;</li><li>control-code census;</li><li>size budgets;</li><li>list of images with text.</li></ul> |
 
 ### What is *not* included, and how to get it
 
@@ -23,7 +29,7 @@ To respect the rights holders, the Japanese text itself is not published. Runnin
 | Not included | What it is | Created by |
 |---|---|---|
 | `saida/textos_origem/todos.tsv` + one TSV per category | Every text, with its key, offset and notes | `tools/02_exportar.py` |
-| `saida/locale/ja_JP/**/*.pot` | gettext templates ready for Poedit/Weblate (611 files, 32,654 entries) | `tools/03_gerar_pot.py` |
+| `saida/locale/ja_JP/**/*.pot` | gettext templates ready for Poedit/Weblate (611 files, 32,638 entries) | `tools/03_gerar_pot.py` |
 | Transcriptions of the images with Japanese | The words drawn in each image | listed in [`data/texturas_com_texto.tsv`](data/texturas_com_texto.tsv); transcribe from the image itself (`tools/09_folhas_de_contato.py` draws contact sheets) |
 
 Every row of [`data/mapa_de_textos.tsv`](data/mapa_de_textos.tsv) carries a `sha1_texto` hash. It is the SHA-1 of the unescaped text, first 12 hex digits, so you can confirm that your export matches ours line by line.
@@ -42,16 +48,16 @@ The tools and data use Portuguese names (`dialogos`, `chave`, `arquivo`…); [do
 | Name lists (items, enemies, skills, vehicles, NPCs, towns…) | 3,032 | 23,871 | 21 `.NAM` + `NAME_NPC.ARR`, `NAME_TOWN.ARR` |
 | Descriptions and hunting guide | 1,908 | 47,650 | `SETUMEI_*.SET`, `SETUMEI_*.NAM`, `GUIDE_*.NAM` |
 | Staff credits | 450 | 4,859 | `STAFF_LIST.ARR` |
-| Executable strings | 1,839 | 14,169 | ARM9 (1,364), 6 ARM9 overlays (83), Download Play child ARM9 (392) |
+| Executable strings | 1,823 | 13,599 | ARM9 (1,330), 6 ARM9 overlays (94), Download Play child ARM9 (399) |
 | DS menu title | 12 | 348 | banner (6 languages × 2 programs) |
 | Script literals (NPC keys, flags, debug) | 2,182 | 20,511 | `Script/**/*.NUT` (Squirrel 3) |
 | Internal map ID list | 826 | 7,037 (ASCII) | `MAP_INFOA.NAM` |
 | Development notes | 25 | 366 | `.TXT`, `.BAT` |
 | Text in images | 90 images with Japanese (+23 with English, 9 logos) | — | [docs/TEXT_IN_IMAGES.md](docs/TEXT_IN_IMAGES.md) |
 
-- **Total:** 32,654 texts in 611 files, out of 16,665 files read: 20 loose NitroFS files and executable parts (header, banner, ARM9, ARM7, overlays), 16,640 members of 899 `pack_data.pak` packages, and the 5 files of the Download Play child.
+- **Total:** 32,638 texts in 611 files, out of 16,665 files read: 20 loose NitroFS files and executable parts (header, banner, ARM9, ARM7, overlays), 16,640 members of 899 `pack_data.pak` packages, and the 5 files of the Download Play child.
 - **Script labels:** the dialogue ID is the CRC32 of an ASCII script label. 8,931 of the 12,478 labels were recovered, so 13,748 of the 19,973 dialogue pages carry the name of the script label that calls them.
-- **Control codes:** 81 distinct forms, 7,135 occurrences.
+- **Control codes:** 81 distinct forms, 7,133 occurrences.
 - **Window:** 99% of dialogue pages have at most 3 lines of 17 full-width characters.
 
 ## How we know nothing was left out
@@ -62,7 +68,8 @@ The tools and data use Portuguese names (`dialogos`, `chave`, `arquivo`…); [do
    - 16,422 files match exactly.
    - 243 files without a reader were reviewed one by one, mostly collision (`.COL`), camera (`.TCP`) and animation (`.ADB`) data. Their fragments are binary data that happens to look like kanji.
 4. A deeper pass (`tools/05_verificacao_profunda.py`) re-scanned the 16,664 files and found 5,790 compressed blocks embedded in other files. It also searched the 11 executables for strings in other encodings. It found nothing new: only text already exported and binary noise.
-5. Text drawn in images has no bytes to find, so all 12,498 images were inspected visually through contact sheets: 12,309 3D textures (`.TEX`) plus the 2D `NCGR`/`NSCR` screens ([docs/TEXT_IN_IMAGES.md](docs/TEXT_IN_IMAGES.md)).
+5. **Coverage by byte ranges** (`tools/12_auditoria_cobertura.py`): character counts alone could match by chance, so every exported record is read back at its offset (32,638 of 32,638 identical), the exported byte ranges are merged, and every Japanese character the raw scan finds outside them must be in a reviewed file or a reviewed span. Result, over the 851 files where the raw scan finds Japanese-looking characters: 610 proven by ranges, 241 binary files reviewed as noise (estimated, by format), 0 unexplained. What is actually **shown** in game (script literals, executable strings without a direct pointer) still depends on playing: see [KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md).
+6. Text drawn in images has no bytes to find, so all 12,498 images were inspected visually through contact sheets: 12,309 3D textures (`.TEX`) plus the 2D `NCGR`/`NSCR` screens ([docs/TEXT_IN_IMAGES.md](docs/TEXT_IN_IMAGES.md)).
 
 ## Quick start
 
@@ -77,7 +84,9 @@ python -X utf8 -B tools/03_gerar_pot.py           # gettext templates -> saida/l
 python -X utf8 -B tools/04_codigos_e_medidas.py   # control-code census and size budgets
 ```
 
-`tools/projeto.py` expects the extracted folders in `extraido/` next to the `tools` folder (the default output of `00_extrair_rom.py`). Then follow the [translation guide](docs/TRANSLATION_GUIDE.md): what to translate first, the `.po` workflow, fonts, how to write each format back, and how to check your build for leftovers.
+`tools/projeto.py` expects the extracted folders in `extraido/` next to the `tools` folder (the default output of `00_extrair_rom.py`). Then follow the [translation guide](docs/TRANSLATION_GUIDE.md) and [REINSERTION.md](docs/REINSERTION.md) to build your translation. The short version is in [QUICKSTART.md](QUICKSTART.md).
+
+**Status:** every step from extraction to patch is implemented and technically validated (synthetic tests and a full round trip on the ROM). **No translated build made with these tools has been played yet**: see [KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md) for what is confirmed and what is still pending.
 
 | Script | Purpose |
 |---|---|
@@ -89,16 +98,21 @@ python -X utf8 -B tools/04_codigos_e_medidas.py   # control-code census and size
 | `05_verificacao_profunda.py` | Deep pass: embedded compressed blocks, other encodings, executable pointers |
 | `06_residuos.py` | Lists every Japanese leftover in a translated build, classified by visibility |
 | `07_volumes.py` | Text volume per category, with SVG charts (original vs. a translation, if given) |
-| `08_montar_publico.py` | Builds this public folder and checks it contains no game text (maintainers) |
+| `08_montar_publico.py` | Builds this public folder and checks it contains no game text; exits with an error otherwise (maintainers only) |
 | `09_folhas_de_contato.py` | Decodes every `.TEX` and `NCGR/NSCR/NCLR` image into contact sheets (needs Pillow) |
 | `10_classificar_imagens.py` | Builds the images-with-text table from the visual review (maintainers) |
 | `11_rotulos_crc.py` | Recovers the script label behind each dialogue ID (CRC32) |
+| `12_auditoria_cobertura.py` | Coverage proof by byte ranges: every record read back at its offset, every Japanese character outside the export accounted for |
+| `13_referencias_nam.py` | Finds the tables that point into the `.NAM` string pools (needed before 14/15) |
+| `14_validar_traducao.py` | Checks `.po`/TSV translations and does a full build in memory |
+| `15_montar_rom.py` | Builds the translated ROM (never overwrites) and `.bps`/`.xdelta` patches |
+| `16_ida_e_volta.py` | Round trip on your ROM: identity rebuilds and a pseudo-translation of every string read back |
 
 ## The things translators miss most
 
 1. **Choices are text inside a control code.** `$WSB(…,…)` and `$WSA(…,…,…)` show their arguments as menu options: translate them, keep the commas.
-2. **The executable has 1,839 strings**, many of them in screens with no data file: options menu, save/load, naming screen, shops, minigames, Download Play. Japanese names in the frog-race minigame are **Shift-JIS** fixed-size fields, not UTF-16.
-3. **The Download Play child program** (`child.srl`, inside the cartridge) has its own executable with 392 strings and its own banner title.
+2. **The executable has 1,823 strings**, many of them in screens with no data file: options menu, save/load, naming screen, shops, minigames, Download Play. Japanese names in the frog-race minigame are **Shift-JIS** fixed-size fields, not UTF-16.
+3. **The Download Play child program** (`child.srl`, inside the cartridge) has its own executable with 399 strings and its own banner title.
 4. **Many labels are pictures, not text:**
    - the battle command list and the field menu column;
    - the shop/garage tabs;
@@ -109,7 +123,29 @@ python -X utf8 -B tools/04_codigos_e_medidas.py   # control-code census and size
 5. **The fonts have no accented Latin letters.** All four `NFTR` fonts cover ASCII, kana, kanji and full-width forms. The only extra Latin-1 signs are § ¨ ° ± ´ ¶ × ÷. Any European translation needs new glyphs (see the guide).
 6. **NPC names are looked up by their Japanese spelling.** Scripts hash the Japanese name (Shift-JIS CRC32) to find it in `NAME_NPC.ARR`: translate the table, not the script literal.
 
+## License
+
+| Part | License |
+|---|---|
+| Code and tools (`tools/`) | [MIT](LICENSE) |
+| Documentation (`*.md`, `docs/`) and research data (`data/`) | [CC BY 4.0](LICENSE-DOCS.md) |
+
+Copyright (c) 2026 Kernell Tozi and contributors. Credit the effective author of each contribution (see the Git history).
+
+**These licenses cover only the work written for this project.** *Metal Max 2: Reloaded* and everything in it (program, text,
+graphics, fonts, music) belong to KADOKAWA / Enterbrain and their licensors. Nothing here grants any right over that
+property, and nothing here allows sharing ROMs, files extracted from the game, the game's text, or translation files
+that contain it. Distribute translations as patches (`.bps`/`.xdelta`), which hold only your changes; whether that is
+allowed where you live is your responsibility.
+
+### Third-party components
+
+None are included. The tools use only the Python standard library; Pillow (optional, for contact sheets) is not
+bundled. The compressors and patch formats are our own code, written from public format descriptions: Nintendo DS
+LZ10/LZ11 and backward LZ (BLZ) as documented by the DS homebrew community, BPS (created by Near), and VCDIFF
+(IETF RFC 3284).
+
 ## Credits and legal
 
-- Research and tools: an independent fan documentation project.
+- Research and tools: Kernell Tozi and contributors, as an independent fan project.
 - *Metal Max* is a trademark of KADOKAWA / Enterbrain. This is a non-commercial fan work with no affiliation with the rights holders. No game data, text or assets are distributed here.

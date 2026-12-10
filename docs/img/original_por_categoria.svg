@@ -18,8 +18,8 @@
 <rect x="300" y="194" width="26.2" height="13" fill="#3b6fb6"/>
 <text x="331.2" y="204" fill="#57606a">20,511</text>
 <text x="292" y="235.0" text-anchor="end" dominant-baseline="middle" fill="#1f2328">Executable strings</text>
-<rect x="300" y="224" width="18.1" height="13" fill="#3b6fb6"/>
-<text x="323.1" y="234" fill="#57606a">14,169</text>
+<rect x="300" y="224" width="17.3" height="13" fill="#3b6fb6"/>
+<text x="322.3" y="234" fill="#57606a">13,599</text>
 <text x="292" y="265.0" text-anchor="end" dominant-baseline="middle" fill="#1f2328">listas_internas</text>
 <rect x="300" y="254" width="9.0" height="13" fill="#3b6fb6"/>
 <text x="314.0" y="264" fill="#57606a">7,037</text>

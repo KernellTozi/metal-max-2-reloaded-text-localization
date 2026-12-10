@@ -17,7 +17,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from textdoc.compressao import blz  # noqa: E402
 
-NITROCODE = struct.pack('<II', 0x2106C0DE, 0xDEC00621)
+# Fim dos parâmetros do módulo do ARM9: os dois u32 0xDEC00621, 0x2106C0DE (nesta ordem). Os parâmetros ficam
+# 0x1C bytes antes: lista de autoload (início, fim), início do autoload, bss (início, fim), fim comprimido, versão.
+# CONFIRMADO no ARM9 japonês: parâmetros em 0xB88, fim comprimido 0x020DE128 (= RAM + tamanho armazenado).
+NITROCODE = struct.pack('<II', 0xDEC00621, 0x2106C0DE)
 
 
 def u32(d, o):
@@ -88,10 +91,10 @@ class Rom:
         extra = self.d[self.reg['arm9']['ini'] + len(bruto):][:12]
         i = bruto.find(NITROCODE)
         if i < 0x1C:
-            # Sem a assinatura no ARM9 (caso do MM2R): o rodapé BLZ fica nos últimos 8 bytes da região.
+            # Sem parâmetros de módulo: tenta o rodapé BLZ nos últimos 8 bytes da região.
             r = blz(bruto)
             if r and len(r) > len(bruto):
-                return r, 'BLZ (rodapé no fim da região)'
+                return r, 'BLZ (rodapé no fim da região, sem parâmetros de módulo)'
             return bruto, 'sem parâmetros de módulo e sem rodapé BLZ'
         fim_comp = u32(bruto, i - 0x1C + 0x14)
         if not fim_comp:
@@ -100,7 +103,12 @@ class Rom:
         r = blz(bruto[:corte])
         if not r:
             raise ValueError('BLZ do ARM9 falhou')
-        return r + bruto[corte:], f'BLZ (fim comprimido 0x{fim_comp:08X})'
+        return r + bruto[corte:], f'BLZ (fim comprimido 0x{fim_comp:08X}, parâmetros do módulo em 0x{i - 0x1C:X})'
+
+    def parametros_modulo(self):
+        """Deslocamento dos parâmetros do módulo dentro do ARM9 armazenado, ou None."""
+        i = self.regiao('arm9').find(NITROCODE)
+        return i - 0x1C if i >= 0x1C else None
 
     def overlay(self, o):
         bruto = self.conteudo(self.arquivos[o['arquivo']])

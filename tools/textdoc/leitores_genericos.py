@@ -60,10 +60,16 @@ def texto_simples(origem, arquivo, dados, categoria='texto_simples', codificacao
             continue
     else:
         raise FormatoInvalido(arquivo)
-    out, pos = [], 0
+    # deslocamento = byte da linha no arquivo (para a auditoria por intervalos conferir a identidade)
+    cod_bytes = {'utf-8-sig': 'utf-8', 'utf-16': 'utf-16-le'}.get(c, c)
+    pos = len(dados) - len(t.encode(cod_bytes)) if c in ('utf-8-sig', 'utf-16') else 0   # pula o BOM
+    out = []
     for k, linha in enumerate(t.split('\n')):
+        texto = linha.rstrip('\r')
         if linha.strip():
-            out.append(Registro(categoria, origem, arquivo, str(k + 1), linha.rstrip('\r'), info={'linha': k + 1}))
+            out.append(Registro(categoria, origem, arquivo, str(k + 1), texto, pos,
+                                info={'linha': k + 1, 'codificacao': cod_bytes}))
+        pos += len((linha + '\n').encode(cod_bytes))
     return out
 
 

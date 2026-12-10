@@ -9,12 +9,12 @@
   "chars_linha_moda": 3
  },
  "executavel": {
-  "registros": 1839,
+  "registros": 1823,
   "max_linhas_pagina": 15,
-  "linhas_pagina_p99": 9,
+  "linhas_pagina_p99": 8,
   "linhas_pagina_moda": 1,
   "max_chars_linha": 108,
-  "chars_linha_p99": 22,
+  "chars_linha_p99": 21,
   "chars_linha_moda": 4
  },
  "menu_interface": {

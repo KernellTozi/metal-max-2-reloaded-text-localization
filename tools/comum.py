@@ -46,6 +46,10 @@ def fontes(substituir: dict | None = None):
     r = {k: Path(v) for k, v in f.items() if v}
     if not r or not any(p.exists() for p in r.values()):
         sys.exit('Nenhuma pasta de FONTES existe (projeto.py): aponte para as pastas com os arquivos do jogo já extraídos.')
+    # Leitores que consultam outros arquivos (ponteiros do executável, tabelas de chaves) precisam das MESMAS
+    # pastas que estão sendo lidas — não das de projeto.py — ao exportar uma tradução.
+    if hasattr(L, 'definir_fontes'):
+        L.definir_fontes(r)
     return r
 
 

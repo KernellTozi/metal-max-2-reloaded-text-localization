@@ -1,10 +1,10 @@
 {
  "original": {
   "executavel": {
-   "registros": 1836,
-   "caracteres": 14169,
-   "bytes_utf8": 41441,
-   "restos_origem": 11922
+   "registros": 1820,
+   "caracteres": 13599,
+   "bytes_utf8": 39803,
+   "restos_origem": 11451
   },
   "menu_interface": {
    "registros": 12,

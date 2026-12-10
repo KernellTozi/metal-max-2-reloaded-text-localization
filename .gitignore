@@ -1,4 +1,56 @@
+# Never commit game data, outputs of the tools, translations or anything personal.
+# ROMs and extracted game files
+*.nds
+*.srl
+*.dsi
+*.cia
+*.3ds
+*.bin
+*.pak
+*.NFTR
+*.nftr
+*.NUT
+*.MSG
+*.NAM
+*.SET
+*.ARR
+*.NCGR
+*.NCLR
+*.NSCR
+*.TEX
+*.tex
+extraido/
+extracted/
+# outputs of the tools (contain game text)
+saida/
+output/
+*_texto_original/
+*.po
+*.pot
+*.mo
+# patches and built ROMs
+*.bps
+*.ips
+*.xdelta
+*.vcdiff
+*.ups
+*.report.json
+*.glyphs.png
+# images extracted from the game (docs/img holds only charts made by the tools)
+*.png
+*.bmp
+*.gif
+!docs/img/*.png
+# backups, temporary and local files
+*.bak
+*.orig
+*.tmp
+*~
+.DS_Store
+Thumbs.db
 __pycache__/
 *.pyc
-extraido/
-saida/
+.venv/
+venv/
+.env
+.claude/

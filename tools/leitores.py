@@ -5,10 +5,12 @@ Formatos conferidos na ROM japonesa (todos os arquivos de cada tipo passam pelo 
         A chave é o CRC32 de um rótulo ASCII do script (ferramentas/11_rotulos_crc.py recupera ~68% deles).
         TEXT é UTF-16LE. Cada chave aponta para um GRUPO; o grupo tem uma ou mais páginas terminadas em NUL
         (e normalmente um NUL a mais no fim). Várias chaves podem apontar para o mesmo grupo.
-        NAME = pool UTF-16LE com o nome do lugar/falante; NPCT = registros de 32 bytes
-        (u32 deslocamento em bytes no NAME, u32 parâmetros, 24 bytes ASCII com o rótulo do NPC no script).
-- .NAM  (xls/data): pool UTF-16LE de strings terminadas em NUL; as tabelas .ARR apontam para elas pelo
-        deslocamento em CARACTERES (u16). A chave é esse deslocamento.
+        NAME = pool UTF-16LE com o nome do lugar/falante; NPCT = registros de 32 bytes: +0 u32 deslocamento em
+        bytes no NAME, +4 u32 parâmetros, +8 16 bytes ASCII (rótulo do NPC no script), +24 u32 deslocamento de
+        um GRUPO do TEXT (ou 0), +28 u32 deslocamento no NAME. CONFIRMADO nos 4.723 registros da ROM japonesa.
+- .NAM  (xls/data): pool UTF-16LE de strings terminadas em NUL. Tabelas em .ARR, no ARM9 e nos overlays apontam
+        para elas por deslocamento u16 (em bytes na maioria; ver ferramentas/13_referencias_nam.py).
+        A chave do registro é o deslocamento em CARACTERES ('c<n>' = byte 2n).
 - .SET  (xls, SETUMEI_*): 'SETU', u32 N, N × u32 deslocamento absoluto em bytes (0 = vazio), strings UTF-16LE.
 - NAME_NPC.ARR / NAME_TOWN.ARR: u32 N, N × (u32 hash, u32 deslocamento em caracteres), pool UTF-16LE.
 - STAFF_LIST.ARR: u16 N, N × (u16 tipo + 6 × u16 deslocamento absoluto em bytes), pool UTF-16LE (créditos).
@@ -19,11 +21,13 @@ Formatos conferidos na ROM japonesa (todos os arquivos de cada tipo passam pelo 
 """
 import re
 import struct
+import zlib
 
 from textdoc.registros import Registro            # noqa: F401
 from textdoc.leitores_genericos import FormatoInvalido, texto_simples  # noqa: F401
 from textdoc.alfabetos import contar
 from projeto import PERFIL
+import projeto as P
 
 
 def ext(*es):
@@ -118,7 +122,7 @@ def ler_msg(origem, arquivo, b):
         refs = {}
         for k in range(0, len(np_), 32):
             o, par = struct.unpack_from('<II', np_, k)
-            rot = np_[k + 8:k + 32].split(b'\0', 1)[0].decode('ascii', 'replace')
+            rot = np_[k + 8:k + 24].split(b'\0', 1)[0].decode('ascii', 'replace')
             refs.setdefault(o, []).append(rot or f'#{k // 32}')
         base_name = len(b) - len(s[b'NAME'])
         for o, t in _pool16(s[b'NAME']).items():
@@ -203,21 +207,57 @@ def ler_staff(origem, arquivo, b):
 OT_STRING = b'\x10\x00\x00\x08'
 
 
+_CHAVES_NOME = None
+_FUNCOES_DEPURACAO = ('Debug', 'debugEV')
+
+
+def _chaves_nome():
+    """Chaves (hash) de NAME_NPC.ARR e NAME_TOWN.ARR das fontes lidas. CONFIRMADO: chave = CRC32 do nome em
+    Shift-JIS; os scripts passam esse nome como literal para achar a entrada."""
+    global _CHAVES_NOME
+    if _CHAVES_NOME is None:
+        from pathlib import Path
+        _CHAVES_NOME = set()
+        pasta = _fontes().get('pak')
+        if pasta:
+            for nome in ('NAME_NPC.ARR', 'NAME_TOWN.ARR'):
+                for f in Path(pasta).glob(f'xls/data/pack_data.pak/*_{nome}'):
+                    d = f.read_bytes()
+                    if d[:4] == b'NCPS':
+                        from textdoc.compressao import ncps
+                        d = ncps(d)
+                    n = struct.unpack_from('<I', d)[0]
+                    _CHAVES_NOME.update(struct.unpack_from('<I', d, 4 + 8 * i)[0] for i in range(n))
+    return _CHAVES_NOME
+
+
 def ler_nut(origem, arquivo, b):
+    """Literais com texto japonês. info: funcao (função Squirrel dona do literal), depuracao, chave_nome.
+
+    Em Squirrel 3 compilado, cada função começa com o nome do arquivo-fonte ('X.nut.tmp') seguido do nome da
+    função; os literais seguintes pertencem a ela. CONFIRMADO: os menus de escolha com a opção de sair ficam numa
+    função 'Debug' que chama 'SelectD' (seleção de depuração)."""
     if b[:6] != b'\xfa\xfaRIQS':          # Script/samples/: código-fonte Squirrel de exemplo (texto Shift-JIS)
         _exigir(b'\x00' not in b, 'nem Squirrel compilado nem código-fonte')
         return texto_simples(origem, arquivo, b, categoria='scripts', codificacao='cp932')
-    out, i, n = [], b.find(OT_STRING), 0
+    arq_dep = bool(re.search(r'DEBUG|T00', arquivo))
+    out, i, n, funcao, anterior = [], b.find(OT_STRING), 0, None, None
     while i >= 0:
         if i + 8 <= len(b):
             tam = struct.unpack_from('<I', b, i + 4)[0]
             if tam < 0x10000 and i + 8 + tam <= len(b):
                 bruto = b[i + 8:i + 8 + tam]
+                if anterior is not None and anterior.endswith(b'.nut.tmp'):
+                    funcao = bruto.decode('cp932', 'replace')
                 if any(c >= 0x80 for c in bruto):
                     t = bruto.decode('cp932')
                     if contar(t, PERFIL):
-                        out.append(Registro('scripts', origem, arquivo, f'L{n}', t, i + 8,
-                                            info=dict(depuracao=bool('★' in t or re.search(r'DEBUG|T00', arquivo)))))
+                        dep = bool(arq_dep or '★' in t or funcao in _FUNCOES_DEPURACAO or t.endswith('\n'))
+                        info = dict(depuracao=dep, funcao=funcao)
+                        if zlib.crc32(bruto) in _chaves_nome():
+                            info['chave_nome'] = True
+                        out.append(Registro('scripts', origem, arquivo, f'L{n}', t, i + 8, info=info))
+                anterior = bruto
                 n += 1
         i = b.find(OT_STRING, i + 4)
     return out
@@ -227,19 +267,39 @@ def ler_nut(origem, arquivo, b):
 _OK = re.compile(r'^[ -~\n　-ヿ一-鿿！-ﾟ‐-…←-↓※■-●'
                  r'★☆♥♪·×÷−≒〜]+$')
 _PONTEIROS = {}
+_FONTES_ATIVAS = None
+
+
+def definir_fontes(fontes):
+    """Chamado por comum.fontes(): as pastas efetivamente lidas (original ou tradução). Limpa os caches que
+    dependem de outros arquivos, para que uma ROM traduzida use os SEUS executáveis e tabelas."""
+    global _FONTES_ATIVAS, _CHAVES_NOME
+    _FONTES_ATIVAS = {k: str(v) for k, v in fontes.items()}
+    _PONTEIROS.clear()
+    _CHAVES_NOME = None
+
+
+def _fontes():
+    if _FONTES_ATIVAS is not None:
+        return _FONTES_ATIVAS
+    from projeto import FONTES
+    return FONTES
 
 
 def _ponteiros(grupo):
     """Todos os u32 alinhados dos executáveis do mesmo programa (ROM principal ou ROM interna): um texto que
     um deles aponta é texto de verdade."""
     if grupo not in _PONTEIROS:
-        from projeto import EXECUTAVEIS, FONTES
+        from projeto import EXECUTAVEIS
         from pathlib import Path
+        fontes = _fontes()
         s = set()
         for chave, cfg in EXECUTAVEIS.items():
             if cfg['grupo'] == grupo:
                 o, rel = chave.split('/', 1)
-                p = Path(FONTES[o]) / rel
+                if o not in fontes:
+                    continue
+                p = Path(fontes[o]) / rel
                 if p.exists():
                     d = p.read_bytes()
                     s.update(v for (v,) in struct.iter_unpack('<I', d[:len(d) // 4 * 4]))
@@ -268,17 +328,105 @@ def ler_executavel(origem, arquivo, b):
             except UnicodeDecodeError:
                 t = ''
             if t and _OK.match(t) and contar(t, PERFIL):
-                out.append(Registro('executavel', origem, arquivo, f'0x{base + i:08X}', t, i, info=dict(codificacao='utf-16le')))
+                if not _identificador_ascii(t):
+                    # A pointer points here: keep the whole string. Flag what still looks odd (one character,
+                    # ASCII letters between Japanese) so that the import step refuses to change it unconfirmed.
+                    info = dict(codificacao='utf-16le')
+                    if len(t.strip()) <= 1 or re.search(r'[^\x00-\x7f][A-Za-z][^\x00-\x7f]', t):
+                        info['suspeito'] = True
+                    out.append(Registro('executavel', origem, arquivo, f'0x{base + i:08X}', t, i, info=info))
+                else:
+                    # An ASCII identifier read as UTF-16 ('sqobject.h'); sometimes Japanese text follows right
+                    # after its NUL (an ASCII name, then a Japanese word): export only that part.
+                    ped = _pedacos_plausiveis(b[i:j], 'utf-16le')
+                    if ped and ped[0][0]:
+                        o2, t2 = ped[0]
+                        out.append(Registro('executavel', origem, arquivo, f'0x{base + i + o2:08X}', t2, i + o2,
+                                            info=dict(codificacao='utf-16le', referencia='sem_ponteiro_direto')))
                 i = j + 2
                 continue
         i += 2
-    # Shift-JIS em tabelas de nomes de tamanho fixo (minijogo de corrida): campos de 9 bytes entre NULs
-    for m in re.finditer(rb'(?<=\x00)(?:[\x81-\x9f\xe0-\xef][\x40-\x7e\x80-\xfc]){2,}(?=\x00)', b):
-        t = m.group().decode('cp932', 'replace')
-        if _OK.match(t) and contar(t, PERFIL) >= 2 and re.fullmatch(r'[゠-ヿ]+', t):
-            out.append(Registro('executavel', origem, arquivo, f'0x{base + m.start():08X}', t, m.start(),
-                                info=dict(codificacao='shift_jis')))
+    # Segunda passada: strings com forma de string que NENHUM ponteiro direto aponta. Podem ser lidas por
+    # base + índice, por tabelas de deslocamentos, ou não ser usadas. A auditoria por intervalos (passo 12)
+    # mostrou que existiam (ex.: nomes de lojas em Shift-JIS no overlay 6, nomes de mapas do Download Play).
+    # Saem com info.referencia = 'sem_ponteiro_direto' — uso no jogo a confirmar.
+    from textdoc.varredura import regioes_com_forma_de_string
+    ocupado = bytearray(len(b))
+    for r in out:
+        ocupado[r.deslocamento:r.deslocamento + len(r.texto.encode('utf-16le'))] = b'\1' * len(r.texto.encode('utf-16le'))
+    # Real strings the automatic filter rejects (rare kanji of JIS level 2, no kana), reviewed by hand.
+    for o in getattr(P, 'EXE_ACEITAR', {}).get(f'{origem}/{arquivo}', ()):
+        t, fim = _u16z(b, o)
+        if not ocupado[o]:
+            # an automatic record inside this span (e.g. only the kana tail of the string) gives way to it
+            out[:] = [r for r in out if not (o <= r.deslocamento < fim)]
+            out.append(Registro('executavel', origem, arquivo, f'0x{base + o:08X}', t, o,
+                                info=dict(codificacao='utf-16le', referencia='sem_ponteiro_direto',
+                                          revisado_a_mao=True)))
+            ocupado[o:fim] = b'\1' * (fim - o)
+    for ini, fim, cods in regioes_com_forma_de_string(b):
+        if any(ocupado[ini:fim]):
+            continue
+        codec = cods[0]
+        ruido = set(getattr(P, 'EXE_RUIDO', {}).get(f'{origem}/{arquivo}', ()))
+        for o, t in _pedacos_plausiveis(b[ini:fim], codec):
+            o += ini
+            if o in ruido:
+                continue
+            enc = 'utf-16le' if codec == 'utf-16le' else 'shift_jis'
+            out.append(Registro('executavel', origem, arquivo, f'0x{base + o:08X}', t, o,
+                                info=dict(codificacao=enc, referencia='sem_ponteiro_direto')))
     return out
+
+
+def _identificador_ascii(t):
+    """True when most 'kanji' are two printable ASCII bytes (an ASCII name read as UTF-16LE)."""
+    cjk = [c for c in t if ord(c) >= 0x100]
+    par = [c for c in cjk if 0x20 <= ord(c) & 0xFF < 0x7F and 0x20 <= ord(c) >> 8 < 0x7F]
+    return len(par) >= 2 and len(par) * 2 >= len(cjk)
+
+
+def _jis1(c):
+    """Kanji do JIS nível 1 (os comuns). Bytes de código lidos como texto caem quase sempre no nível 2."""
+    try:
+        x = c.encode('cp932')
+    except UnicodeEncodeError:
+        return False
+    return len(x) == 2 and 0x889F <= (x[0] << 8 | x[1]) <= 0x9872
+
+
+def _boa(t):
+    if not _OK.match(t) or contar(t, PERFIL) < 2:
+        return False
+    kanji = [c for c in t if '一' <= c <= '鿿']
+    if not all(_jis1(c) for c in kanji):
+        return False
+    tem_kana = any('぀' <= c <= 'ヿ' for c in t)
+    # sem kana: só kanji comuns e pelo menos 2; letras ASCII no meio de japonês = bytes de código
+    if not tem_kana and len(kanji) < 2:
+        return False
+    return not re.search(r'[^\x00-\x7f][A-Za-z][^\x00-\x7f]', t)
+
+
+def _pedacos_plausiveis(trecho, codec):
+    """[(deslocamento no trecho, texto)]: o trecho inteiro, se for bom; senão os pedaços depois de um lixo
+    inicial (ex.: uma letra ASCII antes de um nome de cidade, onde o byte antes do texto é um campo)."""
+    t = trecho.decode('utf-16le' if codec == 'utf-16le' else 'cp932', 'replace')
+    # Shift-JIS no executável: no jogo só aparece em largura total (nomes de rãs e lojas). Meia-largura e ASCII
+    # misturados são instruções ARM lidas como texto.
+    if codec != 'utf-16le' and re.search(r'[\x00-\x7f｡-ﾟ]', t):
+        return []
+    if _boa(t):
+        return [(0, t)]
+    # Lixo antes do texto, sem NUL no meio: tabela de ponteiros (u32 0x021xxxxx lidos como 'Ȑ'), um campo de
+    # 1 byte ('X'), código. Pega o MAIOR sufixo bom que começa num caractere japonês logo depois de um que não é.
+    jp = re.compile(r'[぀-ヿ一-鿿！-～]')
+    for k in range(1, len(t)):
+        if jp.match(t[k]) and not (jp.match(t[k - 1]) and (not '一' <= t[k - 1] <= '鿿' or _jis1(t[k - 1]))):
+            if _boa(t[k:]):
+                o = len(t[:k].encode('utf-16le' if codec == 'utf-16le' else 'cp932', 'replace'))
+                return [(o, t[k:])]
+    return []
 
 
 def _e_exe(arquivo, dados):

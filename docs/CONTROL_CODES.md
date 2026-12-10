@@ -1,6 +1,6 @@
 # Control codes
 
-Text in *Metal Max 2: Reloaded* carries inline codes for names, numbers, pauses, window behaviour, choices and conditional words. The full census is in [`data/codigos_controle.tsv`](../data/codigos_controle.tsv): 81 distinct forms and 7,135 occurrences. For each form it lists the occurrences, the entries that use it, the categories and example references.
+Text in *Metal Max 2: Reloaded* carries inline codes for names, numbers, pauses, window behaviour, choices and conditional words. The full census is in [`data/codigos_controle.tsv`](../data/codigos_controle.tsv): 81 distinct forms and 7,133 occurrences. For each form it lists the occurrences, the entries that use it, the categories and example references.
 
 **Rule of thumb:** copy every code exactly, with its case, digits and brackets. Translate only the text *inside* the brackets of `$WS…(…)` and `$?…(…)`.
 

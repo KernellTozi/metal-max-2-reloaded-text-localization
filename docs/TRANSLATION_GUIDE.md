@@ -29,7 +29,7 @@ python -X utf8 -B tools/04_codigos_e_medidas.py
 | 1 | Dialogue (`dialogos`) | 19,973 pages | 337 `.MSG` files. Watch the choice and conditional codes. |
 | 1 | System, battle, shop and WANTED messages (`mensagens_sistema`) | 2,182 | Shown constantly; heavy use of `$BN`, `$_I`, `$WW`. |
 | 1 | Name lists (`tabelas`) | 3,032 | Items (1,580), enemies, skills, vehicles, classes, titles, paints, NPC and town names. Names are reused inside dialogue through codes, so fix them first. |
-| 1 | **Executable strings** (`executavel`) | 1,839 | Options, save/load, naming screen, shops, minigames, Download Play. Needs code patching (§5). |
+| 1 | **Executable strings** (`executavel`) | 1,823 | Options, save/load, naming screen, shops, minigames, Download Play. Fixed slots: must fit the original bytes (§5). |
 | 1 | **Text in images** | 90 images | Menus, battle commands, town map, title screen, opening text: [TEXT_IN_IMAGES.md](TEXT_IN_IMAGES.md) |
 | 2 | Descriptions and hunting guide (`descricoes`) | 1,908 | Item/skill/class help and the monster guide. |
 | 2 | Shop window titles (`nomes_falantes`) | 225 | `NAME` section of shop `.MSG` files. |
@@ -70,20 +70,8 @@ The game fonts have no accented Latin letters. See [TEXT_IN_IMAGES.md → Fonts]
 
 ## 5. Rebuild the files
 
-| Format | How to write it back |
-|---|---|
-| `.MSG` | Rewrite `TEXT`, recompute every `TCRC` offset (keys stay), keep the pages per group, fix section sizes. If the file has `NPCT`/`NAME`, recompute the `NPCT` offsets. |
-| `.NAM` | Data tables point to strings by character offset. Keep each string at its offset (pad or shorten) unless you also update the referring table. |
-| `.SET` | Rewrite strings and the offset table. |
-| `NAME_NPC.ARR` / `NAME_TOWN.ARR` | Rewrite the pool and the character offsets; **keep the hashes**. |
-| `STAFF_LIST.ARR` | Rewrite the pool and the u16 byte offsets (file must stay under 64 KiB). |
-| Executables | Patch the decompressed ARM9/overlay: in place if it fits, otherwise add the string in free space and redirect every pointer (the map lists the RAM address of each string). Then recompress with BLZ, or store uncompressed and clear the overlay's compression flag (bit 24 of the size word). |
-| Banner | 6 × 128 UTF-16 characters; recompute the banner CRC16s. |
-| `pack_data.pak` | Rebuild the member table (u32 size, u32 offset) with the new member sizes. The name trie and pool do not depend on sizes and can be copied as they are. |
-| `NCPS` | Re-wrap with LZ11 and update the decompressed and compressed sizes in the header. |
-| `.TEX`, `NCGR`/`NSCR` | Same size and format. Keep the tile count of 2D screens, or rebuild the screen map. |
-
-Finally, rebuild the NitroFS with your edited files and fix the header CRC.
+`tools/14_validar_traducao.py` checks your `.po` files and `tools/15_montar_rom.py` builds the ROM and a patch.
+How each format is written, the font-glyph file and the limits: [REINSERTION.md](REINSERTION.md).
 
 ## 6. Check what is still untranslated
 
@@ -100,7 +88,7 @@ python -X utf8 -B tools/07_volumes.py textos_mybuild "My language"
 
 ## 7. Easy to miss
 
-- The **Download Play child** (`child.srl`) has its own executable (392 strings) and banner.
+- The **Download Play child** (`child.srl`) has its own executable (399 strings) and banner.
 - **Choice arguments** (`$WSB(…)`) are text.
 - The **frog-race names** in overlay 1 are Shift-JIS fixed fields, not UTF-16.
 - **Battle commands and the field menu** are pictures (`Menu/pack_data.pak`).
