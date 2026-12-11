@@ -95,18 +95,79 @@ def _sha256_arquivo(p: Path) -> str:
     return h.hexdigest()
 
 
+SYS_FILES = ('rom/sys/arm7.bin', 'rom/sys/arm9.bin', 'rom/sys/banner.bin', 'rom/sys/header.bin')
+
+
+def _ler_manifesto(m: Path) -> dict:
+    import json
+    return json.loads(m.read_text(encoding='utf-8'))
+
+
 def manifesto(fs: dict | None = None) -> dict:
-    """The extraction manifest (step 00) of the folders being read: {rom_sha256, manifest_sha256, code, title}.
-    Empty when the folders were not made by step 00."""
+    """The extraction manifest (step 00) of the folders being read: {rom_sha256, manifest_sha256, code, title,
+    folders}. Every source folder is checked, not only the first one: if they come from different extractions (or
+    some have no manifest), 'mixed' lists why. Empty when no folder was made by step 00."""
     fs = fs or {k: Path(v) for k, v in P.FONTES.items() if v}
-    for pasta in fs.values():
+    achados = {}
+    for origem, pasta in fs.items():
+        if not Path(pasta).exists():
+            continue
         m = Path(pasta).parent / 'manifesto.json'
-        if m.is_file():
-            import json
-            d = json.loads(m.read_text(encoding='utf-8'))
-            return dict(rom_sha256=d.get('sha256'), manifest_sha256=_sha256_arquivo(m), code=d.get('codigo'),
-                        title=d.get('titulo'))
-    return {}
+        achados[origem] = m if m.is_file() else None
+    com = {o: m for o, m in achados.items() if m}
+    if not com:
+        return {}
+    roms = {}
+    for o, m in com.items():
+        roms.setdefault(_ler_manifesto(m).get('sha256'), []).append(o)
+    m0 = next(iter(com.values()))
+    d = _ler_manifesto(m0)
+    out = dict(rom_sha256=d.get('sha256'), manifest_sha256=_sha256_arquivo(m0), code=d.get('codigo'),
+               title=d.get('titulo'), folders={o: str(m) for o, m in achados.items()})
+    mixed = []
+    if len(roms) > 1:
+        mixed.append('the source folders come from different ROMs: ' +
+                     '; '.join(f'{",".join(os)} = {str(r)[:12]}…' for r, os in roms.items()))
+    sem = sorted(o for o, m in achados.items() if m is None)
+    if sem:
+        mixed.append(f'source folder(s) {", ".join(sem)} have no extraction manifest (not made by step 00)')
+    if mixed:
+        out['mixed'] = mixed
+    return out
+
+
+def arquivos_esperados(man: dict, prefixo: str = '') -> set:
+    """Paths (relative to the extraction folder) that step 00 wrote for this manifest."""
+    out = {prefixo + s for s in SYS_FILES}
+    for a in man.get('arquivos', []):
+        if str(a.get('saida', '')).startswith('rom/'):
+            out.add(prefixo + a['saida'])
+    for o in man.get('overlays', []):
+        out.add(prefixo + 'rom/' + o['saida'])
+    for m in man.get('membros_pak', []):
+        out.add(prefixo + 'pak/' + m['saida'])
+    if man.get('rom_interna'):
+        out |= arquivos_esperados(man['rom_interna'], prefixo + 'child/')
+    return out
+
+
+def conferir_extracao(fs: dict | None = None) -> dict:
+    """Files in the source folders that the manifest does not list (left by an older extraction, or added by hand)
+    and files the manifest lists that are missing. Nothing is deleted. {} when there is no manifest."""
+    fs = fs or {k: Path(v) for k, v in P.FONTES.items() if v}
+    sobras, faltam = [], []
+    raizes = {}
+    for pasta in fs.values():
+        pasta = Path(pasta)
+        if (pasta.parent / 'manifesto.json').is_file():
+            raizes.setdefault(pasta.parent, []).append(pasta)
+    for raiz, pastas in raizes.items():
+        esperado = arquivos_esperados(_ler_manifesto(raiz / 'manifesto.json'))
+        prefixos = tuple(p.name + '/' for p in pastas)
+        real = {f.relative_to(raiz).as_posix() for p in pastas for f in p.rglob('*') if f.is_file()}
+        sobras += sorted(real - esperado)
+        faltam += sorted(x for x in esperado - real if x.startswith(prefixos))
+    return dict(extra=sobras, missing=faltam) if raizes else {}
 
 
 def proveniencia(fs: dict | None = None, **extra) -> dict:

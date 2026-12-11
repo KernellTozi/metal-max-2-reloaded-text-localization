@@ -1,7 +1,8 @@
 """Passo 0: extrai a ROM japonesa (só leitura) para pastas, abrindo também pacotes PAK e a ROM interna child.srl.
 
 Uso: python -X utf8 -B ferramentas/00_extrair_rom.py "<rom.nds>" [pasta de saída]
-Saída (em extraido/, ou na pasta dada — use outra pasta para uma ROM traduzida):
+Saída (em extraido/, ou na pasta dada — use outra pasta para uma ROM traduzida). A pasta precisa estar vazia: uma
+extração por cima de outra misturaria arquivos velhos e novos, então o passo recusa (e não apaga nada).
   rom/      arquivos do NitroFS que não são PAK, mais sys/ (cabeçalho, banner, ARM9 e ARM7, overlays descomprimidos)
   pak/      cada PAK aberto: pak/<caminho do pak>/<índice>_<nome do membro> (PAKs dentro de PAK também são abertos)
   child/    a ROM interna child.srl (Download Play), extraída do mesmo jeito (sys/, rom/, pak/)
@@ -96,6 +97,12 @@ def main():
     d = rom.read_bytes()
     import hashlib
     dest = Path(sys.argv[2]) if len(sys.argv) > 2 else DEST
+    velhos = [p for p in (dest / 'rom', dest / 'pak', dest / 'child', dest / 'manifesto.json') if p.exists()]
+    if velhos:
+        # a new extraction over an old one would leave files of the old one mixed with the new ones; nothing of
+        # the user's is deleted here: choose an empty folder or remove the old extraction yourself
+        sys.exit(f'refusing to extract into {dest}: it already holds an extraction ({", ".join(p.name for p in velhos)}). '
+                 f'Give an empty folder as the second argument, or delete the old extraction first.')
     man = extrair(d, dest, rom.name)
     man['md5'] = hashlib.md5(d).hexdigest()
     (dest / 'manifesto.json').write_text(json.dumps(man, ensure_ascii=False, indent=1), encoding='utf-8')

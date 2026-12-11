@@ -38,6 +38,12 @@ Meanings below are inferred from context across all occurrences (e.g. `$_M` is a
 
 The arguments are displayed text: translate them and keep the comma. A space before `(` (`$?s (`) also occurs and works the same way.
 
+**Each branch keeps what it holds.** Words may change and move inside a branch, and a substitution may move inside
+its own branch, but `$?s($_0,$_1)` → `$?s($_1,$_0)` is refused by step 14: the game picks the branch, so swapping
+what the branches hold swaps the meaning. A substitution or a nested condition may not move from one branch to
+another, or out of the condition. The same holds for the options of a choice (`$WSB(…)`). Outside any condition,
+substitutions may still be reordered freely (16 original lines already use `$_N` out of order).
+
 ## Choices
 
 | Code | Occurrences | Meaning |

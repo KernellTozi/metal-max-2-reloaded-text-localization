@@ -9,7 +9,9 @@ Usage:
   file: if any of them exists, nothing is done. None of them may be the original ROM.
 - Everything is first written to a temporary folder next to --out and checked there: the ROM is read back, each
   patch is applied to the original and must give the new ROM byte for byte. Only then the files are moved to their
-  final names; on any failure the temporary folder is removed and no output appears.
+  final names, the report LAST: a report next to the ROM means the whole delivery finished. If a move fails half
+  way, the outputs already moved by this run are removed again (they were created by it; nothing that existed
+  before is touched) and the run fails; the temporary folder is always removed.
 - --glyphs: JSON {font file name: {char: {rows, left, width, advance}}} adds glyphs to those fonts
   (e.g. {"LC12.NFTR": {"é": {...}}}); see docs/REINSERTION.md. A preview PNG is written next to --out.
 - --files: whole files rebuilt by 17_graficos.py import (graphics) go into the ROM too.
@@ -48,6 +50,30 @@ def _png(rows_list, path):
         return struct.pack('>I', len(d)) + t + d + struct.pack('>I', zlib.crc32(t + d) & 0xFFFFFFFF)
     Path(path).write_bytes(b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', w * scale, h * scale, 8, 2, 0, 0, 0))
                            + chunk(b'IDAT', zlib.compress(raw)) + chunk(b'IEND', b''))
+
+
+def publish(staged: dict, outs: dict) -> None:
+    """Move every staged file to its final name, the report last. All or nothing: on a failure the files this
+    call already moved are removed, and the error goes up. Never overwrites: a final name that appeared since the
+    start stops the delivery before anything is moved."""
+    order = [k for k in outs if k != 'report'] + (['report'] if 'report' in outs else [])
+    for k in order:
+        if outs[k].exists():
+            raise ValueError(f'{outs[k]} appeared during the build: nothing published')
+    moved = []
+    try:
+        for k in order:
+            if outs[k].exists():
+                raise ValueError(f'{outs[k]} appeared during the build: delivery undone')
+            staged[k].replace(outs[k])
+            moved.append(outs[k])
+    except BaseException:
+        for p in moved:
+            try:
+                p.unlink()
+            except OSError:
+                pass
+        raise
 
 
 def outputs(out: Path, opt, glyphs) -> dict:
@@ -104,6 +130,8 @@ def main():
                 if X.apply_vcdiff(original, staged['xdelta'].read_bytes()) != data:
                     raise ValueError('VCDIFF patch does not reproduce the ROM')
                 checks['xdelta_applies'] = 'ok (built-in decoder)'
+            checks['levels'] = ['text', 'structural', 'dry_run', 'build'] + (['patches_verified'] if len(checks) > 1 else [])
+            checks['not_checked'] = ['gameplay (only a person playing can confirm it)']
             if 'preview' in outs:
                 _png([rows for _, _, rows in ctx['previews']], staged['preview'])
             from comum import proveniencia
@@ -114,12 +142,9 @@ def main():
                         checks=checks, glyphs_added=sorted({f'{n}:{c}' for n, c, _ in ctx['previews']}),
                         files=report, rom_report=build.report)
             staged['report'].write_text(json.dumps(info, indent=1, ensure_ascii=False, default=str), encoding='utf-8')
-            for k, p in outs.items():               # publish: only now do the final names appear
-                if p.exists():
-                    raise ValueError(f'{p} appeared during the build: nothing published')
-            for k, p in outs.items():
-                staged[k].replace(p)
+            publish(staged, outs)                    # only now do the final names appear; report last
             print('written:', ', '.join(p.name for p in outs.values()))
+            return ['build'] + (['patches_verified'] if ('bps' in outs or 'xdelta' in outs) else [])
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 

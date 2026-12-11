@@ -10,7 +10,9 @@ python -X utf8 -B -m unittest discover -s tools/testes -v
 ```
 
 GitHub Actions runs them on every push, on Windows and Linux, with Python 3.11 and 3.13
-(`.github/workflows/tests.yml`). The Linux job installs the **xdelta3** program to check the VCDIFF patches. No
+(`.github/workflows/tests.yml`; the badge on the README shows the last result). The Linux job installs the
+**xdelta3** program and applies every VCDIFF test patch with it (passing since 2.1.0; an empty target is left out,
+because xdelta3 refuses to write an empty file). No
 ROM, game file or translation is used: every fixture is built inside the tests.
 
 | File | What it covers |
@@ -21,9 +23,11 @@ ROM, game file or translation is used: every fixture is built inside the tests.
 | `test_exepack.py` | executable strings in place, relocation inside a run with pointers rewritten, and every blocker |
 | `test_patches.py` | <ul><li>BPS and VCDIFF made by the toolkit and decoded by a second decoder written separately from the format documents (RFC 3284, with address caches and the default code table);</li><li>hand-made vectors;</li><li>a patch larger than one VCDIFF window;</li><li>`xdelta3 -d` when installed.</li></ul> |
 | `test_translator_tools.py` | progress, repeated translations, glossary file and check, speaker inference |
+| `test_consolidation.py` | One test or more per point fixed in 2.1.1:<ul><li>a string with a direct pointer and an `ADR`; Thumb look-alikes inside text;</li><li>mixed encodings; original bytes, terminator, alignment, overlap, unencodable characters;</li><li>substitutions swapped between branches of a condition or a choice;</li><li>widest branch with substitutions;</li><li>optional TSV provenance (column, side file, conflicts, plain TSV);</li><li>mixed or leftover extractions, step 00 refusal;</li><li>stale reports after an error; all-or-nothing delivery of step 15.</li></ul> |
+| `test_docs_examples.py` | every `python` example of [MODULES.md](MODULES.md) runs |
 | `test_repository.py` | The publication audit, inside the public repository only, on the files git would commit:<ul><li>`.gitignore` blocks every game-file extension and the output folders;</li><li>no game files, ROMs, patches or images outside `docs/img/`;</li><li>no Japanese characters, local paths or e-mail addresses;</li><li>every relative Markdown link resolves.</li></ul>Also: empty reports with provenance. |
 
-Result of this version: 73 tests, run on Windows with Python 3.13.
+Result of this version: 101 tests, run on Windows with Python 3.13 (73 in 2.1.0).
 
 - In the maintainers' working folder, 6 are skipped: the 5 publication-audit tests, which run only inside the
   repository, and the xdelta3 test.
@@ -35,11 +39,15 @@ Result of this version: 73 tests, run on Windows with Python 3.13.
 ## 2. Round trip on your ROM
 
 ```powershell
-python -X utf8 -B tools/16_ida_e_volta.py --rom="D:\dumps\mm2r.nds"          # ~55 min; --quick (40 NCPS) ~5 min
+python -X utf8 -B tools/16_ida_e_volta.py --rom="D:\dumps\mm2r.nds"          # ~52 min; --quick (40 NCPS) ~5 min
 ```
 
 Everything happens in memory except a temporary extraction, deleted at the end. Result in
 `saida/ida_e_volta/resultado.json`.
+
+Result of 2.1.1 on the Japanese ROM: `ok: true`, 0 failures. Rebuild with no change identical; 1,011/1,011 text files
+identical; 720 `NCPS` members; 30,924 strings pseudo-translated, 25,523 read back right and 0 wrong (see below);
+7,448 `.NAM` reference fields followed; 86 executable runs relocated, 1,490 pointers followed (3,080 s).
 
 | Part | Check | What it proves |
 |---|---|---|

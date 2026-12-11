@@ -24,7 +24,7 @@ from textdoc.alfabetos import plausivel
 from textdoc.registros import gravar
 
 CAMPOS_ACHADOS = ['origem', 'arquivo', 'onde', 'texto']
-CAMPOS_REFS = ['origem', 'arquivo', 'endereco', 'virtual', 'codificacao', 'referencia', 'n_refs', 'onde_esta_a_referencia',
+CAMPOS_REFS = ['origem', 'arquivo', 'endereco', 'virtual', 'codificacao', 'referencia', 'todos_os_tipos', 'n_refs', 'onde_esta_a_referencia',
                'texto']
 
 
@@ -83,10 +83,13 @@ def main():
         base = cfg['base']
         ini = blocos[chave].get(r.deslocamento)
         tipo, onde = progs[cfg['grupo']].classify(base + r.deslocamento, None if ini is None else base + ini)
+        todos = sorted(progs[cfg['grupo']].kinds(base + r.deslocamento))
         st[f'referencia: {tipo}'] += 1
+        if len(todos) > 1:
+            st['referencia: mais de um tipo'] += 1
         refs.append(dict(origem=r.origem, arquivo=r.arquivo, endereco=f'0x{r.deslocamento:06X}',
                          virtual=f'0x{base + r.deslocamento:08X}', codificacao=r.info.get('codificacao', 'utf-16le'),
-                         referencia=tipo, n_refs=len(onde),
+                         referencia=tipo, todos_os_tipos=' '.join(todos), n_refs=len(onde),
                          onde_esta_a_referencia=' '.join(f'{k.rsplit("/", 1)[-1]}@0x{p:X}' for k, p in onde[:5]),
                          texto=r.texto[:120]))
     SAI = SAIDA / ('verificacao' + (f'_{nome}' if nome else ''))

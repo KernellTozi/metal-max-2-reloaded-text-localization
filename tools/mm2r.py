@@ -3,7 +3,8 @@ on their own, with the same arguments).
 
     python -X utf8 -B tools/mm2r.py <command> [arguments of that step]
     python -X utf8 -B tools/mm2r.py help              list of commands
-    python -X utf8 -B tools/mm2r.py pipeline          extract -> labels -> export -> pot -> audit -> refs (no ROM written)
+    python -X utf8 -B tools/mm2r.py pipeline          labels -> export -> pot -> audit -> refs (needs `extract` first;
+                                                      writes no ROM)
 
 Typical translation workflow:
     mm2r.py extract "<original.nds>"          00  extracted files + manifest (SHA-256 of the ROM)

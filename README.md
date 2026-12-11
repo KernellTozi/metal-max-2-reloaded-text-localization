@@ -1,6 +1,8 @@
 # Metal Max 2: Reloaded — text documentation and localization toolkit (Japanese)
 
-A technical map of **every piece of text** in *Metal Max 2: Reloaded* (Nintendo DS, Enterbrain / KADOKAWA GAMES, 2011), extracted byte by byte from the original Japanese cartridge, including the Download Play child program stored inside it.
+[![tests](https://github.com/KernellTozi/metal-max-2-reloaded-text-localization/actions/workflows/tests.yml/badge.svg)](https://github.com/KernellTozi/metal-max-2-reloaded-text-localization/actions/workflows/tests.yml)
+
+A technical map of **the text found** in *Metal Max 2: Reloaded* (Nintendo DS, Enterbrain / KADOKAWA GAMES, 2011), extracted byte by byte from the original Japanese cartridge, including the Download Play child program stored inside it.
 
 It exists to help fans translate the game into **any language**, from the original ROM to a translated ROM and a patch:
 
@@ -8,7 +10,20 @@ It exists to help fans translate the game into **any language**, from the origin
 ROM → extraction → .pot → (your translation) → .po → checks → rebuilt ROM → .bps / .xdelta patch
 ```
 
- Everything the game can show is located here: dialogue, shop window titles, system and battle messages, item, enemy, skill and vehicle names, descriptions, the hunting guide, WANTED information, staff credits, strings inside the executable and its overlays, the DS menu title and the text drawn inside images. Each text has the key that finds it in its file. The docs also cover the file formats, the control codes and the size limits you need to put a translation back.
+### What this repository is, and is not
+
+- It is a **technical reference** (formats, control codes, limits, where each text lives) and an **optional
+  toolkit**. The knowledge in `docs/` is useful even if you never run our code.
+- The chain above is **one way** to use it, not a required method. Keep your own prompts, tools, text manager,
+  programming language, AI agent or half-finished translation, and take only the parts you need: one step
+  ([docs/TOOLS_MAP.md](docs/TOOLS_MAP.md)), one Python module ([docs/MODULES.md](docs/MODULES.md)), or only the
+  documentation.
+- It does not choose a target language, a translation tool or an AI system for you, and it does not teach
+  translation itself. Its job is to spare you from rediscovering how the game works inside.
+- Every claim says how strong its evidence is ([docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md)). **Nothing is
+  gameplay-confirmed yet.**
+
+ Everything the readers and scans found is located here: dialogue, shop window titles, system and battle messages, item, enemy, skill and vehicle names, descriptions, the hunting guide, WANTED information, staff credits, strings inside the executable and its overlays, the DS menu title and the text drawn inside images. Each text has the key that finds it in its file. The docs also cover the file formats, the control codes and the size limits you need to put a translation back.
 
 > **This repository does not contain the game, and it does not contain the game's text.** It holds documentation, tools and a text map (IDs, addresses, sizes, codes, hashes). The tools regenerate the Japanese text from **your own legally obtained copy**.
 
@@ -18,7 +33,7 @@ ROM → extraction → .pot → (your translation) → .po → checks → rebuil
 
 | Folder | What is in it |
 |---|---|
-| [`docs/`](docs/) | [File formats](docs/FILE_FORMATS.md) · [Control codes](docs/CONTROL_CODES.md) · [Translation guide](docs/TRANSLATION_GUIDE.md) · [Putting a translation back](docs/REINSERTION.md) · [Graphics](docs/GRAPHICS.md) · [Executable strings](docs/EXECUTABLE_STRINGS.md) · [Tools for translators](docs/TRANSLATOR_TOOLS.md) · [Known issues](docs/KNOWN_ISSUES.md) · [Testing](docs/TESTING.md) · [Text in images](docs/TEXT_IN_IMAGES.md) · [Sources and hashes](docs/SOURCES.md) · [Data dictionary](docs/DATA_DICTIONARY.md) |
+| [`docs/`](docs/) | [Tools map](docs/TOOLS_MAP.md) · [Using the modules](docs/MODULES.md) · [File formats](docs/FILE_FORMATS.md) · [Control codes](docs/CONTROL_CODES.md) · [Translation guide](docs/TRANSLATION_GUIDE.md) · [Putting a translation back](docs/REINSERTION.md) · [Graphics](docs/GRAPHICS.md) · [Executable strings](docs/EXECUTABLE_STRINGS.md) · [Tools for translators](docs/TRANSLATOR_TOOLS.md) · [Known issues](docs/KNOWN_ISSUES.md) · [Testing](docs/TESTING.md) · [Text in images](docs/TEXT_IN_IMAGES.md) · [Sources and hashes](docs/SOURCES.md) · [Data dictionary](docs/DATA_DICTIONARY.md) |
 | [`tools/`](tools/) | Python tools (standard library; Pillow only for the optional contact sheets). They unpack the ROM, redo the whole extraction, export gettext templates, check a translation, edit images, rebuild the ROM, make patches and check a translated build for leftovers. `tools/mm2r.py` runs any step by name. Synthetic self-tests in `tools/testes/`, run by GitHub Actions on Windows and Linux. |
 | [`data/`](data/) | The data files, all **without the text**: <ul><li>map of all 32,638 texts (file, key, offset, bytes, pages, codes, script label, hash);</li><li>inventory of the 16,665 files;</li><li>coverage proof;</li><li>control-code census;</li><li>size budgets;</li><li>list of images with text.</li></ul> |
 
@@ -55,16 +70,16 @@ The tools and data use Portuguese names (`dialogos`, `chave`, `arquivo`…); [do
 | Development notes | 25 | 366 | `.TXT`, `.BAT` |
 | Text in images | 90 images with Japanese (+23 with English, 9 logos) | — | [docs/TEXT_IN_IMAGES.md](docs/TEXT_IN_IMAGES.md) |
 
-- **Total:** 32,638 texts in 611 files, out of 16,665 files read: 20 loose NitroFS files and executable parts (header, banner, ARM9, ARM7, overlays), 16,640 members of 899 `pack_data.pak` packages, and the 5 files of the Download Play child.
+- **Total:** 32,638 texts in 611 files (31,812 without the 826 internal map IDs, which are never shown; this is the total that `progress` counts), out of 16,665 files read: 20 loose NitroFS files and executable parts (header, banner, ARM9, ARM7, overlays), 16,640 members of 899 `pack_data.pak` packages, and the 5 files of the Download Play child.
 - **Script labels:** the dialogue ID is the CRC32 of an ASCII script label. 8,931 of the 12,478 labels were recovered, so 13,748 of the 19,973 dialogue pages carry the name of the script label that calls them. 1,093 labels were found as text; the others were rebuilt by numeric variation and are marked as inferred ([TRANSLATOR_TOOLS.md](docs/TRANSLATOR_TOOLS.md)).
 - **Control codes:** 81 distinct forms, 7,133 occurrences.
 - **Window:** 99% of dialogue pages have at most 3 lines of 17 full-width characters.
 
-## How we know nothing was left out
+## How we checked that nothing was left out
 
 1. **Every file** was listed (16,665 files) and scanned byte by byte for UTF-16LE, Shift-JIS and UTF-8. The scan also covers the inside of BLZ (executable and overlays), LZ10/LZ11 and the game's `NCPS` container (720 package members).
 2. Every format that holds text has its own reader. Each reader follows the file's structure (IDs, pointers, tables) instead of guessing.
-3. For every file, the Japanese characters found by the raw scan were compared with those exported by the readers ([`data/cobertura.tsv`](data/cobertura.tsv)). Result: **no file has Japanese text outside the export.**
+3. For every file, the Japanese characters found by the raw scan were compared with those exported by the readers ([`data/cobertura.tsv`](data/cobertura.tsv)). Result: **no file has more Japanese characters found by the scan than exported**, within what a byte scan can see (text drawn in images is covered by step 6 below; text built at run time from codes is not text in the files).
    - 16,422 files match exactly.
    - 243 files without a reader were reviewed one by one, mostly collision (`.COL`), camera (`.TCP`) and animation (`.ADB`) data. Their fragments are binary data that happens to look like kanji.
 4. A deeper pass (`tools/05_verificacao_profunda.py`) re-scanned the 16,664 files and found 5,790 compressed blocks embedded in other files. It also searched the 11 executables for strings in other encodings. It found nothing new: only text already exported and binary noise.

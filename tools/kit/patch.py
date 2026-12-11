@@ -4,8 +4,9 @@ Both encoders are pure Python and check themselves by applying the patch they ma
 - BPS: one file, CRC32 of source, target and patch inside; applied by common patchers (Flips, beat,
   web ROM patchers). Supports files over 16 MiB (unlike IPS).
 - VCDIFF: plain RFC 3284 (no secondary compression, no application checksum), windows of 8 MiB of target.
-  The decoder here implements the RFC default code table. Compatibility with the xdelta3 program itself
-  has NOT been tested here (the project does not run third-party binaries): test it before relying on it.
+  The decoder here implements the RFC default code table. The tests decode every patch with a second, separately
+  written decoder; the Linux CI job also applies them with the xdelta3 program (`xdelta3 -d`), except an empty
+  target, which xdelta3 refuses to write.
 """
 from __future__ import annotations
 

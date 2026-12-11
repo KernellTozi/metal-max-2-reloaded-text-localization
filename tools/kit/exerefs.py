@@ -57,9 +57,20 @@ class Program:
                     if 0x02000000 <= v < 0x02400000:          # main RAM only: keeps the index small
                         self.unaligned[v].append((name, pos))
 
+    def kinds(self, addr: int) -> dict:
+        """{kind: holders} of EVERY kind of reference found for addr (direct, adr_arm, direct_unaligned,
+        adr_thumb). classify() gives only the strongest one; code that MOVES a string must look at all of them: a
+        direct pointer can be rewritten, the other kinds cannot."""
+        out = {}
+        for kind, idx in (('direct', self.direct), ('adr_arm', self.adr_arm),
+                          ('direct_unaligned', self.unaligned), ('adr_thumb', self.adr_thumb)):
+            if idx.get(addr):
+                out[kind] = list(idx[addr])
+        return out
+
     def classify(self, addr: int, block_start: int | None = None):
-        """(kind, holders) for a string at virtual address addr; block_start = address of the first string of the
-        contiguous run of strings that holds it (None = not in a run)."""
+        """(strongest kind, holders) for a string at virtual address addr; block_start = address of the first string
+        of the contiguous run of strings that holds it (None = not in a run). Other kinds may exist too: kinds()."""
         for kind, idx in (('direct', self.direct), ('adr_arm', self.adr_arm)):
             if idx.get(addr):
                 return kind, idx[addr]

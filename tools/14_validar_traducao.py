@@ -24,14 +24,22 @@ Checks (errors stop the build; warnings are for review):
 - --files: whole files rebuilt by step 17 (graphics) replace the originals; each must match the original it was
   made from (SHA-256 in files_manifest.json) and must not also be changed by the translation;
 - then a full DRY RUN of the build in memory: every file is rebuilt and read back. Nothing is written.
-Exit code 0 = no error, 1 = errors. Report: saida/validacao/problemas.tsv and resumo.json (always rewritten).
+Validation levels (resumo.json 'level' says which ones ran; none of them is a gameplay test):
+  text        keys, originals, control codes, fonts, widths. Runs without the ROM.
+  structural  provenance of every input, extraction folders, --files against the ROM. Needs the extraction.
+  dry_run     every file rebuilt in memory and read back. Needs --rom.
+  build       (step 15) the ROM written to disk and read back; patches_verified: each patch applied with the
+              built-in decoder gives the same ROM. gameplay: only a person playing can confirm it.
+Without --rom the result is NOT a confirmation that the build works.
+Exit code 0 = no error, 1 = errors. Report: saida/validacao/problemas.tsv and resumo.json. The old reports are
+removed when a run starts; if a run stops on an unexpected error, resumo.json says status 'failed' and why.
 """
 import hashlib
 import json
 import sys
 from pathlib import Path
 
-from comum import P, SAIDA, fontes, manifesto, proveniencia, gravar_json, limpar_relatorios
+from comum import P, SAIDA, conferir_extracao, fontes, manifesto, proveniencia, gravar_json, limpar_relatorios
 from kit import nftr, translation as T, widths as W
 from kit.rombuild import Build
 from textdoc import registros as R
@@ -82,6 +90,16 @@ def check_sources(fs, rom_bytes, sources, allow_other, probs):
     ref = man.get('rom_sha256')
     if not ref:
         probs.append((lvl, '-', '-', 'no extraction manifest (manifesto.json of step 00) next to the extracted folders'))
+    for why in man.get('mixed', []):
+        probs.append((lvl, '-', '-', f'mixed extraction: {why}'))
+    if ref:
+        ext = conferir_extracao(fs)
+        if ext.get('extra'):
+            probs.append((lvl, '-', '-', f'{len(ext["extra"])} file(s) in the extracted folders are not in its manifest '
+                                         f'(left by an older extraction?), e.g. {ext["extra"][0]}: extract again into an empty folder'))
+        if ext.get('missing'):
+            probs.append((lvl, '-', '-', f'{len(ext["missing"])} file(s) of the manifest are missing from the extracted '
+                                         f'folders, e.g. {ext["missing"][0]}'))
     if rom_bytes is not None:
         got = hashlib.sha256(rom_bytes).hexdigest()
         if ref and got != ref:
@@ -97,13 +115,28 @@ def check_sources(fs, rom_bytes, sources, allow_other, probs):
             probs.append((lvl, '-', '-', f'{name} has no source id: run it again with this version of the tools'))
         elif ref and src != ref:
             probs.append((lvl, '-', '-', f'{name} was made from another ROM ({src[:12]}…): run it again'))
+    export_sha = None
     for f, src in sources.items():
         if src is None:
             if f.endswith('.po'):
                 probs.append(('warning', f, '-', 'no X-Source-SHA256 in the header (.pot from an older version)'))
+            else:
+                probs.append(('warning', f, '-', 'provenance not verifiable (optional: a source_sha256 column or '
+                                                 f'{Path(f).name}.source.json); originals are still compared'))
         elif ref and src != ref:
-            probs.append((lvl, f, '-', f'.po made from another ROM ({src[:12]}…)'))
+            probs.append((lvl, f, '-', f'{Path(f).suffix[1:]} made from another ROM ({src[:12]}…)'))
+        if not f.endswith('.po'):
+            exp = T.table_provenance(Path(f)).get('export_sha256')
+            if exp:
+                export_sha = export_sha or _sha256(SAIDA / 'textos_origem/todos.tsv')
+                if exp != export_sha:
+                    probs.append(('warning', f, '-', 'made from another export (export_sha256 differs from step 02 '
+                                                     'output): keys may have changed; originals are compared'))
     return ref
+
+
+def _sha256(p):
+    return hashlib.sha256(Path(p).read_bytes()).hexdigest() if Path(p).is_file() else None
 
 
 def load_files(folder, fs, build, entries, probs):
@@ -136,9 +169,12 @@ def load_files(folder, fs, build, entries, probs):
             continue
         if build is not None:
             try:
-                build.get(key)
+                in_rom = build.get(key)
             except KeyError:
                 probs.append(('error', key, '-', 'not a file of the ROM'))
+                continue
+            if hashlib.sha256(in_rom).hexdigest() != m['original_sha256']:
+                probs.append(('error', key, '-', '--files was made from a file that differs from the one in --rom'))
                 continue
             build.put(key, data)
         n += 1
@@ -150,6 +186,19 @@ def run(args, write=None):
     paths = [a for a in args if not a.startswith('--')]
     if not paths:
         sys.exit(__doc__)
+    out = SAIDA / 'validacao'
+    limpar_relatorios(out)                       # an old report must never pass for this run
+    gravar_json(out / 'resumo.json', dict(status='running', translation=str(paths[0])), proveniencia())
+    try:
+        return _run(opt, paths, write, out)
+    except BaseException as e:                   # keep the diagnosis; the exception still goes up
+        if not isinstance(e, SystemExit) or e.code not in (None, 0):
+            gravar_json(out / 'resumo.json', dict(status='failed', error=f'{type(e).__name__}: {e}',
+                                                  translation=str(paths[0])), proveniencia())
+        raise
+
+
+def _run(opt, paths, write, out):
     allow = '--allow-suspicious' in opt
     fs = fontes()
     probs = []
@@ -158,7 +207,8 @@ def run(args, write=None):
     rom = Path(opt['--rom']) if '--rom' in opt else Path(getattr(P, 'ROM_ORIGINAL', '') or '-')
     rom_bytes = rom.read_bytes() if rom.is_file() else None
     if rom_bytes is None:
-        probs.append(('warning', '-', '-', 'dry run skipped: give the original ROM with --rom=<file.nds>'))
+        probs.append(('warning', '-', '-', 'dry run skipped: give the original ROM with --rom=<file.nds> '
+                                           '(text level only: NOT a confirmation that the build works)'))
     source = check_sources(fs, rom_bytes, sources, '--allow-other-source' in opt, probs)
     build = Build(rom_bytes) if rom_bytes is not None else None
     n_files = load_files(opt['--files'], fs, build, entries, probs) if '--files' in opt else 0
@@ -174,23 +224,30 @@ def run(args, write=None):
                      allow_exe_repack='--allow-exe-repack' in opt)
     errors = [p for p in probs if p[0] == 'error']
     report = None
+    level = ['text', 'structural']
     if not errors and build is not None:
         refs, _ = T.load_nam_refs(SAIDA / 'referencias_nam/nam_references.json')
+        stage = 'dry run'
         try:
             report = T.plan(build, entries, records, refs, allow_suspicious=allow, exe_cfg=P.EXECUTAVEIS,
                             allow_exe_repack='--allow-exe-repack' in opt)
             if write is not None:
-                write(build, report, dict(source=source, previews=previews, sources=sources, rom=rom_bytes))
+                stage = 'build'
+                build_level = write(build, report, dict(source=source, previews=previews, sources=sources,
+                                                        rom=rom_bytes))
+                level += ['dry_run'] + list(build_level or ['build'])
             else:
                 build.result()
+                level.append('dry_run')
         except ValueError as e:
-            probs.append(('error', '-', '-', f'dry run failed: {e}'))
-    out = SAIDA / 'validacao'
+            probs.append(('error', '-', '-', f'{stage} failed: {e}'))
     limpar_relatorios(out)
     R.gravar(out / 'problemas.tsv', [dict(nivel=a, arquivo=b, chave=c, mensagem=d) for a, b, c, d in probs],
              campos=['nivel', 'arquivo', 'chave', 'mensagem'])
     n_err = sum(p[0] == 'error' for p in probs)
-    summary = dict(entries=len(entries), whole_files=n_files, errors=n_err, warnings=len(probs) - n_err,
+    summary = dict(status='errors' if n_err else 'ok', level=level if not n_err else level[:2],
+                   not_checked=[x for x in ('dry_run', 'build', 'patches_verified') if x not in level] + ['gameplay'],
+                   entries=len(entries), whole_files=n_files, errors=n_err, warnings=len(probs) - n_err,
                    files=len(report) if report else None, translation_files=len(sources))
     gravar_json(out / 'resumo.json', summary, proveniencia(fs, rom_given=bool(rom_bytes)))
     print(json.dumps(summary))

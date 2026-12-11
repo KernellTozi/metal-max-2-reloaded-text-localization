@@ -22,11 +22,25 @@ python -X utf8 -B tools/15_montar_rom.py D:\my_translation --rom="D:\dumps\mm2r.
 ```
 
 - **14** checks every entry and then does a full build **in memory** (dry run). It writes
-  `saida/validacao/problemas.tsv` and `resumo.json` (always rewritten, even when empty) and exits with code 1 if
-  there is any error.
+  `saida/validacao/problemas.tsv` and `resumo.json` and exits with code 1 if there is any error. The old reports
+  are removed when it starts; if it stops on an unexpected error, `resumo.json` says `status: failed` and why.
+  `resumo.json` also says which **validation levels** ran (`level`) and which did not (`not_checked`):
+
+  | Level | What it means | Needs |
+  |---|---|---|
+  | `text` | keys, originals, control codes, fonts, widths | the export (02) |
+  | `structural` | provenance of every input, extraction folders, `--files` against the ROM | the extraction (00) |
+  | `dry_run` | every changed file rebuilt in memory and read back | `--rom` |
+  | `build` | (step 15) the ROM written to disk and read back | step 15 |
+  | `patches_verified` | (step 15) each patch applied to the original gives the new ROM | `--bps` / `--xdelta` |
+  | `gameplay` | the game shows it right | a person playing: never automated |
+
+  Without `--rom`, only the text level runs: that is **not** a confirmation that the build works.
 - **15** runs the same checks and builds everything in a temporary folder next to `--out`. There it reads the new
   ROM back and applies each patch to the original, which must give the new ROM byte for byte. Only then does it
-  move the files to their names. It refuses to start if any output already exists or is the original ROM.
+  move the files to their names, the report last (a report next to the ROM means the delivery finished). If a move
+  fails half way, the outputs this run already moved are removed again. It refuses to start if any output already
+  exists or is the original ROM.
   `--bps` and `--xdelta` also write the patches. `<out>.report.json` lists what was written where.
 - You can translate a part of the game: entries with an empty `msgstr` and entries marked `fuzzy` are skipped.
 - TSV also works.
@@ -35,6 +49,11 @@ python -X utf8 -B tools/15_montar_rom.py D:\my_translation --rom="D:\dumps\mm2r.
   - Encoding: UTF-8, with or without BOM, or UTF-16 with BOM (the formats spreadsheet programs save).
   - Write a line break as `\n` or as a real line break inside a quoted cell, and a page break as `\0`.
   - An empty `traducao` is skipped; `<!empty>` means an empty string on purpose.
+  - Provenance is **optional** for a TSV, so a table made by any other tool works. To have it checked like a
+    `.po`, add a `source_sha256` column (the SHA-256 of your original ROM, the same on every row) or a side file
+    `<name>.tsv.source.json` with `{"rom_sha256": "…", "export_sha256": "…"}` (`export_sha256` = SHA-256 of
+    `saida/textos_origem/todos.tsv`). Without them, step 14 reports "provenance not verifiable" as a warning, and
+    still compares the `original` column if there is one.
 - Graphics edited with step 17 are added with `--files=<folder>` ([GRAPHICS.md](GRAPHICS.md)).
 - One command for everything: `tools/mm2r.py` ([TRANSLATOR_TOOLS.md](TRANSLATOR_TOOLS.md)).
 
@@ -48,7 +67,11 @@ Every report and template names the ROM it came from (SHA-256) and the toolkit v
 - the reference map (13);
 - the reports of 14 and 15, and the graphics manifest (17).
 
-Step 14 compares them all with `--rom`. A mismatch is an error, because keys and offsets from another dump or
+Step 14 compares them all with `--rom`. It reads the manifest of **every** source folder (`rom`, `pak`, `child`):
+folders from different extractions, a folder without a manifest, files that the manifest does not list (left by an
+older extraction) and missing files are reported. Step 00 refuses to extract into a folder that already holds an
+extraction, so old and new files cannot mix; it deletes nothing. Graphics from step 17 (`--files`) are checked
+against the file inside the ROM given with `--rom`. A mismatch is an error, because keys and offsets from another dump or
 version would write to the wrong place. `--allow-other-source` turns it into a warning, for when you know why.
 A `msgid` that differs from your extraction is also an error (`--allow-changed-msgid` to accept it).
 

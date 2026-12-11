@@ -15,6 +15,11 @@
 **No claim in this repository is gameplay-confirmed yet.** No translated build made with these tools has been
 played.
 
+How each tool and module is rated (validated, reviewed, experimental, maintainer): [TOOLS_MAP.md](TOOLS_MAP.md) and
+[MODULES.md](MODULES.md). Validation levels of a translation (text, structural, dry run, build, patches verified;
+gameplay is never automated) are written by step 14 in `saida/validacao/resumo.json` (`level`, `not_checked`).
+A check without the original ROM is the text level only: it does not show that the build works.
+
 ## Coverage of the text
 
 | Claim | Class |
@@ -26,6 +31,7 @@ played.
 | Debug menus, development notes (25), script keys (263), the internal map-ID list (826) | internal |
 | Script literals (`.NUT`) other than keys and debug | potentially visible; which ones appear is pending |
 | Executable strings without a direct pointer (16: 14 reached as base + offset, 2 with no reference found) | potentially visible; pending |
+| Executable strings with a direct pointer and another kind of reference (6) | proven (step 05); never relocated |
 | Executable strings flagged suspicious (38: one character, or mixed with ASCII) | hypothesis: some are labels, some are data; refused unless `--allow-suspicious` |
 | Text drawn in images: 124 images with text (90 Japanese) | proven by visual review of all 12,498 images |
 
@@ -33,11 +39,11 @@ played.
 
 | # | Limit | Class | Effect | Way around |
 |---|---|---|---|---|
-| 1 | Executable strings longer than their slot | tool limit | Allowed only with `--allow-exe-repack`, only inside their run, only when every string of the run has direct pointers alone. 21 runs are blocked (pointer into the middle, suspicious string, base + offset access, pointer from another overlay). | Shorter wording; [EXECUTABLE_STRINGS.md](EXECUTABLE_STRINGS.md) |
+| 1 | Executable strings longer than their slot | tool limit | Allowed only with `--allow-exe-repack`, only inside their run, only when every string of the run is reached by direct pointers and by no other kind of reference (2.1.0 looked only at the strongest kind: fixed in 2.1.1). Blocked runs: see [EXECUTABLE_STRINGS.md](EXECUTABLE_STRINGS.md) (pointer into the middle, ADR or unaligned reference, suspicious string, base + offset access, pointer from another overlay, mixed encodings). | Shorter wording |
 | 2 | A data word equal to a string address is rewritten with the real pointers | hypothesis (risk) | Possible corruption, only when strings are relocated | Check every screen with relocated strings |
 | 3 | Fonts have no accented Latin letters | proven | Refused by step 14 until glyphs are added | `--glyphs` ([REINSERTION.md](REINSERTION.md) §5); glyphs are drawn by hand |
 | 4 | Script literals (`.NUT`) are Shift-JIS | proven | No accented Latin letters there | Most are keys, flags or debug |
-| 5 | Line widths are checked against the widest original line of each group, not each real window | tool limit | A line can pass the check and still overflow a narrow window | Emulator test |
+| 5 | Line widths are checked against the widest original line of each group, not each real window | tool limit | A line can pass the check and still overflow a narrow window. Substitutions (`$_0`, `%s`…) are estimated (`LARGURA_SUBSTITUICAO` characters of the widest glyph), also when choosing the widest branch of a condition | Emulator test |
 | 6 | Name buffers (fixed sizes in memory for item, enemy and skill names) are not measured | pending | Long names may be cut or overwrite neighbours | Keep names near the original length; test menus |
 | 7 | 128 `.NAM` strings have no known reference table | proven (all 16,628 files searched) | They change only in place (same length or shorter) | [REINSERTION.md](REINSERTION.md) §4 |
 | 8 | Which screens use the `ITEM` font | hypothesis | Characters missing there are only a warning | Add glyphs to both `LC12` and `ITEM` |
@@ -78,7 +84,22 @@ played.
 - **Patches** (proven by test): `.bps` and `.xdelta` are applied to the original during the build and must give the
   new ROM.
   - The synthetic tests also decode both with a second, separately written decoder.
-  - The Linux CI job is set up to apply the VCDIFF test patches with the xdelta3 program. Its result is known only
-    after the first CI run on GitHub (pending).
+  - The Linux CI job applies the VCDIFF test patches with the xdelta3 program (`xdelta3 -d`): passing since
+    2.1.0 (proven by CI). The only cases left out are an empty target file, which xdelta3 refuses to write
+    ("nothing to output"); our own decoder covers them.
 - **Secure-area checksum** (header `0x6C`): untouched. The ARM9 is rebuilt without changing its first 0x4000
   bytes, and changing those bytes is refused.
+
+## Inputs and reports
+
+- **Mixed extractions** (proven by test): step 14 checks the manifest of every source folder, not only the first,
+  and lists files present in the extracted folders that the manifest does not know (left by an older extraction)
+  or that are missing. Step 00 refuses to extract into a folder that already holds an extraction. Nothing is
+  deleted for you.
+- **Graphics from step 17** are checked against the file in the ROM given with `--rom` (SHA-256), not only
+  against the extracted folder.
+- **TSV provenance is optional**: a plain TSV from any tool still works; step 14 says "provenance not
+  verifiable" (warning) and still compares the optional `original` column.
+- **Reports**: step 14 removes its old reports when it starts; if it stops on an unexpected error, `resumo.json`
+  says `status: failed` and why. Step 15 delivers all or nothing: the report is moved last, and a failed move
+  removes the outputs that this run had already moved.

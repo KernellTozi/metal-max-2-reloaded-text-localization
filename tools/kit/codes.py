@@ -10,14 +10,16 @@ text box must stay exactly as it is:
 | page        | NUL (`{END TEXTBOX}`)                   | same number of pages                                    |
 | control     | `$WW $WP $WZ $WC $WQ $WT $WO`, `@k`,    | same sequence, page by page (same order, same values)   |
 |             | `@wN` (pause), `@xNNN` `@yNNN` (column) |                                                         |
-| choice      | `$WSA(…)`, `$WSA1(…)`, `$WSB(…)`         | in the control sequence; same number of options         |
-| condition   | `$?s(…)`, `$?m(…)`, `$?r(…)`, `$?rN/D(…)` | same codes per page (any position), same option count, same N/D, same nesting |
-| variable    | `$_0…$_9 $_I $_K $_M $_N`, `$np… $nt…`,  | same multiset per page (any position, any order)        |
+| choice      | `$WSA(…)`, `$WSA1(…)`, `$WSB(…)`         | in the control sequence; same number of options; each option keeps its own variables and conditions |
+| condition   | `$?s(…)`, `$?m(…)`, `$?r(…)`, `$?rN/D(…)` | same conditions per page (any position), same option count, same N/D; **each branch keeps its own variables and nested conditions, in branch order** |
+| variable    | `$_0…$_9 $_I $_K $_M $_N`, `$np… $nt…`,  | outside conditions/choices: same multiset per page (any position, any order); inside a branch or option: same multiset in THAT branch |
 |             | `$nm… $nk $nc0`, `$BN $BI $BD`          |                                                         |
 | printf      | `%d %s %5g %ls %.1f %x …`                 | same sequence (printf fills them left to right)         |
 
 Arguments of choices and conditions are text: they are parsed recursively (a condition can hold variables and other
-conditions; one original line nests five `$?r`). A `$` or `@` that does not start a known code, an unclosed option
+conditions; one original line nests five `$?r`). Each condition is compared as a tree: `$?s($_0,$_1)` and
+`$?s($_1,$_0)` are different (the game shows option 1 or 2 depending on the condition, so swapping what the branches
+hold swaps the meaning); moving words or variables inside the same branch is safe. A `$` or `@` that does not start a known code, an unclosed option
 list and empty options are errors. Plain parentheses in text are ordinary characters; a stray `)` inside an option
 list ends it early, which changes the option count and is reported.
 """
@@ -37,9 +39,9 @@ STRAY = re.compile(r'\$[A-Za-z_?]|@ ?[A-Za-z]')
 
 @dataclass
 class Page:
-    control: list = field(default_factory=list)          # ordered: ('ctl', code) / ('choice', name, n options)
-    variables: collections.Counter = field(default_factory=collections.Counter)
-    conditions: collections.Counter = field(default_factory=collections.Counter)
+    control: list = field(default_factory=list)          # ordered: ('ctl', code) / ('choice', name, n, option trees)
+    variables: collections.Counter = field(default_factory=collections.Counter)   # outside any branch
+    conditions: collections.Counter = field(default_factory=collections.Counter)  # (code, branch trees) at this level
     printf: list = field(default_factory=list)
     errors: list = field(default_factory=list)
 
@@ -67,8 +69,17 @@ def _split_args(t: str, i: int):
     raise ValueError('unclosed "(" after a choice/condition code')
 
 
-def _parse_into(t: str, page: Page, printf: bool, depth: int):
+def _branch(t: str, page: Page, printf: bool, depth: int):
+    """Parse one option/branch; its variables and conditions stay inside it: returns its tree."""
+    sub = Page()
+    _parse_into(t, page, printf, depth, sub.variables, sub.conditions)
+    return (tuple(sorted(sub.variables.items())), tuple(sorted(sub.conditions.items(), key=repr)))
+
+
+def _parse_into(t: str, page: Page, printf: bool, depth: int, variables=None, conditions=None):
     top = depth == 0
+    variables = page.variables if variables is None else variables
+    conditions = page.conditions if conditions is None else conditions
     i = 0
     while i < len(t):
         m = CHOICE.match(t, i)
@@ -82,9 +93,8 @@ def _parse_into(t: str, page: Page, printf: bool, depth: int):
                 page.errors.append(f'{m.group(0)} inside another code')
             if any(a.strip() == '' for a in args):
                 page.errors.append(f'{m.group(0)}…): an option is empty')
-            page.control.append(('choice', m.group(0)[:-1], len(args)))
-            for a in args:
-                _parse_into(a, page, printf, depth + 1)
+            trees = tuple(_branch(a, page, printf, depth + 1) for a in args)
+            page.control.append(('choice', m.group(0)[:-1], len(args), trees))
             i = j
             continue
         m = CONDITION.match(t, i)
@@ -94,9 +104,8 @@ def _parse_into(t: str, page: Page, printf: bool, depth: int):
             except ValueError as e:
                 page.errors.append(str(e))
                 return
-            page.conditions[(f'$?{m.group(1)}', len(args), depth)] += 1   # (code, options, nesting level)
-            for a in args:
-                _parse_into(a, page, printf, depth + 1)
+            trees = tuple(_branch(a, page, printf, depth + 1) for a in args)
+            conditions[(f'$?{m.group(1)}', trees)] += 1
             i = j
             continue
         m = CONTROL.match(t, i)
@@ -108,7 +117,7 @@ def _parse_into(t: str, page: Page, printf: bool, depth: int):
             continue
         m = VARIABLE.match(t, i)
         if m:
-            page.variables[m.group(0)] += 1
+            variables[m.group(0)] += 1
             i = m.end()
             continue
         if printf:
@@ -121,6 +130,19 @@ def _parse_into(t: str, page: Page, printf: bool, depth: int):
         if m:
             page.errors.append(f'unknown code {t[i:i + 4]!r}')
         i += 1
+
+
+def tree_text(tree) -> str:
+    """Readable form of a branch tree: '$_0 $?s(... | ...)'."""
+    vs, cs = tree
+    parts = [f'{v}' + (f'x{n}' if n > 1 else '') for v, n in vs]
+    parts += [cond_text(c) + (f'x{n}' if n > 1 else '') for c, n in cs]
+    return ' '.join(parts) or '-'
+
+
+def cond_text(cond) -> str:
+    code, trees = cond
+    return f'{code}(' + ' | '.join(tree_text(t) for t in trees) + ')'
 
 
 def parse(text: str, printf: bool = False) -> list[Page]:
@@ -157,15 +179,18 @@ def compare(original: str, translation: str, printf: bool | None = None) -> list
             out.append(where + f'substitutions changed: missing {dict(pa.variables - pb.variables)} '
                                f'extra {dict(pb.variables - pa.variables)}')
         if pa.conditions != pb.conditions:
-            out.append(where + f'conditions changed: missing {dict(pa.conditions - pb.conditions)} '
-                               f'extra {dict(pb.conditions - pa.conditions)}')
+            miss = ', '.join(cond_text(c) for c in (pa.conditions - pb.conditions).elements()) or '-'
+            extra = ', '.join(cond_text(c) for c in (pb.conditions - pa.conditions).elements()) or '-'
+            out.append(where + f'conditions changed (count, options, or what each branch holds): missing {miss}; '
+                               f'extra {extra}')
         if pa.printf != pb.printf:
             out.append(where + f'printf formats must keep their order: {pa.printf} -> {pb.printf}')
     return out
 
 
 def _fmt(seq):
-    return ' '.join(x[1] if x[0] == 'ctl' else f'{x[1]}({x[2]})' for x in seq) or '(none)'
+    return ' '.join(x[1] if x[0] == 'ctl' else f'{x[1]}(' + ' | '.join(tree_text(t) for t in x[3]) + ')'
+                    for x in seq) or '(none)'
 
 
 def visible_text(text: str) -> str:

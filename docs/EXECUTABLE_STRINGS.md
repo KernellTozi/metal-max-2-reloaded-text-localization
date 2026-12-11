@@ -26,6 +26,7 @@ starting at address *A*, it looks for:
 | `none` | nothing found | no |
 
 Result on the Japanese ROM (step 05): **1,807 `direct`, 14 `inside_block`, 2 `none`.**
+6 of the 1,807 strings also have another kind of reference (step 05 column `todos_os_tipos`); they are never moved.
 The 16 strings without a direct reference carry `info.referencia = sem_ponteiro_direto` in the export.
 
 > Version 2.0 reported 410 strings without a direct pointer. That was wrong. 394 of them do have one: the older
@@ -43,6 +44,12 @@ at run time. Those strings are kept where they are.
 | It is longer, without `--allow-exe-repack` | refused by steps 14 and 15 | — |
 | It is longer, with `--allow-exe-repack` | its **run** (the strings stored one after the other around it) is laid out again in the same bytes, and every `direct` pointer to a moved string is rewritten, in every file of the program | proven by test, see §3; in-game effect **pending** |
 
+Before anything is written, every string of a run that holds a change is checked against the bytes really in the
+file: the address is inside the file, the bytes there are the exported text in its own encoding, the terminator
+follows, a UTF-16 string starts on an even address, and no other exported string overlaps it. A record that does
+not match (an export of another ROM version, a wrong offset) stops the build. Each string is written in its own
+encoding: a run that mixes UTF-16 and Shift-JIS can change in place, but is never laid out again.
+
 The run keeps its start and end. Strings stay in their original order. Alignment is 4 when every string of the
 run started on a multiple of 4, otherwise 2 for UTF-16 and 1 for Shift-JIS. If the run does not have room, the tool
 says how many bytes are needed and how many are available: shorten other strings of the same run.
@@ -50,7 +57,10 @@ says how many bytes are needed and how many are available: shorten other strings
 A run is **never** laid out again when:
 
 1. one of its strings is reached by anything other than a `direct` pointer (`adr_*`, unaligned, `inside_block`,
-   `none`);
+   `none`), **also when it has a `direct` pointer as well**: only direct pointers can be rewritten
+   (`Program.kinds()` lists every kind; 2.1.0 looked only at the strongest one, fixed in 2.1.1). A reference whose
+   holder lies inside the bytes of an exported string is ignored: those bytes are text, and any halfword
+   `0xA0xx`–`0xA7xx` of a text decodes as a Thumb `ADR`;
 2. a pointer points into the middle of a string of the run;
 3. one of its strings is flagged suspicious (`info.suspeito`: one character, or mixed with ASCII letters; may be
    data);
@@ -85,16 +95,22 @@ On the Japanese ROM, part C of `tools/16_ida_e_volta.py` does the following:
 
 | Result | Value |
 |---|---:|
-| Runs laid out again | 87 (1,092 strings) |
-| Pointers rewritten | 837 (ARM9 + overlays), 470 (child) |
-| Pointers followed after the rebuild that reach the expected text | 1,525 of 1,525 |
+| Runs laid out again | 86 (1,057 strings) |
+| Pointers rewritten | 803 (ARM9 + overlays), 470 (child) |
+| Pointers followed after the rebuild that reach the expected text | 1,490 of 1,490 |
 | Bytes changed outside the rewritten runs and pointer words | 0 |
-| Runs refused by a blocker | 21 |
+| Runs refused by a blocker | 22 |
 | Runs where the test's own longer text did not fit | 3 |
 | ROM rebuilt (ARM9 BLZ into its original size), files read back identical | yes |
 
 Synthetic tests: `tools/testes/test_exepack.py` (fits in place, needs the flag, run laid out again, no room, pointer
-into the middle, suspicious string, no pointer).
+into the middle, suspicious string, no pointer) and `tools/testes/test_consolidation.py` (a direct pointer plus an
+ARM `ADR` to the same string, Thumb look-alikes inside text, mixed encodings, original bytes, terminator, alignment,
+overlap, characters that the encoding cannot hold).
+
+Version 2.1.0 relocated 87 runs (1,092 strings, 1,525 pointers). In 2.1.1 one more run is blocked: step 05 now
+lists every kind of reference, and 6 strings have a direct pointer **and** another kind (an `ADR` or an unaligned
+reference), which 2.1.0 did not see.
 
 **Pending (gameplay):** whether the screens that show relocated strings display them, and whether any rewritten
 word was data rather than a pointer.

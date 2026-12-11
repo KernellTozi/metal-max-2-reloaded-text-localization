@@ -5,6 +5,11 @@ Input formats
   X-Origem / X-Arquivo name it, msgctxt is the key. Entries with an empty msgstr or the 'fuzzy' flag are skipped.
   '{END TEXTBOX}\\n' stands for NUL and '<!empty>' for an empty string (same convention as the .pot).
 - .tsv: columns origem, arquivo, chave, traducao (optional: original), UTF-8 or UTF-16; see read_tsv().
+  Provenance of a TSV is OPTIONAL (a table made by any other tool works): a column source_sha256 (the SHA-256 of
+  the original ROM, the same value on every row) or a side file <name>.tsv.source.json
+  {"rom_sha256": "...", "export_sha256": "..."} lets step 14 check that it was made from the same ROM and export;
+  without them the provenance is reported as "not verifiable" (a warning), and the optional original column is
+  still compared with the extraction.
 
 check() returns a list of problems: (level, file, key, message), level 'error' or 'warning'. Errors stop the build.
 plan() applies everything to a kit.rombuild.Build (in memory) and returns the per-file report.
@@ -111,6 +116,34 @@ def _decode_table(raw: bytes) -> str:
         raise ValueError(f'not UTF-8 or UTF-16 text (byte 0x{raw[e.start]:02X} at {e.start}): save the table as UTF-8')
 
 
+SOURCE_COLUMNS = ('source_sha256', 'x-source-sha256', 'rom_sha256')
+
+
+def table_provenance(path: Path) -> dict:
+    """Optional provenance of a TSV: {'rom_sha256', 'export_sha256'} from <name>.tsv.source.json and/or the
+    source_sha256 column. {} = not verifiable. Raises ValueError if the table names two different ROMs."""
+    import csv
+    import io
+    out = {}
+    side = Path(str(path) + '.source.json')
+    if side.is_file():
+        d = json.loads(side.read_text(encoding='utf-8-sig'))
+        out = {k: d[k] for k in ('rom_sha256', 'export_sha256') if d.get(k)}
+    rows = csv.reader(io.StringIO(_decode_table(Path(path).read_bytes()), newline=''), delimiter='\t', quotechar='"')
+    header = [h.strip().lower() for h in next(rows, [])]
+    col = next((header.index(c) for c in SOURCE_COLUMNS if c in header), None)
+    if col is not None:
+        vals = {r[col].strip() for r in rows if col < len(r) and r[col].strip()}
+        if len(vals) > 1:
+            raise ValueError(f'{path}: the {header[col]} column names {len(vals)} different ROMs: split the table')
+        if vals:
+            v = vals.pop()
+            if out.get('rom_sha256') and out['rom_sha256'] != v:
+                raise ValueError(f'{path}: {side.name} and the {header[col]} column name different ROMs')
+            out['rom_sha256'] = v
+    return out
+
+
 def read_tsv(path: Path):
     """[(origem, arquivo, key, original or None, translation)] from a tab-separated table.
 
@@ -173,7 +206,8 @@ def po_header(path: Path) -> dict:
 
 
 def read_translations(folder: Path):
-    """(entries, sources): sources = {translation file: X-Source-SHA256 of its .po header or None}."""
+    """(entries, sources): sources = {translation file: ROM SHA-256 named by the file, or None = not verifiable}
+    (.po: X-Source-SHA256 header; .tsv: optional source_sha256 column or <name>.tsv.source.json)."""
     folder = Path(folder)
     files = sorted(folder.rglob('*.po')) + sorted(folder.rglob('*.tsv')) if folder.is_dir() else [folder]
     out, sources = [], {}
@@ -183,7 +217,7 @@ def read_translations(folder: Path):
             sources[str(f)] = po_header(f).get('X-Source-SHA256')
         else:
             out += read_tsv(f)
-            sources[str(f)] = None
+            sources[str(f)] = table_provenance(f).get('rom_sha256')
     return out, sources
 
 

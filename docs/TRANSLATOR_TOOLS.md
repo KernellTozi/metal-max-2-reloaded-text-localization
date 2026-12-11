@@ -10,7 +10,7 @@ contain game text: keep them private.
 ```powershell
 python -X utf8 -B tools/mm2r.py help                       # list of commands
 python -X utf8 -B tools/mm2r.py extract "D:\dumps\mm2r.nds"
-python -X utf8 -B tools/mm2r.py pipeline                   # labels -> export -> pot -> audit -> refs
+python -X utf8 -B tools/mm2r.py pipeline                   # labels -> export -> pot -> audit -> refs (after extract)
 python -X utf8 -B tools/mm2r.py validate D:\my_translation --rom="D:\dumps\mm2r.nds"
 python -X utf8 -B tools/mm2r.py build D:\my_translation --rom="D:\dumps\mm2r.nds" --out=D:\build\mm2r_xx.nds --bps
 ```

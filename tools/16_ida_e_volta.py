@@ -82,6 +82,7 @@ def exe_part(d, records, res, fails):
     for g, cfg in sorted(groups.items()):
         files = {k: b.get(k) for k in cfg}
         prog = Program([(k, files[k], cfg[k]) for k in cfg])
+        text_spans = {k: [(a, z) for a, z, _, _ in X.string_spans(records[k])] for k in cfg}
         changes, expect = collections.defaultdict(dict), {}
         for key in cfg:
             spans = X.string_spans(records[key])
@@ -92,11 +93,11 @@ def exe_part(d, records, res, fails):
             for start, items in sorted(by_run.items()):
                 if len(items) < 2:
                     continue
-                if X.run_blockers(prog, key, files[key], cfg[key], items):
+                if X.run_blockers(prog, key, files[key], cfg[key], items, text_spans):
                     out['runs_skipped_blocked'] += 1
                     continue
                 enc = X._enc(items[0][3])
-                codec, z = X._codec(enc), (1 if enc == 'shift_jis' else 2)
+                codec, z = X._codec(enc)
                 alpha = ASCII if enc == 'shift_jis' else PSEUDO
                 align = 4 if all(a % 4 == 0 for a, *_ in items) else z
                 for grow in (1.6, 1.25):
@@ -136,7 +137,7 @@ def exe_part(d, records, res, fails):
                 e = o
                 while e + z <= len(dd) and dd[e:e + z] != b'\0' * z:
                     e += z
-                have = dd[o:e].decode(X._codec(enc), 'replace')
+                have = dd[o:e].decode(X._codec(enc)[0], 'replace')
                 out['pointers_checked'] += 1
                 if have != want:
                     fails.append(f'exe pointer {hk}@0x{hp:X} -> {have!r:.30} != {want!r:.30}')

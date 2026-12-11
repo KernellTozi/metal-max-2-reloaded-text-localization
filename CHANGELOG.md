@@ -1,5 +1,62 @@
 # Changelog
 
+## 2.1.1 — 2026-12-11 — consolidation: fixes, reuse docs, reliability
+
+The end of the intensive development phase. Each point of an external review was first reproduced with a test
+against 2.1.0 (22 of the 27 new tests fail there), then fixed; points that were already right are listed as such.
+No feature was removed. Nothing changes for a translation that 2.1.0 accepted, except where 2.1.0 was wrong.
+
+### Fixed
+
+- **Executable strings reached by two kinds of reference** (`kit/exerefs.py`, `kit/exepack.py`): a string with a
+  direct pointer *and* an ARM `ADR` (or an unaligned reference) could be moved, because only the strongest kind
+  was looked at. `Program.kinds()` now lists every kind, and a run is moved only when direct pointers are the only
+  references. Thumb `ADR` look-alikes inside the bytes of exported text are ignored, as before. Step 05 writes
+  every kind (`todos_os_tipos`) and counts strings with more than one: 6 on the Japanese ROM. The round trip now
+  relocates 86 runs (1,057 strings, 1,490 pointers followed, 0 wrong) instead of 87; 22 runs are blocked.
+- **Mixed encodings in a run**: each string is written in its own encoding (UTF-16 or Shift-JIS); the room check
+  already did this. A mixed run can change in place and is never laid out again.
+- **Original bytes**: before writing a run, every string with its neighbours is checked against the file: inside
+  the file, bytes equal to the exported text in its encoding, terminator present, UTF-16 on an even address, no
+  overlap with another exported string, characters writable in the encoding.
+- **Conditions and choices** (`kit/codes.py`): `$?s($_0,$_1)` → `$?s($_1,$_0)` was accepted. Each branch now
+  keeps the substitutions and nested conditions it holds; words still move freely.
+- **Widest branch** (`kit/widths.py`): the branch of a condition used for the width check now counts its
+  substitutions (`$_0`, `%s`) at their estimated width, not only its letters.
+- **Extraction provenance** (`comum.manifesto`): every source folder is checked, not only the first one. Folders
+  from different ROMs, a folder without a manifest, and files that the manifest does not list or that are missing
+  are reported by step 14. Step 00 refuses to extract into a folder that already holds an extraction. Nothing is
+  deleted for you.
+- **Graphics from step 17** are checked against the file in the ROM of `--rom`, not only the extraction.
+- **Stale reports** (step 14): old reports are removed when it starts; an unexpected error leaves
+  `resumo.json` with `status: failed` and the error.
+- **Partial delivery** (step 15): outputs are moved with the report last; a failed move removes what this run had
+  already moved. The refusal to overwrite anything is unchanged.
+- **Docs**: the test count of 2.1.0 (73, not 72); the xdelta3 status (passing in CI since 2.1.0); `mm2r.py
+  pipeline` does not extract; coverage wording limited to what a byte scan can show; totals with and without the
+  826 internal map IDs.
+
+### Added
+
+- **Optional TSV provenance** (`kit/translation.py`): a `source_sha256` column or a side file
+  `<name>.tsv.source.json`. A plain TSV still works; step 14 then says "provenance not verifiable".
+- **Validation levels** in the reports: `level` in step 14 `resumo.json`, `checks.levels` in the step 15 report (text, structural, dry_run, build,
+  patches_verified) and `not_checked` (always gameplay). Without `--rom`, only the text level runs.
+- [docs/TOOLS_MAP.md](docs/TOOLS_MAP.md): every tool with inputs, outputs, dependencies, modules, reliability and
+  limits; which ones work alone.
+- [docs/MODULES.md](docs/MODULES.md): how to use each module alone, with synthetic examples that the tests run.
+- README and AGENTS.md: what the repository is and is not (a reference and an optional toolkit, not a required
+  method); CI badge.
+- Tests: `test_consolidation.py` (27: one or more per fixed point), `test_docs_examples.py` (runs every example of
+  MODULES.md). 101 tests in all.
+
+### Checked and already right in 2.1.0
+
+- reordering substitutions outside conditions, and words inside branches, was and is accepted;
+- the room check of a mixed-encoding run already used each string's own encoding;
+- a plain TSV without provenance was and is accepted;
+- Thumb look-alikes inside text were already ignored when the run had no other reference.
+
 ## 2.1.0 — 2026-12-11 — graphics, safer checks, longer executable strings
 
 This version follows an external audit of 2.0.1. Each point was checked against the code and the data before
@@ -51,7 +108,7 @@ changing anything; the results are recorded in the docs with their evidence clas
   pointers followed after the BLZ rebuild, all correct; 0 bytes changed outside the runs and pointers.
 - **CI:** GitHub Actions on Windows and Linux, Python 3.11 and 3.13, synthetic tests only. The Linux job installs
   xdelta3 to apply the VCDIFF test patches.
-- **Tests:** 72 synthetic tests (20 in 2.0). New:
+- **Tests:** 73 synthetic tests (20 in 2.0; this line said 72 until 2.1.1). New:
   - TSV import edge cases;
   - control codes;
   - fonts and widths;
