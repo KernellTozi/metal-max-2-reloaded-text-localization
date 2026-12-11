@@ -253,6 +253,8 @@ class Patches(unittest.TestCase):
         with tempfile.TemporaryDirectory() as t:
             t = Path(t)
             for n, (src, dst) in enumerate(cases()):
+                if not dst:   # xdelta3 refuses to write an empty output ("nothing to output"); our decoder covers it
+                    continue
                 with self.subTest(case=n):
                     (t / 's').write_bytes(src)
                     (t / 'p').write_bytes(patch.make_vcdiff(src, dst))
