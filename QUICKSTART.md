@@ -26,6 +26,16 @@ Optional proof of coverage by byte ranges: `python -X utf8 -B tools/12_auditoria
 Copy `saida/locale/ja_JP/` somewhere, translate the `.pot` files into `.po` with any gettext editor. Read
 [docs/TRANSLATION_GUIDE.md](docs/TRANSLATION_GUIDE.md) first (control codes, what not to translate, window sizes).
 
+While you work:
+
+```powershell
+python -X utf8 -B tools/mm2r.py progress D:\my_translation          # done / pending / fuzzy per category
+python -X utf8 -B tools/mm2r.py jsonl D:\my_translation --out=D:\ctx.jsonl   # every entry with its context
+```
+
+Images with text (menus, battle commands, town maps, intro): export, edit and rebuild them with
+`tools/17_graficos.py` ([docs/GRAPHICS.md](docs/GRAPHICS.md)).
+
 ## 3. Build
 
 ```powershell
@@ -34,7 +44,8 @@ python -X utf8 -B tools/15_montar_rom.py D:\my_translation --rom="D:\dumps\mm2r.
 ```
 
 Fix every error that `14` lists in `saida/validacao/problemas.tsv`, then build. Accented letters need new
-font glyphs: see [docs/REINSERTION.md](docs/REINSERTION.md) §5.
+font glyphs: see [docs/REINSERTION.md](docs/REINSERTION.md) §5. Add `--glyphs=<file>` for new glyphs and
+`--files=<folder>` for images rebuilt by step 17, to both `14` and `15`. Every output of `15` must be a new file.
 
 ## 4. Test
 

@@ -249,7 +249,6 @@ def main():
         t['campos_descartados'] = len(t['_fora'])
     out = SAIDA / 'referencias_nam'
     out.mkdir(parents=True, exist_ok=True)
-    (out / 'nam_references.json').write_text(json.dumps(mapa, indent=1), encoding='utf-8')
     for x in por_pool:
         m = mapa[x['pool']]
         x['tabelas'] = len(m['tables'])
@@ -257,7 +256,9 @@ def main():
         lim = [(0xFFFF if t['width'] == 'u16' else 0xFFFFFFFF) * (1 if t['unit'] == 'byte' else 2) for t in m['tables']]
         m['max_string_start'] = x['maior_inicio_enderecavel'] = min(lim) if lim else ''
         x['tamanho_atual'] = m['size'] = len(pools[x['pool']])
-    (out / 'nam_references.json').write_text(json.dumps(mapa, indent=1), encoding='utf-8')
+    from comum import proveniencia, gravar_json
+    prov = proveniencia(fs)
+    (out / 'nam_references.json').write_text(json.dumps(dict(_meta=prov, **mapa), indent=1), encoding='utf-8')
     for t in tabelas:
         t.pop('_fora', None)
         t.setdefault('campos_descartados', 0)
@@ -269,7 +270,7 @@ def main():
     res = dict(pools=len(pools), tabelas_fortes=len(fortes), candidatos_fracos=len(tabelas) - len(fortes),
                strings_nao_vazias=sum(x['nao_vazias'] for x in por_pool),
                com_referencia=sum(x['com_referencia_conhecida'] for x in por_pool))
-    (out / 'resumo.json').write_text(json.dumps(res, indent=1), encoding='utf-8')
+    gravar_json(out / 'resumo.json', res, prov)
     print(json.dumps(res))
     for x in por_pool:
         print(f"{x['pool'].rsplit('/', 1)[-1]:28} {x['nao_vazias']:5} strings  {x['com_referencia_conhecida']:5} referenced  {x['tabelas']} tables"

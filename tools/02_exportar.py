@@ -11,7 +11,7 @@ Saída: saida/<textos_origem|nome>/todos.tsv, <categoria>.tsv, cobertura.tsv, fa
 import collections
 import json
 import sys
-from comum import P, L, SAIDA, arquivos, args_fontes
+from comum import P, L, SAIDA, arquivos, args_fontes, fontes, proveniencia, gravar_json, limpar_relatorios
 from textdoc import varredura as V
 from textdoc.alfabetos import plausivel
 from textdoc.cobertura import Cobertura
@@ -22,6 +22,8 @@ def main():
     sub, nome = args_fontes(sys.argv[1:])
     PARTE = getattr(P, 'PARTE_COM_TEXTO', None)
     destino = SAIDA / (nome or 'textos_origem')
+    fs = fontes(sub)
+    limpar_relatorios(destino)   # an old run's per-category files must not survive a new export
     cob = Cobertura(P.PERFIL, P.UTF16_EM, getattr(P, 'SJIS_EM', lambda arquivo: False))
     regs, falhas = [], []
     n_arq = 0
@@ -57,12 +59,11 @@ def main():
         gravar(destino / f'{c}.tsv', rs)
     rev = getattr(P, 'RUIDO_REVISADO', ())
     cob.gravar(destino / 'cobertura.tsv', rev)
-    if falhas:
-        gravar(destino / 'falhas.tsv', falhas, campos=['origem', 'arquivo', 'leitor', 'erro'])
+    gravar(destino / 'falhas.tsv', falhas, campos=['origem', 'arquivo', 'leitor', 'erro'])
     falt = cob.faltando(rev)
     resumo = dict(arquivos_lidos=n_arq, registros=len(regs), falhas=len(falhas), arquivos_com_texto_faltando=len(falt),
                   por_categoria={c: len(rs) for c, rs in sorted(por_cat.items(), key=lambda x: -len(x[1]))})
-    (destino / 'resumo.json').write_text(json.dumps(resumo, ensure_ascii=False, indent=1), encoding='utf-8')
+    gravar_json(destino / 'resumo.json', resumo, proveniencia(fs, folders=sorted(sub) or 'projeto.FONTES'))
     print(json.dumps(resumo, ensure_ascii=False, indent=1))
     print('arquivos FALTANDO por extensão:', dict(collections.Counter(l['arquivo'].rsplit('.', 1)[-1] for l in falt).most_common(15)))
     for l in sorted(falt, key=lambda x: -x['faltando'])[:25]:

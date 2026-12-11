@@ -163,3 +163,40 @@ DADOS_PUBLICOS_EXTRAS = ('saida/imagens/texturas_com_texto.tsv',)
 PUBLICO_PODE_TER_ORIGEM = ('tools/leitores.py', 'tools/05_verificacao_profunda.py')
 TROCAS_PUBLICO = ()
 PROIBIDO_PUBLICO = ()
+# ------------------------------------------------------------------ fonts and widths (step 14)
+# The four fonts of the game. Evidence (docs/FONTS.md):
+# - LC12.NFTR (12x11, 7111 glyphs) draws every character of every original text except the WANTED poster names
+#   -> CONFIRMED by data: the general text font (dialogue, menus, descriptions).
+# - 015_WTD16.NFTR (15x16, 104 glyphs) holds exactly the characters of the 42 names of 075_WANTED_DATA.NAM and
+#   nothing else; the executable names it next to the WANTED poster textures -> the poster name font (CONFIRMED by data).
+# - 004_ITEM.NFTR (13x14, 3724 glyphs) is named "Item" in the executable's font table; the screens that use it are
+#   NOT known (HYPOTHESIS: some item/menu screens). Missing glyphs there are warnings.
+# - debug_LC_10.NFTR: same character set as LC12, 9x9; named by the debug menus (HYPOTHESIS: debug only).
+ARQUIVOS_DE_FONTE = ('rom/LC12.NFTR', 'rom/debug_LC_10.NFTR', 'pak/pack_data.pak/004_ITEM.NFTR',
+                     'pak/pack_data.pak/015_WTD16.NFTR')
+
+
+def _wanted(f, rec):
+    return f.endswith('075_WANTED_DATA.NAM') and rec['texto'] != '？？？？？？？？？'
+
+
+def _jogo(f, rec):
+    return rec['categoria'] not in ('scripts', 'texto_simples') and not _wanted(f, rec)
+
+
+# (font file name, predicate(file, record), level when a character is missing, reason)
+FONTES_DO_TEXTO = [
+    ('LC12.NFTR', _jogo, 'error', 'general text font'),
+    ('015_WTD16.NFTR', _wanted, 'error', 'WANTED poster name font'),
+    ('004_ITEM.NFTR', _jogo, 'warning', '"Item" font: screens not identified, may draw this text'),
+]
+
+# Width groups (step 14, kit/widths.py): the widest ORIGINAL line of each group is the reference limit.
+LARGURAS = [
+    (lambda f, r: 'WANTED poster names', _wanted, '015_WTD16.NFTR'),
+    (lambda f, r: f'table {f.rsplit("/", 1)[-1]}', lambda f, r: r['categoria'] == 'tabelas', 'LC12.NFTR'),
+    (lambda f, r: f'executable {f.rsplit("/", 1)[-1]}', lambda f, r: r['categoria'] == 'executavel', 'LC12.NFTR'),
+    (lambda f, r: r['categoria'], _jogo, 'LC12.NFTR'),
+]
+# Estimated width of one substitution ($_0, $np, %s…) in characters of the widest glyph (an ESTIMATE).
+LARGURA_SUBSTITUICAO = 6

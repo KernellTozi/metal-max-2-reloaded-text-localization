@@ -18,8 +18,8 @@ ROM → extraction → .pot → (your translation) → .po → checks → rebuil
 
 | Folder | What is in it |
 |---|---|
-| [`docs/`](docs/) | [File formats](docs/FILE_FORMATS.md) · [Control codes](docs/CONTROL_CODES.md) · [Translation guide](docs/TRANSLATION_GUIDE.md) · [Putting a translation back](docs/REINSERTION.md) · [Known issues](docs/KNOWN_ISSUES.md) · [Testing](docs/TESTING.md) · [Text in images](docs/TEXT_IN_IMAGES.md) · [Sources and hashes](docs/SOURCES.md) · [Data dictionary](docs/DATA_DICTIONARY.md) |
-| [`tools/`](tools/) | Python tools (standard library; Pillow only for the optional contact sheets). They unpack the ROM, redo the whole extraction, export gettext templates, check a translation, rebuild the ROM, make patches and check a translated build for leftovers. Synthetic self-tests in `tools/testes/`. |
+| [`docs/`](docs/) | [File formats](docs/FILE_FORMATS.md) · [Control codes](docs/CONTROL_CODES.md) · [Translation guide](docs/TRANSLATION_GUIDE.md) · [Putting a translation back](docs/REINSERTION.md) · [Graphics](docs/GRAPHICS.md) · [Executable strings](docs/EXECUTABLE_STRINGS.md) · [Tools for translators](docs/TRANSLATOR_TOOLS.md) · [Known issues](docs/KNOWN_ISSUES.md) · [Testing](docs/TESTING.md) · [Text in images](docs/TEXT_IN_IMAGES.md) · [Sources and hashes](docs/SOURCES.md) · [Data dictionary](docs/DATA_DICTIONARY.md) |
+| [`tools/`](tools/) | Python tools (standard library; Pillow only for the optional contact sheets). They unpack the ROM, redo the whole extraction, export gettext templates, check a translation, edit images, rebuild the ROM, make patches and check a translated build for leftovers. `tools/mm2r.py` runs any step by name. Synthetic self-tests in `tools/testes/`, run by GitHub Actions on Windows and Linux. |
 | [`data/`](data/) | The data files, all **without the text**: <ul><li>map of all 32,638 texts (file, key, offset, bytes, pages, codes, script label, hash);</li><li>inventory of the 16,665 files;</li><li>coverage proof;</li><li>control-code census;</li><li>size budgets;</li><li>list of images with text.</li></ul> |
 
 ### What is *not* included, and how to get it
@@ -56,7 +56,7 @@ The tools and data use Portuguese names (`dialogos`, `chave`, `arquivo`…); [do
 | Text in images | 90 images with Japanese (+23 with English, 9 logos) | — | [docs/TEXT_IN_IMAGES.md](docs/TEXT_IN_IMAGES.md) |
 
 - **Total:** 32,638 texts in 611 files, out of 16,665 files read: 20 loose NitroFS files and executable parts (header, banner, ARM9, ARM7, overlays), 16,640 members of 899 `pack_data.pak` packages, and the 5 files of the Download Play child.
-- **Script labels:** the dialogue ID is the CRC32 of an ASCII script label. 8,931 of the 12,478 labels were recovered, so 13,748 of the 19,973 dialogue pages carry the name of the script label that calls them.
+- **Script labels:** the dialogue ID is the CRC32 of an ASCII script label. 8,931 of the 12,478 labels were recovered, so 13,748 of the 19,973 dialogue pages carry the name of the script label that calls them. 1,093 labels were found as text; the others were rebuilt by numeric variation and are marked as inferred ([TRANSLATOR_TOOLS.md](docs/TRANSLATOR_TOOLS.md)).
 - **Control codes:** 81 distinct forms, 7,133 occurrences.
 - **Window:** 99% of dialogue pages have at most 3 lines of 17 full-width characters.
 
@@ -86,7 +86,9 @@ python -X utf8 -B tools/04_codigos_e_medidas.py   # control-code census and size
 
 `tools/projeto.py` expects the extracted folders in `extraido/` next to the `tools` folder (the default output of `00_extrair_rom.py`). Then follow the [translation guide](docs/TRANSLATION_GUIDE.md) and [REINSERTION.md](docs/REINSERTION.md) to build your translation. The short version is in [QUICKSTART.md](QUICKSTART.md).
 
-**Status:** every step from extraction to patch is implemented and technically validated (synthetic tests and a full round trip on the ROM). **No translated build made with these tools has been played yet**: see [KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md) for what is confirmed and what is still pending.
+**Status:** every step from extraction to patch is implemented and technically validated (synthetic tests and a full round trip on the ROM). That includes images and longer executable strings. **No translated build made with these tools has been played yet**: see [KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md) for what is proven and what is still pending.
+
+The same steps by name: `python -X utf8 -B tools/mm2r.py help`.
 
 | Script | Purpose |
 |---|---|
@@ -104,16 +106,19 @@ python -X utf8 -B tools/04_codigos_e_medidas.py   # control-code census and size
 | `11_rotulos_crc.py` | Recovers the script label behind each dialogue ID (CRC32) |
 | `12_auditoria_cobertura.py` | Coverage proof by byte ranges: every record read back at its offset, every Japanese character outside the export accounted for |
 | `13_referencias_nam.py` | Finds the tables that point into the `.NAM` string pools (needed before 14/15) |
-| `14_validar_traducao.py` | Checks `.po`/TSV translations and does a full build in memory |
-| `15_montar_rom.py` | Builds the translated ROM (never overwrites) and `.bps`/`.xdelta` patches |
-| `16_ida_e_volta.py` | Round trip on your ROM: identity rebuilds and a pseudo-translation of every string read back |
+| `14_validar_traducao.py` | Checks `.po`/TSV translations and does a full build in memory:<ul><li>provenance;</li><li>control-code structure;</li><li>fonts;</li><li>widths in pixels.</li></ul> |
+| `15_montar_rom.py` | Builds the translated ROM and `.bps`/`.xdelta` patches. It stages them, checks them, and never overwrites. |
+| `16_ida_e_volta.py` | Round trip on your ROM:<ul><li>identity rebuilds;</li><li>a pseudo-translation of every string, read back;</li><li>executable strings relocated and followed through their pointers.</li></ul> |
+| `17_graficos.py` | Exports images to PNG, single or in batch. Rebuilds `.TEX`, `NCGR`, `NSCR` and `NCLR` from edited PNGs. |
+| `18_traducao.py` | For translators:<ul><li>progress;</li><li>repeated texts;</li><li>glossary;</li><li>context as JSON lines;</li><li>dialogue grouped by map, speaker or event.</li></ul> |
+| `mm2r.py` | One entry point for every step |
 
 ## The things translators miss most
 
 1. **Choices are text inside a control code.** `$WSB(…,…)` and `$WSA(…,…,…)` show their arguments as menu options: translate them, keep the commas.
 2. **The executable has 1,823 strings**, many of them in screens with no data file: options menu, save/load, naming screen, shops, minigames, Download Play. Japanese names in the frog-race minigame are **Shift-JIS** fixed-size fields, not UTF-16.
 3. **The Download Play child program** (`child.srl`, inside the cartridge) has its own executable with 399 strings and its own banner title.
-4. **Many labels are pictures, not text:**
+4. **Many labels are pictures, not text** (edit them with `tools/17_graficos.py`):
    - the battle command list and the field menu column;
    - the shop/garage tabs;
    - the town names on the town maps;
@@ -141,11 +146,15 @@ allowed where you live is your responsibility.
 ### Third-party components
 
 None are included. The tools use only the Python standard library; Pillow (optional, for contact sheets) is not
-bundled. The compressors and patch formats are our own code, written from public format descriptions: Nintendo DS
+bundled. The CI workflow uses GitHub's own `checkout` and `setup-python` actions and installs the `xdelta3` program
+from the Linux distribution, only to check the patches. The compressors and patch formats are our own code, written from public format descriptions: Nintendo DS
 LZ10/LZ11 and backward LZ (BLZ) as documented by the DS homebrew community, BPS (created by Near), and VCDIFF
 (IETF RFC 3284).
 
 ## Credits and legal
 
-- Research and tools: Kernell Tozi and contributors, as an independent fan project.
+- Created and maintained by **Kernell Tozi**, with contributors, as an independent fan project.
+- **AI assistance:** much of the code, tests and documentation was written with AI coding assistants, under the
+  maintainer's direction and review. Every result stated here comes from a test or a check that was actually run
+  and recorded. Where a claim is a guess, it is marked as one ([KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md)).
 - *Metal Max* is a trademark of KADOKAWA / Enterbrain. This is a non-commercial fan work with no affiliation with the rights holders. No game data, text or assets are distributed here.

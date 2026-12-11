@@ -2,21 +2,26 @@
 
 Usage:
     python -X utf8 -B tools/15_montar_rom.py <translation> --rom=<original.nds> --out=<new.nds>
-           [--bps] [--xdelta] [--glyphs=<glyphs.json>] [--allow-suspicious]
+           [--bps] [--xdelta] [--glyphs=<glyphs.json>] [--files=<folder>] [--allow-suspicious]
+           [--allow-changed-msgid]
 
-- The original ROM is only read. --out must be a NEW file (never the original; an existing file is refused).
+- The original ROM is only read. Every output (--out, .bps, .xdelta, .report.json, .glyphs.png) must be a NEW
+  file: if any of them exists, nothing is done. None of them may be the original ROM.
+- Everything is first written to a temporary folder next to --out and checked there: the ROM is read back, each
+  patch is applied to the original and must give the new ROM byte for byte. Only then the files are moved to their
+  final names; on any failure the temporary folder is removed and no output appears.
 - --glyphs: JSON {font file name: {char: {rows, left, width, advance}}} adds glyphs to those fonts
   (e.g. {"LC12.NFTR": {"é": {...}}}); see docs/REINSERTION.md. A preview PNG is written next to --out.
+- --files: whole files rebuilt by 17_graficos.py import (graphics) go into the ROM too.
 - --bps / --xdelta: also write <out>.bps / <out>.xdelta (VCDIFF) from the original ROM.
-Report: <out>.report.json (what was written where, strategy per file, moved files).
+Report: <out>.report.json (provenance, what was written where, strategy per file, moved files).
 """
 import json
 import sys
 import zlib
 from pathlib import Path
 
-from comum import SAIDA
-from kit import nftr, patch as X
+from kit import patch as X
 
 V = __import__('14_validar_traducao')
 
@@ -45,48 +50,79 @@ def _png(rows_list, path):
                            + chunk(b'IDAT', zlib.compress(raw)) + chunk(b'IEND', b''))
 
 
+def outputs(out: Path, opt, glyphs) -> dict:
+    o = {'rom': out, 'report': out.with_suffix('.report.json')}
+    if '--bps' in opt:
+        o['bps'] = out.with_suffix('.bps')
+    if '--xdelta' in opt:
+        o['xdelta'] = out.with_suffix('.xdelta')
+    if glyphs:
+        o['preview'] = out.with_suffix('.glyphs.png')
+    return o
+
+
 def main():
+    import hashlib
+    import shutil
+    import tempfile
     args = sys.argv[1:]
     opt = {a.split('=', 1)[0]: (a.split('=', 1)[1] if '=' in a else True) for a in args if a.startswith('--')}
     if '--rom' not in opt or '--out' not in opt:
         sys.exit(__doc__)
     rom, out = Path(opt['--rom']), Path(opt['--out'])
-    if out.exists() or out.resolve() == rom.resolve():
-        sys.exit(f'refusing to overwrite {out}: choose a new file name')
-    glyphs = json.loads(Path(opt['--glyphs']).read_text(encoding='utf-8')) if '--glyphs' in opt else {}
+    if not rom.is_file():
+        sys.exit(f'original ROM not found: {rom}')
+    glyphs = '--glyphs' in opt
+    outs = outputs(out, opt, glyphs)
+    if len({p.resolve() for p in outs.values()}) != len(outs):
+        sys.exit('two outputs would have the same name: give --out a name ending in .nds')
+    for p in outs.values():
+        if p.resolve() == rom.resolve():
+            sys.exit(f'refusing to write over the original ROM: {p}')
+        if p.exists():
+            sys.exit(f'refusing to overwrite {p}: remove it or choose another --out')
+    if not out.resolve().parent.is_dir():
+        sys.exit(f'output folder does not exist: {out.resolve().parent}')
 
-    def write(build, report):
-        previews = []
-        for font, spec in glyphs.items():
-            # a font is either a NitroFS file (rom/...) or a PAK member (pak/...), found by its file name
-            path = next((p for p in build.by_path if p.rsplit('/', 1)[-1] == font), None)
-            if path:
-                key = f'rom/{path}'
-            else:
-                pak_dir = Path(V.fontes()['pak'])
-                hit = next(iter(pak_dir.rglob(font)), None)
-                if hit is None:
-                    raise ValueError(f'font {font} not found')
-                key = 'pak/' + hit.relative_to(pak_dir).as_posix()
-            spec2 = {c: dict(g, rows=nftr.parse_rows(g['rows']) if isinstance(g['rows'][0], str) else g['rows'])
-                     for c, g in spec.items()}
-            build.put(key, nftr.add_glyphs(build.get(key), spec2))
-            previews += [g['rows'] for g in spec2.values()]
-            report.append(dict(file=key, glyphs_added=list(spec)))
-        if previews:
-            _png(previews, out.with_suffix('.glyphs.png'))
-        data = build.result()
-        original = rom.read_bytes()
-        out.write_bytes(data)
-        info = dict(out=str(out.name), size=len(data), crc32=f'{zlib.crc32(data):08X}', files=report,
-                    rom_report=build.report)
-        if '--bps' in opt:
-            out.with_suffix('.bps').write_bytes(X.make_bps(original, data))
-        if '--xdelta' in opt:
-            out.with_suffix('.xdelta').write_bytes(X.make_vcdiff(original, data))
-        out.with_suffix('.report.json').write_text(json.dumps(info, indent=1, ensure_ascii=False, default=str),
-                                                   encoding='utf-8')
-        print('written:', out)
+    def write(build, report, ctx):
+        tmp = Path(tempfile.mkdtemp(prefix='.mm2r_build_', dir=out.resolve().parent))
+        try:
+            original = ctx['rom']
+            data = build.result()
+            staged = {k: tmp / p.name for k, p in outs.items()}
+            staged['rom'].write_bytes(data)
+            if staged['rom'].read_bytes() != data:
+                raise ValueError('the ROM written to disk differs from the one built')
+            checks = dict(rom_written='ok')
+            if 'bps' in outs:
+                staged['bps'].write_bytes(X.make_bps(original, data))
+                if X.apply_bps(original, staged['bps'].read_bytes()) != data:
+                    raise ValueError('BPS patch does not reproduce the ROM')
+                checks['bps_applies'] = 'ok'
+            if 'xdelta' in outs:
+                staged['xdelta'].write_bytes(X.make_vcdiff(original, data))
+                if X.apply_vcdiff(original, staged['xdelta'].read_bytes()) != data:
+                    raise ValueError('VCDIFF patch does not reproduce the ROM')
+                checks['xdelta_applies'] = 'ok (built-in decoder)'
+            if 'preview' in outs:
+                _png([rows for _, _, rows in ctx['previews']], staged['preview'])
+            from comum import proveniencia
+            info = dict(_provenance=proveniencia(source_rom_sha256=ctx['source'],
+                                                 translation_files=sorted(Path(f).name for f in ctx['sources'])),
+                        out=out.name, size=len(data), sha256=hashlib.sha256(data).hexdigest(),
+                        crc32=f'{zlib.crc32(data):08X}', original_sha256=hashlib.sha256(original).hexdigest(),
+                        checks=checks, glyphs_added=sorted({f'{n}:{c}' for n, c, _ in ctx['previews']}),
+                        files=report, rom_report=build.report)
+            staged['report'].write_text(json.dumps(info, indent=1, ensure_ascii=False, default=str), encoding='utf-8')
+            for k, p in outs.items():               # publish: only now do the final names appear
+                if p.exists():
+                    raise ValueError(f'{p} appeared during the build: nothing published')
+            for k, p in outs.items():
+                staged[k].replace(p)
+            print('written:', ', '.join(p.name for p in outs.values()))
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
     n, _ = V.run([a for a in args if not a.startswith('--out') and not a.startswith('--bps')
                   and not a.startswith('--xdelta')], write=write)
     sys.exit(1 if n else 0)

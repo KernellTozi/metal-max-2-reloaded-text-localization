@@ -4,7 +4,7 @@ Input formats
 - .po: the .pot of step 03 filled in (Poedit, Weblate, Lokalize...). One file per game file; the header lines
   X-Origem / X-Arquivo name it, msgctxt is the key. Entries with an empty msgstr or the 'fuzzy' flag are skipped.
   '{END TEXTBOX}\\n' stands for NUL and '<!empty>' for an empty string (same convention as the .pot).
-- .tsv: columns origem, arquivo, chave, traducao (optional: original). Escapes \\n \\t \\\\ as in the extraction.
+- .tsv: columns origem, arquivo, chave, traducao (optional: original), UTF-8 or UTF-16; see read_tsv().
 
 check() returns a list of problems: (level, file, key, message), level 'error' or 'warning'. Errors stop the build.
 plan() applies everything to a kit.rombuild.Build (in memory) and returns the per-file report.
@@ -45,6 +45,11 @@ def _po_unquote(s: str) -> str:
 
 def read_po(path: Path):
     """[(origem, arquivo, key, original, translation)] for the translated entries of one .po file."""
+    return [(o, a, k, i, t) for o, a, k, i, t, fl in read_po_all(path) if t and 'fuzzy' not in fl]
+
+
+def read_po_all(path: Path):
+    """Every entry of one .po file, translated or not: [(origem, arquivo, key, original, translation, flags)]."""
     lines = Path(path).read_text(encoding='utf-8-sig').splitlines()
     entries, cur, field, flags = [], {}, None, set()
 
@@ -84,28 +89,106 @@ def read_po(path: Path):
         return '' if t == '<!empty>' else t
     out = []
     for e, fl in entries:
-        if 'msgctxt' not in e or not e.get('msgstr') or 'fuzzy' in fl:
+        if 'msgctxt' not in e:
             continue
-        out.append((origem, arquivo, e['msgctxt'], back(e['msgid']), back(e['msgstr'])))
+        out.append((origem, arquivo, e['msgctxt'], back(e['msgid']), back(e.get('msgstr', '')) if e.get('msgstr')
+                    else '', fl))
     return out
+
+
+TSV_COLUMNS = {'origem': 'origem', 'origin': 'origem', 'arquivo': 'arquivo', 'file': 'arquivo',
+               'chave': 'chave', 'key': 'chave', 'traducao': 'traducao', 'tradução': 'traducao',
+               'translation': 'traducao', 'original': 'original', 'texto': 'original', 'source': 'original'}
+
+
+def _decode_table(raw: bytes) -> str:
+    """UTF-8 (with or without BOM) or UTF-16 with BOM ('Unicode text' of spreadsheet programs)."""
+    if raw[:2] in (b'\xff\xfe', b'\xfe\xff'):
+        return raw.decode('utf-16')
+    try:
+        return raw.decode('utf-8-sig')
+    except UnicodeDecodeError as e:
+        raise ValueError(f'not UTF-8 or UTF-16 text (byte 0x{raw[e.start]:02X} at {e.start}): save the table as UTF-8')
 
 
 def read_tsv(path: Path):
+    """[(origem, arquivo, key, original or None, translation)] from a tab-separated table.
+
+    Columns (header row, any order, extra columns ignored): origem, arquivo, chave, traducao, optional original.
+    English names (origin, file, key, translation) are accepted too. Values use the escapes of the extraction
+    (\n line break, \0 = {END TEXTBOX}, \t, \\); a cell quoted by a spreadsheet may also hold real line breaks.
+    An empty traducao = not translated (skipped); '<!empty>' writes an empty string."""
+    import csv
+    import io
+    text = _decode_table(Path(path).read_bytes())
+    rows = csv.reader(io.StringIO(text, newline=''), delimiter='\t', quotechar='"')
+    header = next(rows, None)
+    if header is None:
+        return []
+    cols = {}
+    for n, h in enumerate(header):
+        name = TSV_COLUMNS.get(h.strip().lower())
+        if name and name not in cols:
+            cols[name] = n
+    missing = [c for c in ('origem', 'arquivo', 'chave', 'traducao') if c not in cols]
+    if missing:
+        raise ValueError(f'{path}: header must have the columns origem, arquivo, chave, traducao '
+                         f'(missing {", ".join(missing)}; found {header[:8]})')
+
+    def cell(row, name):
+        k = cols.get(name)
+        return row[k] if k is not None and k < len(row) else ''
+
+    def back(t):
+        t = R.desesc(t.replace('\r\n', '\n'))
+        return '' if t == '<!empty>' else t
     out = []
-    for r in R.ler(Path(path)):
-        if r.get('traducao', '') == '':
+    for row in rows:
+        if not any(c.strip() for c in row):
             continue
-        out.append((r['origem'], r['arquivo'], r['chave'], r.get('original'), r['traducao']))
+        tr = cell(row, 'traducao')
+        if tr == '':
+            continue
+        orig = back(cell(row, 'original')) if 'original' in cols and cell(row, 'original') != '' else None
+        out.append((cell(row, 'origem').strip(), cell(row, 'arquivo').strip(), cell(row, 'chave').strip(), orig, back(tr)))
     return out
+
+
+def po_header(path: Path) -> dict:
+    """The header fields of a .po/.pot (X-Origem, X-Arquivo, X-Source-SHA256, X-Toolkit-Version...)."""
+    meta, inside = {}, False
+    for ln in Path(path).read_text(encoding='utf-8-sig').splitlines():
+        s = ln.strip()
+        if s.startswith('msgid ""'):
+            inside = True
+            continue
+        if inside and s.startswith('msgctxt'):
+            break
+        if inside and s.startswith('"') and ':' in s:
+            k, v = _po_unquote(s).split(':', 1)
+            meta[k.strip()] = v.strip()
+        elif inside and s == '':
+            break
+    return meta
+
+
+def read_translations(folder: Path):
+    """(entries, sources): sources = {translation file: X-Source-SHA256 of its .po header or None}."""
+    folder = Path(folder)
+    files = sorted(folder.rglob('*.po')) + sorted(folder.rglob('*.tsv')) if folder.is_dir() else [folder]
+    out, sources = [], {}
+    for f in files:
+        if f.suffix == '.po':
+            out += read_po(f)
+            sources[str(f)] = po_header(f).get('X-Source-SHA256')
+        else:
+            out += read_tsv(f)
+            sources[str(f)] = None
+    return out, sources
 
 
 def read_folder(folder: Path):
-    folder = Path(folder)
-    files = sorted(folder.rglob('*.po')) + sorted(folder.rglob('*.tsv')) if folder.is_dir() else [folder]
-    out = []
-    for f in files:
-        out += read_po(f) if f.suffix == '.po' else read_tsv(f)
-    return out
+    return read_translations(folder)[0]
 
 
 def load_records(todos_tsv: Path):
@@ -119,38 +202,69 @@ def load_records(todos_tsv: Path):
     return recs
 
 
+def load_nam_refs(path: Path):
+    """(tables per pool, provenance) from step 13's nam_references.json."""
+    d = json.loads(Path(path).read_text(encoding='utf-8'))
+    meta = d.pop('_meta', {})
+    return d, meta
+
+
 # ------------------------------------------------------------------ checks
-def _codes(rx, t):
-    return collections.Counter(rx.findall(t))
+def resolve_key(records, f, key):
+    """The record key an entry means ('#n' suffixes of duplicate keys; leading zeros lost by spreadsheets)."""
+    recs = records.get(f, {})
+    if key in recs:
+        return key, None
+    k = key.split('#', 1)[0]
+    if k in recs:
+        return k, None
+    if key.isdigit() and key.zfill(8) in recs:
+        return key.zfill(8), f'key {key} read as {key.zfill(8)} (leading zeros lost, e.g. by a spreadsheet)'
+    return None, None
 
 
-def check(entries, records, regex_codes: str, fonts: dict[str, dict] | None = None, allow_suspicious=False):
-    rx = re.compile(regex_codes)
+def _font_roles(f, rec, rules):
+    """[(font, level, why)] of the fonts that must draw this text."""
+    out = []
+    for font, pred, level, why in rules:
+        try:
+            if pred(f, rec):
+                out.append((font, level, why))
+        except Exception:  # noqa: BLE001 — a bad rule must not hide the others
+            continue
+    return out
+
+
+def check(entries, records, regex_codes: str | None = None, fonts: dict[str, set] | None = None,
+          allow_suspicious=False, font_rules=None, allow_changed_msgid=False, widths=None, allow_exe_repack=False):
+    """Problems as (level, file, key, message). fonts = {font file name: set of code points it can draw};
+    font_rules = [(font file name, predicate(file, record), 'error'|'warning', reason)]. Without rules every
+    character must exist in at least one font. widths = callable(file, record, translation) -> [problems] or None."""
+    from kit import codes as C
     probs = []
     seen = {}
-    glyphs = set()
-    for cmap in (fonts or {}).values():
-        glyphs |= set(cmap)
-    # widest original line (in characters) per category, to flag much longer lines
+    union = set().union(*fonts.values()) if fonts else set()
     for origem, arquivo, key, original, tr in entries:
         f = f'{origem}/{arquivo}'
-        k = key.split('#', 1)[0] if key not in records.get(f, {}) else key
-        rec = records.get(f, {}).get(k)
-        if rec is None:
-            probs.append(('error', f, key, 'unknown file/key (PO made from another extraction?)'))
+        k, note = resolve_key(records, f, key)
+        if k is None:
+            probs.append(('error', f, key, 'unknown file/key (translation made from another extraction?)'))
             continue
+        if note:
+            probs.append(('warning', f, key, note))
+        rec = records[f][k]
         if (f, k) in seen and seen[f, k] != tr:
             probs.append(('error', f, key, 'two different translations for the same key'))
         seen[f, k] = tr
         if original is not None and original != rec['texto']:
-            probs.append(('warning', f, key, 'msgid differs from the current extraction: re-check this entry'))
-        if _codes(rx, tr) != _codes(rx, rec['texto']):
-            a, b = _codes(rx, rec['texto']), _codes(rx, tr)
-            probs.append(('error', f, key, f'control codes differ: missing {dict(a - b)} extra {dict(b - a)}'))
-        if tr.count('\0') != rec['texto'].count('\0'):
-            probs.append(('error', f, key, 'number of {END TEXTBOX} differs'))
+            probs.append(('warning' if allow_changed_msgid else 'error', f, key,
+                          'the original text (msgid) differs from this extraction: the translation was made for '
+                          'another text (re-check it; --allow-changed-msgid accepts it)'))
         info = rec['info']
         kind = F.kind(f)
+        for msg in C.compare(rec['texto'], tr, printf=(kind in ('exe', 'nut')) or None):
+            hint = ' (a literal % must be written %%)' if 'printf' in msg else ''
+            probs.append(('error', f, key, msg + hint))
         if kind == 'nut':
             if info.get('chave_nome'):
                 probs.append(('error', f, key, 'script literal used as a lookup key (NAME hash): must stay as is'))
@@ -166,7 +280,10 @@ def check(entries, records, regex_codes: str, fonts: dict[str, dict] | None = No
             try:
                 nb = len(tr.encode(codec))
                 if nb > len(rec['texto'].encode(codec)):
-                    probs.append(('error', f, key, f'executable string: {nb} bytes > {len(rec["texto"].encode(codec))}-byte slot'))
+                    probs.append(('warning' if allow_exe_repack else 'error', f, key,
+                                  f'executable string: {nb} bytes > {len(rec["texto"].encode(codec))}-byte slot'
+                                  + (' (its run will be repacked if safe)' if allow_exe_repack
+                                     else ' (--allow-exe-repack can lay out its run again)')))
             except UnicodeEncodeError as e:
                 probs.append(('error', f, key, f'{tr[e.start]!r} cannot be written in {enc}'))
             if info.get('suspeito') and not allow_suspicious:
@@ -175,11 +292,23 @@ def check(entries, records, regex_codes: str, fonts: dict[str, dict] | None = No
                 probs.append(('warning', f, key, 'no direct pointer found: use in game not confirmed'))
         if kind in ('txt',) or f.endswith(('.TXT', '.BAT', '.txt', '.bat')) or '/samples/' in f:
             probs.append(('error', f, key, 'development file: not part of the game'))
-        if glyphs and kind != 'nut':
-            miss = sorted({c for c in tr if c not in '\0\n' and ord(c) not in glyphs and not rx.search(c)})
-            if miss:
-                probs.append(('error', f, key, f'characters missing from every game font: {"".join(miss)} '
-                                               f'(add glyphs with the font tool, step 15 --glyphs)'))
+        if fonts and kind != 'nut':
+            shown = set(C.visible_text(tr)) - set('\0\n\r\t')
+            known = set(rec['texto'])
+            roles = _font_roles(f, rec, font_rules) if font_rules else None
+            if roles is None:
+                miss = sorted(c for c in shown if ord(c) not in union and c not in known)
+                if miss:
+                    probs.append(('error', f, key, f'characters missing from every game font: {"".join(miss)}'))
+            for font, level, why in roles or ():
+                have = fonts.get(font)
+                if have is None:
+                    continue
+                miss = sorted(c for c in shown if ord(c) not in have and c not in known)
+                if miss:
+                    probs.append((level, f, key, f'{font} cannot draw {"".join(miss)} ({why}); add glyphs with --glyphs'))
+        if widths is not None:
+            probs += [(lv, f, key, m) for lv, m in widths(f, rec, tr)]
         if tr == '':
             probs.append(('error', f, key, 'empty translation (would delete the string)'))
     return probs
@@ -203,13 +332,16 @@ def _unpack(stored):
     return (lz.unpack_ncps(stored), True) if stored[:4] == b'NCPS' else (stored, False)
 
 
-def plan(build, entries, records, nam_refs: dict, allow_suspicious=False):
+def plan(build, entries, records, nam_refs: dict, allow_suspicious=False, exe_cfg=None, allow_exe_repack=False):
     """Apply the translations to the Build (in memory). Returns a report list; raises on the first error."""
     by_file = collections.defaultdict(dict)
     for origem, arquivo, key, original, tr in entries:
         f = f'{origem}/{arquivo}'
-        k = key if key in records.get(f, {}) else key.split('#', 1)[0]
+        k = resolve_key(records, f, key)[0]
+        if k is None:
+            raise ValueError(f'{f} {key}: unknown key')
         by_file[f][k] = tr
+    nam_refs = {k: v for k, v in nam_refs.items() if not k.startswith('_')}
     report = []
     protected = set()
     for nome in ('NAME_NPC.ARR', 'NAME_TOWN.ARR'):
@@ -218,6 +350,47 @@ def plan(build, entries, records, nam_refs: dict, allow_suspicious=False):
                 d, _ = _unpack(build.get(f))
                 n = struct.unpack_from('<I', d)[0]
                 protected |= {struct.unpack_from('<I', d, 4 + 8 * i)[0] for i in range(n)}
+    if exe_cfg:
+        # executables of one program are rebuilt together: a longer string may move inside its run and the
+        # pointers to it can sit in another file of the program (ARM9 <-> overlays)
+        from kit import exepack
+        groups = collections.defaultdict(dict)
+        for f in list(by_file):
+            if F.kind(f) == 'exe' and f in exe_cfg:
+                groups[exe_cfg[f]['grupo']][f] = by_file.pop(f)
+        for g, ch in sorted(groups.items()):
+            for f, changes in ch.items():
+                for k in changes:
+                    if records[f][k]['info'].get('suspeito') and not allow_suspicious:
+                        raise ValueError(f'{f} {k}: suspicious string (use --allow-suspicious after checking it in game)')
+                    for ref in nam_refs.values():
+                        for tb in ref['tables']:
+                            r = records[f][k]
+                            o = int(str(r['deslocamento']), 0)
+                            z = o + len(r['texto'].encode('cp932' if r['info'].get('codificacao') == 'shift_jis'
+                                                          else 'utf-16-le'))
+                            if tb['file'] == f and o < tb['first'] + tb['stride'] * tb['count'] and tb['first'] < z:
+                                raise ValueError(f'{f} {k}: this string overlaps a reference table at 0x{tb["first"]:X}')
+            files = {}
+            for k2, c2 in exe_cfg.items():
+                if c2['grupo'] == g:
+                    try:
+                        files[k2] = build.get(k2)
+                    except KeyError:
+                        continue
+            try:
+                new_files, rep, n_ptr = exepack.repack_program(files, {k2: exe_cfg[k2]['base'] for k2 in files},
+                                                               records, ch, allow=allow_exe_repack)
+            except exepack.RepackError as e:
+                raise ValueError(str(e))
+            for k2, d2 in new_files.items():
+                build.put(k2, d2)
+            for f, changes in ch.items():
+                report.append(dict(file=f, strings=len(changes), strategy='in place' + (' + run repack' if rep else ''),
+                                   runs_repacked=sum(1 for r in rep if r['file'] == f)))
+            if rep:
+                report.append(dict(file=f'program {g}', runs_repacked=len(rep), pointers_rewritten=n_ptr,
+                                   files_changed=sorted(new_files)))
     for f, changes in sorted(by_file.items()):
         kind = F.kind(f)
         if kind is None or '/samples/' in f:

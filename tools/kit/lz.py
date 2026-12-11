@@ -208,3 +208,56 @@ def compress_blz_exact(image: bytes, total: int, min_raw: int, tokens=None) -> b
     if blz_decompress(out) != image:
         raise ValueError('BLZ self-check failed')
     return out
+
+
+# ---------------------------------------------------------------- RLE (BIOS type 0x30), used by TEX chunks
+def rle_decompress(d: bytes) -> bytes | None:
+    if len(d) < 4 or d[0] != 0x30:
+        return None
+    size = int.from_bytes(d[1:4], 'little')
+    out, i = bytearray(), 4
+    try:
+        while len(out) < size:
+            f = d[i]
+            i += 1
+            if f & 0x80:
+                out += bytes([d[i]]) * ((f & 0x7F) + 3)
+                i += 1
+            else:
+                n = (f & 0x7F) + 1
+                out += d[i:i + n]
+                i += n
+    except IndexError:
+        return None
+    return bytes(out[:size])
+
+
+def compress_rle(data: bytes) -> bytes:
+    """Runs of 3..130 equal bytes, literals of 1..128 bytes (BIOS RLUncomp format), padded to 4 bytes."""
+    if len(data) >= 1 << 24:
+        raise ValueError('RLE: data too large')
+    out = bytearray([0x30]) + len(data).to_bytes(3, 'little')
+    i, lit = 0, bytearray()
+
+    def flush():
+        for k in range(0, len(lit), 128):
+            part = lit[k:k + 128]
+            out.append(len(part) - 1)
+            out.extend(part)
+        lit.clear()
+    while i < len(data):
+        j = i
+        while j < len(data) and j - i < 130 and data[j] == data[i]:
+            j += 1
+        if j - i >= 3:
+            flush()
+            out += bytes([0x80 | (j - i - 3), data[i]])
+            i = j
+        else:
+            lit.append(data[i])
+            i += 1
+    flush()
+    out += b'\0' * (-len(out) % 4)
+    if rle_decompress(bytes(out)) != data:
+        raise ValueError('RLE self-check failed')
+    return bytes(out)

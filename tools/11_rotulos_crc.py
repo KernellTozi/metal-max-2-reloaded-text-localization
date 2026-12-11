@@ -72,6 +72,13 @@ def main():
     for s in lits:
         tenta(s)
     diretos = len(achou)
+    diretas = set(achou)
+    tentativas = [0]
+    _tenta = tenta
+
+    def tenta(s):  # noqa: F811 — conta as tentativas (estimativa de colisões de CRC32)
+        tentativas[0] += 1
+        _tenta(s)
     # radicais: sem os dígitos finais e cada prefixo até um '_', seguidos de número
     rad = set()
     for s in lits | set(achou.values()):
@@ -108,6 +115,23 @@ def main():
                         tenta(f'{p0}{x}{meio}{n}{fim}')
         if len(achou) == antes:
             break
+    # Origem de cada rótulo. 'direto' = o texto existe nos scripts/executáveis (colisão desprezível).
+    # 'inferido' = montado por variação numérica e testado contra ~20 mil chaves: com milhões de tentativas,
+    # algumas coincidências de CRC32 são esperadas. Por isso: 'inferido_mesmo_mapa' quando o prefixo do rótulo
+    # (antes do 1º '_') é a pasta do .MSG (T10_… em npc/T10/…), senão 'inferido_sem_confirmacao'.
+    origem = {}
+    for h, s in achou.items():
+        if h in diretas:
+            origem[f'{h:08X}'] = 'direto'
+        else:
+            pasta = chaves[h].split('/')
+            mapa = pasta[-3] if len(pasta) >= 3 else ''
+            origem[f'{h:08X}'] = 'inferido_mesmo_mapa' if s.split('_', 1)[0] == mapa else 'inferido_sem_confirmacao'
+    esperadas = tentativas[0] * len(chaves) / 2 ** 32
+    (SAIDA / 'rotulos_crc_origem.json').write_text(json.dumps(dict(
+        tentativas=tentativas[0], chaves=len(chaves), colisoes_esperadas=round(esperadas, 1),
+        por_origem=dict(Counter(origem.values())), origem=origem), indent=0), encoding='utf-8', newline='\n')
+    print(f'{tentativas[0]} tentativas por variação: ~{esperadas:.1f} coincidências de CRC32 esperadas entre os inferidos')
     (SAIDA / 'rotulos_crc.json').write_text(json.dumps({f'{h:08X}': s for h, s in sorted(achou.items())}, indent=0),
                                            encoding='utf-8', newline='\n')
     faltam = Counter(chaves[h].rsplit('/', 1)[-1] for h in chaves if h not in achou)

@@ -19,6 +19,18 @@
 *.NSCR
 *.TEX
 *.tex
+# the same in lowercase (git is case-sensitive outside Windows)
+*.msg
+*.nam
+*.set
+*.arr
+*.nut
+*.ncgr
+*.nclr
+*.nscr
+# saves
+*.sav
+*.dsv
 extraido/
 extracted/
 # outputs of the tools (contain game text)

@@ -83,3 +83,55 @@ def args_fontes(argv):
             k, v = a.split('=', 1); sub[k] = v
         i += 1
     return sub, nome
+
+
+# ---------------------------------------------------------------- provenance of every report
+def _sha256_arquivo(p: Path) -> str:
+    import hashlib
+    h = hashlib.sha256()
+    with Path(p).open('rb') as f:
+        for bloco in iter(lambda: f.read(1 << 20), b''):
+            h.update(bloco)
+    return h.hexdigest()
+
+
+def manifesto(fs: dict | None = None) -> dict:
+    """The extraction manifest (step 00) of the folders being read: {rom_sha256, manifest_sha256, code, title}.
+    Empty when the folders were not made by step 00."""
+    fs = fs or {k: Path(v) for k, v in P.FONTES.items() if v}
+    for pasta in fs.values():
+        m = Path(pasta).parent / 'manifesto.json'
+        if m.is_file():
+            import json
+            d = json.loads(m.read_text(encoding='utf-8'))
+            return dict(rom_sha256=d.get('sha256'), manifest_sha256=_sha256_arquivo(m), code=d.get('codigo'),
+                        title=d.get('titulo'))
+    return {}
+
+
+def proveniencia(fs: dict | None = None, **extra) -> dict:
+    """What made a report and from which ROM: written into every report so an old file cannot pass for a new one."""
+    import datetime
+    try:
+        from kit import VERSION
+    except ImportError:
+        VERSION = '?'
+    return dict(tool=Path(sys.argv[0]).name, toolkit_version=VERSION,
+                generated_utc=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+                source=manifesto(fs), **extra)
+
+
+def gravar_json(caminho: Path, obj: dict, prov: dict) -> None:
+    import json
+    caminho = Path(caminho)
+    caminho.parent.mkdir(parents=True, exist_ok=True)
+    caminho.write_text(json.dumps(dict(_provenance=prov, **obj), ensure_ascii=False, indent=1), encoding='utf-8')
+
+
+def limpar_relatorios(pasta: Path, padroes=('*.tsv', '*.json')) -> None:
+    """Remove the reports of an earlier run (only report files, only in this output folder)."""
+    pasta = Path(pasta)
+    if pasta.is_dir():
+        for pad in padroes:
+            for f in pasta.glob(pad):
+                f.unlink()

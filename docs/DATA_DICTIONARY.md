@@ -41,11 +41,14 @@ In your own export (`saida/textos_origem/*.tsv`) there are also:
 |---|---|---|
 | `grupo`, `pagina`, `ordem_tcrc` | dialogue | byte offset of the text group, page inside it, position of the key in `TCRC` |
 | `rotulo` | dialogue | recovered script label |
+| `rotulo_origem` | dialogue | `direto` (label text found in scripts/executables), `inferido_mesmo_mapa` or `inferido_sem_confirmacao` (rebuilt by numeric variation: a hint, may be a CRC32 coincidence) |
+| `referencia` | executable | `sem_ponteiro_direto`: no direct pointer found (reached as base + offset, or no reference found); see [EXECUTABLE_STRINGS.md](EXECUTABLE_STRINGS.md) |
+| `suspeito` | executable | pointed to, but may be data (one character, or mixed with ASCII); refused unless `--allow-suspicious` |
 | `mesmo_texto_que` | any | other keys with the same text (none in this game) |
 | `npcs` | shop titles | NPC labels from `NPCT` that use this title |
 | `indice` | `.NAM`, `.SET` | index of the string in the file |
 | `registro`, `campos`, `tipo` | credits | record number, fields that point to this string, record type |
-| `codificacao` | executable | `shift_jis` for fixed fields in overlay 1 |
+| `codificacao` | executable | `utf-16le`, or `shift_jis` for fixed fields in overlay 1 and the child |
 | `idioma`, `capacidade_caracteres` | banner | language slot, size limit |
 | `depuracao`, `compressao`, `linha` | scripts | debug string (`true`/`false`), container the file came from, line number in source files |
 

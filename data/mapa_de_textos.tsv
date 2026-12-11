@@ -11558,8 +11558,8 @@ dialogos	pak	xls/npc/C10/pack_data.pak/000_C10_OUT.MSG	1ED4AD9C:p0	0x89C	sim	92	
 dialogos	pak	xls/npc/C10/pack_data.pak/000_C10_OUT.MSG	2D20A529:p0	0x8E0	sim	101	1	3		C10_PAPA_MSG300	213b7440f47c
 dialogos	pak	xls/npc/C10/pack_data.pak/000_C10_OUT.MSG	A0EE85D2:p0	0x92A	sim	98	1	3		C10_RINKA_MSG10	2589fa434431
 dialogos	pak	xls/npc/C10/pack_data.pak/000_C10_OUT.MSG	A0EE85D2:p1	0x970	sim	49	1	2		C10_RINKA_MSG10	e2e3f4502043
-dialogos	pak	xls/npc/C10/pack_data.pak/000_C10_OUT.MSG	06194B93:p0	0x996	sim	15	1	1		pAe__EV167	10aca96b6df5
-dialogos	pak	xls/npc/C10/pack_data.pak/000_C10_OUT.MSG	2D341850:p0	0x9A4	sim	12	1	1		pAe__EV157	bd44f4d028da
+dialogos	pak	xls/npc/C10/pack_data.pak/000_C10_OUT.MSG	06194B93:p0	0x996	sim	15	1	1		C10_RINKA_SEL10	10aca96b6df5
+dialogos	pak	xls/npc/C10/pack_data.pak/000_C10_OUT.MSG	2D341850:p0	0x9A4	sim	12	1	1		C10_RINKA_SEL20	bd44f4d028da
 dialogos	pak	xls/npc/C10/pack_data.pak/000_C10_OUT.MSG	8BC3D611:p0	0x9B0	sim	24	1	1		C10_RINKA_MSG20	f98c21a383e4
 dialogos	pak	xls/npc/C10/pack_data.pak/000_C10_OUT.MSG	92D8E750:p0	0x9C4	sim	104	1	3	$?s(	C10_RINKA_MSG30	978bbb61ee5c
 dialogos	pak	xls/npc/C10/pack_data.pak/000_C10_OUT.MSG	9CA6825C:p0	0xA18	sim	27	1	1		C10_RINKA_MSG100	a08cde76ea48
@@ -12538,35 +12538,35 @@ dialogos	pak	xls/npc/C22/pack_data.pak/000_C22.MSG	D1D0C0EF:p1	0x984	sim	58	1	2	
 dialogos	pak	xls/npc/C22/pack_data.pak/000_C22.MSG	FAFD932C:p0	0x9B0	sim	71	1	3		C22_ITCH_MSG160	be83b0b38927
 dialogos	pak	xls/npc/C22/pack_data.pak/000_C22.MSG	FAFD932C:p1	0x9E4	sim	68	1	3		C22_ITCH_MSG160	d5022eb642e8
 dialogos	pak	xls/npc/C22/pack_data.pak/000_C22.MSG	E3E6A26D:p0	0xA18	sim	24	1	1		C22_ITCH_MSG170	6660bb599ee7
-dialogos	pak	xls/npc/C22/pack_data.pak/000_C22.MSG	734CC1A1:p0	0xA2C	sim	77	1	3		C22_EVENT1_MSG10	3fb46c65b3c0
-dialogos	pak	xls/npc/C22/pack_data.pak/000_C22.MSG	044BF137:p0	0xA66	sim	92	1	3		C22_EVENT1_MSG11	0634d5ba5539
-dialogos	pak	xls/npc/C22/pack_data.pak/000_C22.MSG	044BF137:p1	0xAA8	sim	30	1	1		C22_EVENT1_MSG11	e630907bd7d2
-dialogos	pak	xls/npc/C22/pack_data.pak/000_C22.MSG	0326352E:p0	0xAC0	sim	27	1	1		C22_EVENT1_MSG15	88e7f6a79863
-dialogos	pak	xls/npc/C22/pack_data.pak/000_C22.MSG	0326352E:p1	0xAD4	sim	58	1	2		C22_EVENT1_MSG15	9a11c122beb5
-dialogos	pak	xls/npc/C22/pack_data.pak/000_C22.MSG	58619262:p0	0xB00	sim	39	1	1		C22_EVENT1_MSG20	8eb595edc5a5
-dialogos	pak	xls/npc/C22/pack_data.pak/000_C22.MSG	58619262:p1	0xB1C	sim	104	1	3		C22_EVENT1_MSG20	0c9d4ba259f5
-dialogos	pak	xls/npc/C22/pack_data.pak/000_C22.MSG	58619262:p2	0xB66	sim	52	1	2		C22_EVENT1_MSG20	f64e039c3cf1
+dialogos	pak	xls/npc/C22/pack_data.pak/000_C22.MSG	734CC1A1:p0	0xA2C	sim	77	1	3		NNO23	3fb46c65b3c0
+dialogos	pak	xls/npc/C22/pack_data.pak/000_C22.MSG	044BF137:p0	0xA66	sim	92	1	3		NNO22	0634d5ba5539
+dialogos	pak	xls/npc/C22/pack_data.pak/000_C22.MSG	044BF137:p1	0xAA8	sim	30	1	1		NNO22	e630907bd7d2
+dialogos	pak	xls/npc/C22/pack_data.pak/000_C22.MSG	0326352E:p0	0xAC0	sim	27	1	1		NNO26	88e7f6a79863
+dialogos	pak	xls/npc/C22/pack_data.pak/000_C22.MSG	0326352E:p1	0xAD4	sim	58	1	2		NNO26	9a11c122beb5
+dialogos	pak	xls/npc/C22/pack_data.pak/000_C22.MSG	58619262:p0	0xB00	sim	39	1	1		NNO13	8eb595edc5a5
+dialogos	pak	xls/npc/C22/pack_data.pak/000_C22.MSG	58619262:p1	0xB1C	sim	104	1	3		NNO13	0c9d4ba259f5
+dialogos	pak	xls/npc/C22/pack_data.pak/000_C22.MSG	58619262:p2	0xB66	sim	52	1	2		NNO13	f64e039c3cf1
 dialogos	pak	xls/npc/C22/pack_data.pak/000_C22.MSG	417AA323:p0	0xB8E	sim	92	1	3		C22_EVENT1_MSG30	8a8c07cd7fa7
 dialogos	pak	xls/npc/C22/pack_data.pak/000_C22.MSG	417AA323:p1	0xBD0	sim	27	1	1		C22_EVENT1_MSG30	cfc99075ef04
 dialogos	pak	xls/npc/C22/pack_data.pak/000_C22.MSG	311057AC:p0	0xBE6	sim	49	1	2		C22_EVENT1_MSG35	78c95b3ee5d8
 dialogos	pak	xls/npc/C22/pack_data.pak/000_C22.MSG	311057AC:p1	0xC0A	sim	58	1	2		C22_EVENT1_MSG35	5c6ba3166a6c
 dialogos	pak	xls/npc/C22/pack_data.pak/000_C22.MSG	311057AC:p2	0xC34	sim	77	1	3		C22_EVENT1_MSG35	d22cf1a96625
 dialogos	pak	xls/npc/C22/pack_data.pak/000_C22.MSG	311057AC:p3	0xC6C	sim	89	1	3		C22_EVENT1_MSG35	ce0374d0bf4d
-dialogos	pak	xls/npc/C22/pack_data.pak/000_C22.MSG	0E3B35E4:p0	0xCAE	sim	80	1	3		C22_EVENT1_MSG40	d13a1274fbb2
-dialogos	pak	xls/npc/C22/pack_data.pak/000_C22.MSG	0E3B35E4:p1	0xCE8	sim	65	1	3		C22_EVENT1_MSG40	42c8b6d0b0eb
-dialogos	pak	xls/npc/C22/pack_data.pak/000_C22.MSG	172004A5:p0	0xD1A	sim	49	1	2		C22_EVENT1_MSG50	a9da8de72951
+dialogos	pak	xls/npc/C22/pack_data.pak/000_C22.MSG	0E3B35E4:p0	0xCAE	sim	80	1	3		NNO73	d13a1274fbb2
+dialogos	pak	xls/npc/C22/pack_data.pak/000_C22.MSG	0E3B35E4:p1	0xCE8	sim	65	1	3		NNO73	42c8b6d0b0eb
+dialogos	pak	xls/npc/C22/pack_data.pak/000_C22.MSG	172004A5:p0	0xD1A	sim	49	1	2		NNO63	a9da8de72951
 dialogos	pak	xls/npc/C22/pack_data.pak/000_C22.MSG	D5BB0FE0:p0	0xD40	sim	21	1	1		C22_EVENT1_SEL10	545948bc0ce2
 dialogos	pak	xls/npc/C22/pack_data.pak/000_C22.MSG	FE965C23:p0	0xD52	sim	12	1	1		C22_EVENT1_SEL20	8436a761501b
 dialogos	pak	xls/npc/C22/pack_data.pak/000_C22.MSG	E78D6D62:p0	0xD5E	sim	9	1	1		C22_EVENT1_SEL30	626a3c843ba4
 dialogos	pak	xls/npc/C22/pack_data.pak/000_C22.MSG	A8CCFBA5:p0	0xD68	sim	15	1	1		C22_EVENT1_SEL40	5d3b99943c0d
-dialogos	pak	xls/npc/C22/pack_data.pak/000_C22.MSG	3C0D5766:p0	0xD76	sim	92	1	3		C22_EVENT1_MSG60	3a7a3d9db63f
-dialogos	pak	xls/npc/C22/pack_data.pak/000_C22.MSG	3C0D5766:p1	0xDB8	sim	55	1	2		C22_EVENT1_MSG60	f3dd35e92787
-dialogos	pak	xls/npc/C22/pack_data.pak/000_C22.MSG	3C0D5766:p2	0xDE0	sim	61	1	2		C22_EVENT1_MSG60	7d7844f1d79d
-dialogos	pak	xls/npc/C22/pack_data.pak/000_C22.MSG	3C0D5766:p3	0xE0C	sim	82	1	2		C22_EVENT1_MSG60	d520a52ae470
-dialogos	pak	xls/npc/C22/pack_data.pak/000_C22.MSG	25166627:p0	0xE48	sim	24	1	1		C22_EVENT1_MSG70	d71ae0bc7386
-dialogos	pak	xls/npc/C22/pack_data.pak/000_C22.MSG	25166627:p1	0xE5A	sim	77	1	3		C22_EVENT1_MSG70	cdd655375b92
-dialogos	pak	xls/npc/C22/pack_data.pak/000_C22.MSG	521156B1:p0	0xE94	sim	39	1	1		C22_EVENT1_MSG71	5434c882a5aa
-dialogos	pak	xls/npc/C22/pack_data.pak/000_C22.MSG	521156B1:p1	0xEB0	sim	104	1	3		C22_EVENT1_MSG71	537be4e8ada6
+dialogos	pak	xls/npc/C22/pack_data.pak/000_C22.MSG	3C0D5766:p0	0xD76	sim	92	1	3		NNO53	3a7a3d9db63f
+dialogos	pak	xls/npc/C22/pack_data.pak/000_C22.MSG	3C0D5766:p1	0xDB8	sim	55	1	2		NNO53	f3dd35e92787
+dialogos	pak	xls/npc/C22/pack_data.pak/000_C22.MSG	3C0D5766:p2	0xDE0	sim	61	1	2		NNO53	7d7844f1d79d
+dialogos	pak	xls/npc/C22/pack_data.pak/000_C22.MSG	3C0D5766:p3	0xE0C	sim	82	1	2		NNO53	d520a52ae470
+dialogos	pak	xls/npc/C22/pack_data.pak/000_C22.MSG	25166627:p0	0xE48	sim	24	1	1		NNO43	d71ae0bc7386
+dialogos	pak	xls/npc/C22/pack_data.pak/000_C22.MSG	25166627:p1	0xE5A	sim	77	1	3		NNO43	cdd655375b92
+dialogos	pak	xls/npc/C22/pack_data.pak/000_C22.MSG	521156B1:p0	0xE94	sim	39	1	1		NNO42	5434c882a5aa
+dialogos	pak	xls/npc/C22/pack_data.pak/000_C22.MSG	521156B1:p1	0xEB0	sim	104	1	3		NNO42	537be4e8ada6
 dialogos	pak	xls/npc/C22/pack_data.pak/000_C22.MSG	A28E7AE8:p0	0xEFC	sim	58	1	2		C22_EVENT1_MSG80	37ca392e5fb4
 dialogos	pak	xls/npc/C22/pack_data.pak/000_C22.MSG	A28E7AE8:p1	0xF26	sim	89	1	3		C22_EVENT1_MSG80	d14bca4bcd9e
 dialogos	pak	xls/npc/C22/pack_data.pak/000_C22.MSG	BB954BA9:p0	0xF68	sim	92	1	3		C22_EVENT1_MSG90	5e9610dc25b1
@@ -13353,9 +13353,9 @@ dialogos	pak	xls/npc/D07/pack_data.pak/001_D07_B1F.MSG	5A1433E9:p0	0x3EE	sim	70	
 dialogos	pak	xls/npc/D07/pack_data.pak/001_D07_B1F.MSG	5A1433E9:p1	0x420	sim	15	1	1		D07_KAMAKILLER_MSG10	12c8ebd3cd2a
 dialogos	pak	xls/npc/D07/pack_data.pak/001_D07_B1F.MSG	FCE3FDA8:p0	0x42E	sim	6	1	1		D07_KAMAKILLER_SEL10	266bd35e7ca3
 dialogos	pak	xls/npc/D07/pack_data.pak/001_D07_B1F.MSG	D7CEAE6B:p0	0x436	sim	15	1	1		D07_KAMAKILLER_SEL20	6b77e52c7549
-dialogos	pak	xls/npc/D07/pack_data.pak/001_D07_B1F.MSG	7139602A:p0	0x444	sim	21	1	1		T10_1F_N2__A189	75f3d7a17752
-dialogos	pak	xls/npc/D07/pack_data.pak/001_D07_B1F.MSG	6822516B:p0	0x456	sim	33	1	1		T10_1F_N2__A199	d9a82f54f171
-dialogos	pak	xls/npc/D07/pack_data.pak/001_D07_B1F.MSG	6822516B:p1	0x46E	sim	80	1	3		T10_1F_N2__A199	a6bf140ccf8b
+dialogos	pak	xls/npc/D07/pack_data.pak/001_D07_B1F.MSG	7139602A:p0	0x444	sim	21	1	1		D07_KAMAKILLER_MSG20	75f3d7a17752
+dialogos	pak	xls/npc/D07/pack_data.pak/001_D07_B1F.MSG	6822516B:p0	0x456	sim	33	1	1		D07_KAMAKILLER_MSG30	d9a82f54f171
+dialogos	pak	xls/npc/D07/pack_data.pak/001_D07_B1F.MSG	6822516B:p1	0x46E	sim	80	1	3		D07_KAMAKILLER_MSG30	a6bf140ccf8b
 dialogos	pak	xls/npc/D07/pack_data.pak/001_D07_B1F.MSG	2763C7AC:p0	0x4AA	sim	24	1	1		D07_KAMAKILLER_MSG40	14bd98d70817
 dialogos	pak	xls/npc/D07/pack_data.pak/002_D07_B2F.MSG	F1997E58:p0	0x68	sim	77	1	3			b07426aefecd
 dialogos	pak	xls/npc/D07/pack_data.pak/002_D07_B2F.MSG	DAB42D9B:p0	0xA2	sim	42	1	1			be29358d4710
@@ -14211,9 +14211,9 @@ dialogos	pak	xls/npc/D14/pack_data.pak/014_D14_OUT.MSG	7AEE596D:p0	0x17AC	sim	18
 dialogos	pak	xls/npc/D14/pack_data.pak/014_D14_OUT.MSG	51C30AAE:p0	0x17BC	sim	21	1	1		D14_OUT_EVENT_J_SEL20	338f5735176c
 dialogos	pak	xls/npc/D14/pack_data.pak/014_D14_OUT.MSG	A0F5D108:p0	0x17CE	sim	98	1	3		D14_OUT_EVENT_J_MSG240	c5e9f812f304
 dialogos	pak	xls/npc/D14/pack_data.pak/014_D14_OUT.MSG	48D83BEF:p0	0x1816	sim	18	1	1		D14_OUT_EVENT_J_SEL30	4ab60e09292c
-dialogos	pak	xls/npc/D14/pack_data.pak/014_D14_OUT.MSG	0799AD28:p0	0x1826	sim	27	1	1		D14_OUT_EVENT_J_SEL40	3dbc2c56a700
+dialogos	pak	xls/npc/D14/pack_data.pak/014_D14_OUT.MSG	0799AD28:p0	0x1826	sim	27	1	1		bHcLM186	3dbc2c56a700
 dialogos	pak	xls/npc/D14/pack_data.pak/014_D14_OUT.MSG	B9EEE049:p0	0x183C	sim	39	1	1		D14_OUT_EVENT_J_MSG250	ea83c5daad0f
-dialogos	pak	xls/npc/D14/pack_data.pak/014_D14_OUT.MSG	1E829C69:p0	0x185A	sim	36	1	1		D14_OUT_EVENT_J_SEL50	8093146a1b97
+dialogos	pak	xls/npc/D14/pack_data.pak/014_D14_OUT.MSG	1E829C69:p0	0x185A	sim	36	1	1		bHcLM196	8093146a1b97
 dialogos	pak	xls/npc/D14/pack_data.pak/014_D14_OUT.MSG	35AFCFAA:p0	0x1876	sim	30	1	1		D14_OUT_EVENT_J_SEL60	9d31d713dbb3
 dialogos	pak	xls/npc/D14/pack_data.pak/014_D14_OUT.MSG	92C3B38A:p0	0x188E	sim	92	1	3		D14_OUT_EVENT_J_MSG260	5456aaee87df
 dialogos	pak	xls/npc/D14/pack_data.pak/014_D14_OUT.MSG	8BD882CB:p0	0x18D2	sim	61	1	2		D14_OUT_EVENT_J_MSG270	c10df5b94719
@@ -14425,21 +14425,21 @@ dialogos	pak	xls/npc/D15/pack_data.pak/008_D15_OUT1.MSG	E333C219:p2	0x46C	sim	27
 dialogos	pak	xls/npc/D15/pack_data.pak/008_D15_OUT1.MSG	D2DBD884:p0	0x482	sim	107	1	3		D15_OUT_N6_MSG10	8fa538964868
 dialogos	pak	xls/npc/D15/pack_data.pak/008_D15_OUT1.MSG	74ACD330:p0	0x4D0	sim	73	1	2		D15_OUT_N7_MSG10	b11a25893762
 dialogos	pak	xls/npc/D15/pack_data.pak/008_D15_OUT1.MSG	481B29DB:p0	0x506	sim	95	1	3		D15_LATOYA_MSG10	6847f561f5cf
-dialogos	pak	xls/npc/D15/pack_data.pak/008_D15_OUT1.MSG	EEECE79A:p0	0x54C	sim	12	1	1		D15_LATOYA_SEL10	c9d6fa329b97
-dialogos	pak	xls/npc/D15/pack_data.pak/008_D15_OUT1.MSG	C5C1B459:p0	0x558	sim	18	1	1		D15_LATOYA_SEL20	8f126439f3f8
+dialogos	pak	xls/npc/D15/pack_data.pak/008_D15_OUT1.MSG	EEECE79A:p0	0x54C	sim	12	1	1		BPC06__MSG124	c9d6fa329b97
+dialogos	pak	xls/npc/D15/pack_data.pak/008_D15_OUT1.MSG	C5C1B459:p0	0x558	sim	18	1	1		BPC06__MSG114	8f126439f3f8
 dialogos	pak	xls/npc/D15/pack_data.pak/008_D15_OUT1.MSG	63367A18:p0	0x568	sim	61	1	2		D15_LATOYA_MSG20	527274b41df2
 dialogos	pak	xls/npc/D15/pack_data.pak/008_D15_OUT1.MSG	63367A18:p1	0x594	sim	101	1	3		D15_LATOYA_MSG20	5ad62db53541
-dialogos	pak	xls/npc/D15/pack_data.pak/008_D15_OUT1.MSG	DCDA8518:p0	0x5DE	sim	21	1	1		D15_LATOYA_SEL30	06c17fd6af19
-dialogos	pak	xls/npc/D15/pack_data.pak/008_D15_OUT1.MSG	939B13DF:p0	0x5F0	sim	21	1	1		D15_LATOYA_SEL40	8661901c70de
+dialogos	pak	xls/npc/D15/pack_data.pak/008_D15_OUT1.MSG	DCDA8518:p0	0x5DE	sim	21	1	1		BPC06__MSG104	06c17fd6af19
+dialogos	pak	xls/npc/D15/pack_data.pak/008_D15_OUT1.MSG	939B13DF:p0	0x5F0	sim	21	1	1		BPC06__MSG174	8661901c70de
 dialogos	pak	xls/npc/D15/pack_data.pak/008_D15_OUT1.MSG	7A2D4B59:p0	0x602	sim	32	1	2	$np0	D15_LATOYA_MSG30	6c2a154c4045
 dialogos	pak	xls/npc/D15/pack_data.pak/008_D15_OUT1.MSG	7A2D4B59:p1	0x620	sim	53	1	2	$np0	D15_LATOYA_MSG30	e88f03f68581
 dialogos	pak	xls/npc/D15/pack_data.pak/008_D15_OUT1.MSG	356CDD9E:p0	0x64E	sim	67	1	2		D15_LATOYA_MSG40	f0d57aa6e9ea
 dialogos	pak	xls/npc/D15/pack_data.pak/008_D15_OUT1.MSG	356CDD9E:p1	0x67E	sim	64	1	2		D15_LATOYA_MSG40	ebd5e321a862
 dialogos	pak	xls/npc/D15/pack_data.pak/008_D15_OUT1.MSG	356CDD9E:p2	0x6AC	sim	58	1	2		D15_LATOYA_MSG40	04a935c02122
 dialogos	pak	xls/npc/D15/pack_data.pak/008_D15_OUT1.MSG	356CDD9E:p3	0x6D6	sim	79	1	2		D15_LATOYA_MSG40	1ce2bae3db10
-dialogos	pak	xls/npc/D15/pack_data.pak/008_D15_OUT1.MSG	8A80229E:p0	0x710	sim	24	1	1		D15_LATOYA_SEL50	332d0fa24387
-dialogos	pak	xls/npc/D15/pack_data.pak/008_D15_OUT1.MSG	A1AD715D:p0	0x724	sim	24	1	1		D15_LATOYA_SEL60	551b4578a0d0
-dialogos	pak	xls/npc/D15/pack_data.pak/008_D15_OUT1.MSG	B8B6401C:p0	0x738	sim	30	1	1		D15_LATOYA_SEL70	ee50416efea5
+dialogos	pak	xls/npc/D15/pack_data.pak/008_D15_OUT1.MSG	8A80229E:p0	0x710	sim	24	1	1		BPC06__MSG164	332d0fa24387
+dialogos	pak	xls/npc/D15/pack_data.pak/008_D15_OUT1.MSG	A1AD715D:p0	0x724	sim	24	1	1		BPC06__MSG154	551b4578a0d0
+dialogos	pak	xls/npc/D15/pack_data.pak/008_D15_OUT1.MSG	B8B6401C:p0	0x738	sim	30	1	1		BPC06__MSG144	ee50416efea5
 dialogos	pak	xls/npc/D15/pack_data.pak/008_D15_OUT1.MSG	2C77ECDF:p0	0x750	sim	67	1	2		D15_LATOYA_MSG50	4106f075b9b2
 dialogos	pak	xls/npc/D15/pack_data.pak/008_D15_OUT1.MSG	075ABF1C:p0	0x782	sim	58	1	2		D15_LATOYA_MSG60	07651f1f3def
 dialogos	pak	xls/npc/D15/pack_data.pak/008_D15_OUT1.MSG	075ABF1C:p1	0x7AC	sim	95	1	3		D15_LATOYA_MSG60	ff3be2bf46ad
@@ -14879,8 +14879,8 @@ dialogos	pak	xls/npc/H02/pack_data.pak/000_H02_1F.MSG	A44754D8:p0	0x1A8	sim	55	1
 dialogos	pak	xls/npc/H02/pack_data.pak/000_H02_1F.MSG	A44754D8:p1	0x1D0	sim	92	1	3		H02_1F_N1_MSG10	751331cd644b
 dialogos	pak	xls/npc/H02/pack_data.pak/000_H02_1F.MSG	95AF4E45:p0	0x214	sim	95	1	3		H02_1F_N2_MSG10	86fb9fa8c803
 dialogos	pak	xls/npc/H02/pack_data.pak/000_H02_1F.MSG	BE821D86:p0	0x25A	sim	104	1	3		H02_1F_N2_MSG20	e3e69a0f2db2
-dialogos	pak	xls/npc/H02/pack_data.pak/000_H02_1F.MSG	33D845F1:p0	0x2A6	sim	107	1	3		H02_1F_N3_MSG10	62820e794330
-dialogos	pak	xls/npc/H02/pack_data.pak/000_H02_1F.MSG	33D845F1:p1	0x2F2	sim	101	1	3		H02_1F_N3_MSG10	af3f1c606251
+dialogos	pak	xls/npc/H02/pack_data.pak/000_H02_1F.MSG	33D845F1:p0	0x2A6	sim	107	1	3		OBJ_ONOFF_B2F_EV110	62820e794330
+dialogos	pak	xls/npc/H02/pack_data.pak/000_H02_1F.MSG	33D845F1:p1	0x2F2	sim	101	1	3		OBJ_ONOFF_B2F_EV110	af3f1c606251
 dialogos	pak	xls/npc/H02/pack_data.pak/000_H02_1F.MSG	F67F7B7F:p0	0x33C	sim	107	1	3		H02_1F_N4_MSG10	b2a43a94d1a7
 dialogos	pak	xls/npc/H02/pack_data.pak/000_H02_1F.MSG	500870CB:p0	0x38A	sim	66	1	3	@w20	H02_1F_N5_MSG10	277bc2391fd7
 dialogos	pak	xls/npc/H02/pack_data.pak/000_H02_1F.MSG	500870CB:p1	0x3C0	sim	79	1	2		H02_1F_N5_MSG10	9bf659f8a74e
@@ -15427,7 +15427,7 @@ nomes_falantes	pak	xls/npc/H07/pack_data.pak/000_H07.MSG	NAME@20	0x1122	sim	18	1
 dialogos	pak	xls/npc/H08/pack_data.pak/000_H08_1F.MSG	9E1832FE:p0	0x360	sim	30	1	1		H08_1F_N1_MSG10	185783c54d0a
 dialogos	pak	xls/npc/H08/pack_data.pak/000_H08_1F.MSG	B535613D:p0	0x378	sim	65	1	2	$np0	H08_1F_N1_MSG20	7788463870c0
 dialogos	pak	xls/npc/H08/pack_data.pak/000_H08_1F.MSG	AFF02863:p0	0x3AE	sim	86	1	3		H08_1F_N2_MSG10	794ea2ddfa8c
-dialogos	pak	xls/npc/H08/pack_data.pak/000_H08_1F.MSG	098723D7:p0	0x3EE	sim	83	1	3		pj9__EVENT53	94efee5a099c
+dialogos	pak	xls/npc/H08/pack_data.pak/000_H08_1F.MSG	098723D7:p0	0x3EE	sim	83	1	3		H08_1F_N3_MSG10	94efee5a099c
 dialogos	pak	xls/npc/H08/pack_data.pak/000_H08_1F.MSG	CC201D59:p0	0x42C	sim	70	1	2		H08_1F_N4_MSG10	83ac3abe4159
 dialogos	pak	xls/npc/H08/pack_data.pak/000_H08_1F.MSG	CC201D59:p1	0x45E	sim	64	1	2		H08_1F_N4_MSG10	783da887f0ca
 dialogos	pak	xls/npc/H08/pack_data.pak/000_H08_1F.MSG	6A5716ED:p0	0x48E	sim	107	1	3		H08_1F_N5_MSG10	6517a895795a
@@ -15454,17 +15454,17 @@ dialogos	pak	xls/npc/H08/pack_data.pak/000_H08_1F.MSG	43F35A35:p1	0x936	sim	67	1
 dialogos	pak	xls/npc/H08/pack_data.pak/000_H08_1F.MSG	E5845181:p0	0x968	sim	140	1	3	$?s(	H08_1F_N13_MSG10	8a23835d4df8
 dialogos	pak	xls/npc/H08/pack_data.pak/000_H08_1F.MSG	CEA90242:p0	0x9D4	sim	65	1	2	@w30	H08_1F_N13_MSG20	fc924beb0909
 dialogos	pak	xls/npc/H08/pack_data.pak/000_H08_1F.MSG	5F6C9DFE:p0	0xA0A	sim	61	1	2		H08_WENDY_MSG10	caf57007a67b
-dialogos	pak	xls/npc/H08/pack_data.pak/000_H08_1F.MSG	F99B53BF:p0	0xA38	sim	24	1	1		H08_WENDY_SEL10	d14446e62e98
-dialogos	pak	xls/npc/H08/pack_data.pak/000_H08_1F.MSG	D2B6007C:p0	0xA4C	sim	9	1	1		H08_WENDY_SEL20	1c6bf6cd7bfb
+dialogos	pak	xls/npc/H08/pack_data.pak/000_H08_1F.MSG	F99B53BF:p0	0xA38	sim	24	1	1		h2341	d14446e62e98
+dialogos	pak	xls/npc/H08/pack_data.pak/000_H08_1F.MSG	D2B6007C:p0	0xA4C	sim	9	1	1		h2371	1c6bf6cd7bfb
 dialogos	pak	xls/npc/H08/pack_data.pak/000_H08_1F.MSG	7441CE3D:p0	0xA56	sim	58	1	2		H08_WENDY_MSG20	ac64041900c1
 dialogos	pak	xls/npc/H08/pack_data.pak/000_H08_1F.MSG	6D5AFF7C:p0	0xA82	sim	46	1	2		H08_WENDY_MSG30	11304fb714ab
-dialogos	pak	xls/npc/H08/pack_data.pak/000_H08_1F.MSG	CBAD313D:p0	0xAA6	sim	12	1	1		H08_WENDY_SEL30	38f31d2391f8
-dialogos	pak	xls/npc/H08/pack_data.pak/000_H08_1F.MSG	84ECA7FA:p0	0xAB2	sim	21	1	1		H08_WENDY_SEL40	c923759dffbb
+dialogos	pak	xls/npc/H08/pack_data.pak/000_H08_1F.MSG	CBAD313D:p0	0xAA6	sim	12	1	1		h2361	38f31d2391f8
+dialogos	pak	xls/npc/H08/pack_data.pak/000_H08_1F.MSG	84ECA7FA:p0	0xAB2	sim	21	1	1		h2311	c923759dffbb
 dialogos	pak	xls/npc/H08/pack_data.pak/000_H08_1F.MSG	221B69BB:p0	0xAC4	sim	107	1	3		H08_WENDY_MSG40	827dfadf4961
 dialogos	pak	xls/npc/H08/pack_data.pak/000_H08_1F.MSG	221B69BB:p1	0xB10	sim	18	1	1		H08_WENDY_MSG40	b4f3b8c1df42
 dialogos	pak	xls/npc/H08/pack_data.pak/000_H08_1F.MSG	3B0058FA:p0	0xB20	sim	49	1	2		H08_WENDY_MSG50	735042378018
-dialogos	pak	xls/npc/H08/pack_data.pak/000_H08_1F.MSG	9DF796BB:p0	0xB46	sim	12	1	1		H08_WENDY_SEL50	38f31d2391f8
-dialogos	pak	xls/npc/H08/pack_data.pak/000_H08_1F.MSG	B6DAC578:p0	0xB52	sim	21	1	1		H08_WENDY_SEL60	c923759dffbb
+dialogos	pak	xls/npc/H08/pack_data.pak/000_H08_1F.MSG	9DF796BB:p0	0xB46	sim	12	1	1		h2301	38f31d2391f8
+dialogos	pak	xls/npc/H08/pack_data.pak/000_H08_1F.MSG	B6DAC578:p0	0xB52	sim	21	1	1		h2331	c923759dffbb
 dialogos	pak	xls/npc/H08/pack_data.pak/000_H08_1F.MSG	102D0B39:p0	0xB64	sim	58	1	2		H08_WENDY_MSG60	c54ed2f5892c
 dialogos	pak	xls/npc/H08/pack_data.pak/000_H08_1F.MSG	672A3BAF:p0	0xB90	sim	49	1	2		H08_WENDY_MSG61	735042378018
 dialogos	pak	xls/npc/H08/pack_data.pak/000_H08_1F.MSG	09363A78:p0	0xBB6	sim	52	1	2		H08_WENDY_MSG70	f10b2401d464
@@ -15472,7 +15472,7 @@ dialogos	pak	xls/npc/H08/pack_data.pak/000_H08_1F.MSG	7E310AEE:p0	0xBDE	sim	43	1
 dialogos	pak	xls/npc/H08/pack_data.pak/000_H08_1F.MSG	E7385B54:p0	0xC00	sim	98	1	3		H08_WENDY_MSG72	3220378df8c7
 dialogos	pak	xls/npc/H08/pack_data.pak/000_H08_1F.MSG	8EAE26B7:p0	0xC48	sim	58	1	2		H08_WENDY_MSG80	2122369c10dd
 dialogos	pak	xls/npc/H08/pack_data.pak/000_H08_1F.MSG	8EAE26B7:p1	0xC72	sim	79	1	2		H08_WENDY_MSG80	8581efeb0a9c
-dialogos	pak	xls/npc/H08/pack_data.pak/000_H08_1F.MSG	AFC1F439:p0	0xCAC	sim	12	1	1		H08_WENDY_SEL70	c4ce85a8d42b
+dialogos	pak	xls/npc/H08/pack_data.pak/000_H08_1F.MSG	AFC1F439:p0	0xCAC	sim	12	1	1		h2321	c4ce85a8d42b
 dialogos	pak	xls/npc/H08/pack_data.pak/000_H08_1F.MSG	2859E8F6:p0	0xCB8	sim	24	1	1		H08_WENDY_SEL80	9c591fe963e1
 dialogos	pak	xls/npc/H08/pack_data.pak/000_H08_1F.MSG	97B517F6:p0	0xCCC	sim	101	1	3		H08_WENDY_MSG90	e9937562a4c4
 dialogos	pak	xls/npc/H08/pack_data.pak/000_H08_1F.MSG	E0B22760:p0	0xD16	sim	98	1	3		H08_WENDY_MSG91	632342a8fb9d
@@ -16107,31 +16107,31 @@ dialogos	pak	xls/npc/H14/pack_data.pak/002_H14_OUT.MSG	DFAAF4E5:p0	0xFD0	sim	24	
 dialogos	pak	xls/npc/H14/pack_data.pak/002_H14_OUT.MSG	ED237A98:p0	0xFE4	sim	48	1	3	$np0	LLL_SEL108	ef7614af5eb4
 dialogos	pak	xls/npc/H14/pack_data.pak/002_H14_OUT.MSG	ED237A98:p1	0x100E	sim	80	1	3		LLL_SEL108	42166e231694
 dialogos	pak	xls/npc/H14/pack_data.pak/002_H14_OUT.MSG	F4384BD9:p0	0x104A	sim	89	1	3		LLL_SEL118	3556099d797d
-dialogos	pak	xls/npc/H14/pack_data.pak/002_H14_OUT.MSG	DF15181A:p0	0x108C	sim	89	1	3		oldnumofslots_B85	815bf7049b61
-dialogos	pak	xls/npc/H14/pack_data.pak/002_H14_OUT.MSG	8C00A919:p0	0x10CE	sim	36	1	1		LLL_SEL648	0d4b071b14cf
-dialogos	pak	xls/npc/H14/pack_data.pak/002_H14_OUT.MSG	8C00A919:p1	0x10E8	sim	42	1	1		LLL_SEL648	38095639b960
-dialogos	pak	xls/npc/H14/pack_data.pak/002_H14_OUT.MSG	8C00A919:p2	0x1106	sim	79	1	2		LLL_SEL648	b1f6c6da22a5
-dialogos	pak	xls/npc/H14/pack_data.pak/002_H14_OUT.MSG	8C00A919:p3	0x113E	sim	73	1	2		LLL_SEL648	a1cfa7500c14
-dialogos	pak	xls/npc/H14/pack_data.pak/002_H14_OUT.MSG	8C00A919:p4	0x1172	sim	85	1	2		LLL_SEL648	58a28cdf04ce
-dialogos	pak	xls/npc/H14/pack_data.pak/002_H14_OUT.MSG	8C00A919:p5	0x11AE	sim	36	1	1		LLL_SEL648	0d4b071b14cf
-dialogos	pak	xls/npc/H14/pack_data.pak/002_H14_OUT.MSG	8C00A919:p6	0x11C8	sim	119	1	3		LLL_SEL648	fef311ac149a
+dialogos	pak	xls/npc/H14/pack_data.pak/002_H14_OUT.MSG	DF15181A:p0	0x108C	sim	89	1	3		LLL_SEL128	815bf7049b61
+dialogos	pak	xls/npc/H14/pack_data.pak/002_H14_OUT.MSG	8C00A919:p0	0x10CE	sim	36	1	1		H14_HEIDE_MSG400	0d4b071b14cf
+dialogos	pak	xls/npc/H14/pack_data.pak/002_H14_OUT.MSG	8C00A919:p1	0x10E8	sim	42	1	1		H14_HEIDE_MSG400	38095639b960
+dialogos	pak	xls/npc/H14/pack_data.pak/002_H14_OUT.MSG	8C00A919:p2	0x1106	sim	79	1	2		H14_HEIDE_MSG400	b1f6c6da22a5
+dialogos	pak	xls/npc/H14/pack_data.pak/002_H14_OUT.MSG	8C00A919:p3	0x113E	sim	73	1	2		H14_HEIDE_MSG400	a1cfa7500c14
+dialogos	pak	xls/npc/H14/pack_data.pak/002_H14_OUT.MSG	8C00A919:p4	0x1172	sim	85	1	2		H14_HEIDE_MSG400	58a28cdf04ce
+dialogos	pak	xls/npc/H14/pack_data.pak/002_H14_OUT.MSG	8C00A919:p5	0x11AE	sim	36	1	1		H14_HEIDE_MSG400	0d4b071b14cf
+dialogos	pak	xls/npc/H14/pack_data.pak/002_H14_OUT.MSG	8C00A919:p6	0x11C8	sim	119	1	3		H14_HEIDE_MSG400	fef311ac149a
 dialogos	pak	xls/npc/H14/pack_data.pak/002_H14_OUT.MSG	C6B1C5A4:p0	0x121E	sim	18	1	1		H14_HEIDE_SEL270	4d2fb30c6c95
 dialogos	pak	xls/npc/H14/pack_data.pak/002_H14_OUT.MSG	4129D96B:p0	0x122E	sim	15	1	1		H14_HEIDE_SEL280	ae124930d058
-dialogos	pak	xls/npc/H14/pack_data.pak/002_H14_OUT.MSG	951B9858:p0	0x123C	sim	70	1	2		LLL_SEL658	51f1c96053f5
-dialogos	pak	xls/npc/H14/pack_data.pak/002_H14_OUT.MSG	951B9858:p1	0x126E	sim	36	1	1		LLL_SEL658	0d4b071b14cf
-dialogos	pak	xls/npc/H14/pack_data.pak/002_H14_OUT.MSG	BE36CB9B:p0	0x128A	sim	101	1	3		LLL_SEL668	2fa8347d46fb
-dialogos	pak	xls/npc/H14/pack_data.pak/002_H14_OUT.MSG	A72DFADA:p0	0x12D4	sim	48	1	1		LLL_SEL678	f4dee927d476
-dialogos	pak	xls/npc/H14/pack_data.pak/002_H14_OUT.MSG	E86C6C1D:p0	0x12F8	sim	48	1	1		LLL_SEL608	f4dee927d476
-dialogos	pak	xls/npc/H14/pack_data.pak/002_H14_OUT.MSG	E86C6C1D:p1	0x131A	sim	36	1	1		LLL_SEL608	0d4b071b14cf
-dialogos	pak	xls/npc/H14/pack_data.pak/002_H14_OUT.MSG	F1775D5C:p0	0x1336	sim	36	1	1		LLL_SEL618	0d4b071b14cf
-dialogos	pak	xls/npc/H14/pack_data.pak/002_H14_OUT.MSG	F1775D5C:p1	0x1350	sim	110	1	3		LLL_SEL618	407c2cba14cf
-dialogos	pak	xls/npc/H14/pack_data.pak/002_H14_OUT.MSG	F1775D5C:p2	0x139E	sim	36	1	1		LLL_SEL618	0d4b071b14cf
-dialogos	pak	xls/npc/H14/pack_data.pak/002_H14_OUT.MSG	8DC2C32E:p0	0x13BA	sim	36	1	1		LLL_SEL748	c959651603b7
-dialogos	pak	xls/npc/H14/pack_data.pak/002_H14_OUT.MSG	8DC2C32E:p1	0x13D4	sim	98	1	3		LLL_SEL748	145720b4a2dc
-dialogos	pak	xls/npc/H14/pack_data.pak/002_H14_OUT.MSG	8DC2C32E:p2	0x141A	sim	76	1	2		LLL_SEL748	7be56bcfbf5b
-dialogos	pak	xls/npc/H14/pack_data.pak/002_H14_OUT.MSG	8DC2C32E:p3	0x1450	sim	85	1	2		LLL_SEL748	07b1906d19b1
-dialogos	pak	xls/npc/H14/pack_data.pak/002_H14_OUT.MSG	94D9F26F:p0	0x148E	sim	95	1	3		LLL_SEL758	bd52e3a1b029
-dialogos	pak	xls/npc/H14/pack_data.pak/002_H14_OUT.MSG	8F847D77:p0	0x14D4	sim	79	1	2		LLL_SEL448	94ec17de564d
+dialogos	pak	xls/npc/H14/pack_data.pak/002_H14_OUT.MSG	951B9858:p0	0x123C	sim	70	1	2		H14_HEIDE_MSG410	51f1c96053f5
+dialogos	pak	xls/npc/H14/pack_data.pak/002_H14_OUT.MSG	951B9858:p1	0x126E	sim	36	1	1		H14_HEIDE_MSG410	0d4b071b14cf
+dialogos	pak	xls/npc/H14/pack_data.pak/002_H14_OUT.MSG	BE36CB9B:p0	0x128A	sim	101	1	3		H14_HEIDE_MSG420	2fa8347d46fb
+dialogos	pak	xls/npc/H14/pack_data.pak/002_H14_OUT.MSG	A72DFADA:p0	0x12D4	sim	48	1	1		H14_HEIDE_MSG430	f4dee927d476
+dialogos	pak	xls/npc/H14/pack_data.pak/002_H14_OUT.MSG	E86C6C1D:p0	0x12F8	sim	48	1	1		H14_HEIDE_MSG440	f4dee927d476
+dialogos	pak	xls/npc/H14/pack_data.pak/002_H14_OUT.MSG	E86C6C1D:p1	0x131A	sim	36	1	1		H14_HEIDE_MSG440	0d4b071b14cf
+dialogos	pak	xls/npc/H14/pack_data.pak/002_H14_OUT.MSG	F1775D5C:p0	0x1336	sim	36	1	1		H14_HEIDE_MSG450	0d4b071b14cf
+dialogos	pak	xls/npc/H14/pack_data.pak/002_H14_OUT.MSG	F1775D5C:p1	0x1350	sim	110	1	3		H14_HEIDE_MSG450	407c2cba14cf
+dialogos	pak	xls/npc/H14/pack_data.pak/002_H14_OUT.MSG	F1775D5C:p2	0x139E	sim	36	1	1		H14_HEIDE_MSG450	0d4b071b14cf
+dialogos	pak	xls/npc/H14/pack_data.pak/002_H14_OUT.MSG	8DC2C32E:p0	0x13BA	sim	36	1	1		H14_HEIDE_MSG500	c959651603b7
+dialogos	pak	xls/npc/H14/pack_data.pak/002_H14_OUT.MSG	8DC2C32E:p1	0x13D4	sim	98	1	3		H14_HEIDE_MSG500	145720b4a2dc
+dialogos	pak	xls/npc/H14/pack_data.pak/002_H14_OUT.MSG	8DC2C32E:p2	0x141A	sim	76	1	2		H14_HEIDE_MSG500	7be56bcfbf5b
+dialogos	pak	xls/npc/H14/pack_data.pak/002_H14_OUT.MSG	8DC2C32E:p3	0x1450	sim	85	1	2		H14_HEIDE_MSG500	07b1906d19b1
+dialogos	pak	xls/npc/H14/pack_data.pak/002_H14_OUT.MSG	94D9F26F:p0	0x148E	sim	95	1	3		H14_HEIDE_MSG510	bd52e3a1b029
+dialogos	pak	xls/npc/H14/pack_data.pak/002_H14_OUT.MSG	8F847D77:p0	0x14D4	sim	79	1	2		H14_HEIDE_MSG600	94ec17de564d
 dialogos	pak	xls/npc/H15/pack_data.pak/000_H15_IN_1F.MSG	3752A700:p0	0x40	sim	128	1	3			ad0341b9f7c2
 dialogos	pak	xls/npc/H15/pack_data.pak/000_H15_IN_1F.MSG	3752A700:p1	0x9A	sim	134	1	3			57d1c39b182e
 dialogos	pak	xls/npc/H15/pack_data.pak/000_H15_IN_1F.MSG	06BABD9D:p0	0xFA	sim	52	1	2			9d667c78b57a
@@ -17086,7 +17086,7 @@ dialogos	pak	xls/npc/H25/pack_data.pak/004_H25_OUT2.MSG	50398941:p3	0xD12	sim	64
 dialogos	pak	xls/npc/H25/pack_data.pak/004_H25_OUT2.MSG	C930D8FB:p0	0xD42	sim	21	1	1		H25_OUT2_EVENT1_MSG202	4380578b5811
 dialogos	pak	xls/npc/H25/pack_data.pak/004_H25_OUT2.MSG	40694442:p0	0xD54	sim	27	1	1		H25_OUT2_EVENT1_SEL140	a2242c1cd6fc
 dialogos	pak	xls/npc/H25/pack_data.pak/004_H25_OUT2.MSG	59727503:p0	0xD6A	sim	18	1	1		H25_OUT2_EVENT1_SEL150	b4a0526d5269
-dialogos	pak	xls/npc/H25/pack_data.pak/004_H25_OUT2.MSG	725F26C0:p0	0xD7A	sim	24	1	1		H25_OUT2_EVENT1_SEL160	966939d4ca5f
+dialogos	pak	xls/npc/H25/pack_data.pak/004_H25_OUT2.MSG	725F26C0:p0	0xD7A	sim	24	1	1		T11_townmapA90	966939d4ca5f
 dialogos	pak	xls/npc/H25/pack_data.pak/004_H25_OUT2.MSG	3E258896:p0	0xD8E	sim	43	1	2		H25_OUT2_EVENT1_MSG210	983a81862701
 dialogos	pak	xls/npc/H25/pack_data.pak/004_H25_OUT2.MSG	1508DB55:p0	0xDB0	sim	27	1	1		H25_OUT2_EVENT1_MSG220	4e63113e8437
 dialogos	pak	xls/npc/H25/pack_data.pak/004_H25_OUT2.MSG	0C13EA14:p0	0xDC6	sim	49	1	2		H25_OUT2_EVENT1_MSG230	5e1b7caa6fcb
@@ -17096,9 +17096,9 @@ dialogos	pak	xls/npc/H25/pack_data.pak/004_H25_OUT2.MSG	43527CD3:p1	0xE3A	sim	52
 dialogos	pak	xls/npc/H25/pack_data.pak/004_H25_OUT2.MSG	5A494D92:p0	0xE62	sim	15	1	1		H25_OUT2_EVENT1_MSG250	cfab640787d2
 dialogos	pak	xls/npc/H25/pack_data.pak/004_H25_OUT2.MSG	5A494D92:p1	0xE6E	sim	59	1	3		H25_OUT2_EVENT1_MSG250	4a8f20d8cc29
 dialogos	pak	xls/npc/H25/pack_data.pak/004_H25_OUT2.MSG	5A494D92:p2	0xE9A	sim	39	1	1		H25_OUT2_EVENT1_MSG250	56c1cdac9aec
-dialogos	pak	xls/npc/H25/pack_data.pak/004_H25_OUT2.MSG	6B441781:p0	0xEB8	sim	18	1	1		H25_OUT2_EVENT1_SEL170	cb60ab72cc12
-dialogos	pak	xls/npc/H25/pack_data.pak/004_H25_OUT2.MSG	ECDC0B4E:p0	0xEC8	sim	33	1	1		H25_OUT2_EVENT1_SEL180	c846080c738a
-dialogos	pak	xls/npc/H25/pack_data.pak/004_H25_OUT2.MSG	F5C73A0F:p0	0xEE2	sim	33	1	1		H25_OUT2_EVENT1_SEL190	cacf62138e89
+dialogos	pak	xls/npc/H25/pack_data.pak/004_H25_OUT2.MSG	6B441781:p0	0xEB8	sim	18	1	1		T11_townmapA80	cb60ab72cc12
+dialogos	pak	xls/npc/H25/pack_data.pak/004_H25_OUT2.MSG	ECDC0B4E:p0	0xEC8	sim	33	1	1		T11_townmapA70	c846080c738a
+dialogos	pak	xls/npc/H25/pack_data.pak/004_H25_OUT2.MSG	F5C73A0F:p0	0xEE2	sim	33	1	1		T11_townmapA60	cacf62138e89
 dialogos	pak	xls/npc/H25/pack_data.pak/004_H25_OUT2.MSG	26433F1F:p0	0xEFC	sim	15	1	1		H25_OUT2_EVENT1_SEL200	b5fa2313f0b1
 dialogos	pak	xls/npc/H25/pack_data.pak/004_H25_OUT2.MSG	71641E51:p0	0xF0A	sim	30	1	1		H25_OUT2_EVENT1_MSG260	81bd89646014
 dialogos	pak	xls/npc/H25/pack_data.pak/004_H25_OUT2.MSG	687F2F10:p0	0xF22	sim	56	1	3		H25_OUT2_EVENT1_MSG270	0edcb20b4b30
@@ -17147,7 +17147,7 @@ dialogos	pak	xls/npc/H25/pack_data.pak/005_H25_OUT3.MSG	60BEB176:p0	0x122	sim	75
 dialogos	pak	xls/npc/H25/pack_data.pak/005_H25_OUT3.MSG	79A58037:p0	0x160	sim	54	1	3	$np0		6fc146b93c7e
 dialogos	pak	xls/npc/H26/pack_data.pak/000_H26_IN.MSG	E7AC173E:p0	0xE8	sim	52	1	2		H26_IN_ROBO_MSG10	8994d51eaf45
 dialogos	pak	xls/npc/H26/pack_data.pak/000_H26_IN.MSG	E7AC173E:p1	0x10E	sim	67	1	2		H26_IN_ROBO_MSG10	b2df4b7ee1f7
-dialogos	pak	xls/npc/H26/pack_data.pak/000_H26_IN.MSG	415BD97F:p0	0x140	sim	30	1	1		OP00C85	39d1222ff3c0
+dialogos	pak	xls/npc/H26/pack_data.pak/000_H26_IN.MSG	415BD97F:p0	0x140	sim	30	1	1		H26_IN_ROBO_SEL10	39d1222ff3c0
 dialogos	pak	xls/npc/H26/pack_data.pak/000_H26_IN.MSG	6A768ABC:p0	0x158	sim	12	1	1		H26_IN_ROBO_SEL20	a44610517cde
 dialogos	pak	xls/npc/H26/pack_data.pak/000_H26_IN.MSG	CC8144FD:p0	0x164	sim	38	1	2	$np0	H26_IN_ROBO_MSG20	7dfd2e72f8dd
 dialogos	pak	xls/npc/H26/pack_data.pak/000_H26_IN.MSG	D59A75BC:p0	0x188	sim	58	1	2		H26_IN_ROBO_MSG30	bf23666f3a1d
@@ -17438,59 +17438,59 @@ dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	783FB446:p0	0x2D02	sim	86	
 dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	0F3884D0:p0	0x2D42	sim	45	1	1		H28_SAKI_MSG281	03219caa52a1
 dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	0F3884D0:p1	0x2D62	sim	52	1	2		H28_SAKI_MSG281	6db02f97f421
 dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	61248507:p0	0x2D8A	sim	144	1	3	$np0	H28_SAKI_MSG290	6f22fb0586f2
-dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	B1245479:p0	0x2DF6	sim	42	1	1		H28_SAKI_MSG300	418e62d866d9
-dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	B1245479:p1	0x2E14	sim	52	1	2		H28_SAKI_MSG300	17f503d39db9
-dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	A83F6538:p0	0x2E3C	sim	71	1	3	$_I	H28_SAKI_MSG310	10629eb0cd94
+dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	B1245479:p0	0x2DF6	sim	42	1	1		GinSEL102	418e62d866d9
+dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	B1245479:p1	0x2E14	sim	52	1	2		GinSEL102	17f503d39db9
+dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	A83F6538:p0	0x2E3C	sim	71	1	3	$_I	GinSEL112	10629eb0cd94
 dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	621FBD96:p0	0x2E76	sim	15	1	1		H28_SAKI_SEL190	42d0969029e9
 dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	B19BB886:p0	0x2E84	sim	18	1	1		H28_SAKI_SEL200	fd9cc4ee679d
-dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	831236FB:p0	0x2E94	sim	36	1	1		H28_SAKI_MSG320	1dec369d4083
-dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	831236FB:p1	0x2EAE	sim	52	1	2		H28_SAKI_MSG320	17f503d39db9
-dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	9A0907BA:p0	0x2ED6	sim	73	1	2		H28_SAKI_MSG330	32827eac8a7e
+dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	831236FB:p0	0x2E94	sim	36	1	1		GinSEL122	1dec369d4083
+dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	831236FB:p1	0x2EAE	sim	52	1	2		GinSEL122	17f503d39db9
+dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	9A0907BA:p0	0x2ED6	sim	73	1	2		GinSEL132	32827eac8a7e
 dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	A88089C7:p0	0x2F0C	sim	15	1	1		H28_SAKI_SEL210	12c8651f566f
 dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	83ADDA04:p0	0x2F1A	sim	27	1	1		H28_SAKI_SEL220	8edc584d8a54
-dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	D548917D:p0	0x2F30	sim	18	1	1		H28_SAKI_MSG340	1a8f7404bd3d
-dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	D548917D:p1	0x2F3E	sim	52	1	2		H28_SAKI_MSG340	17f503d39db9
-dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	CC53A03C:p0	0x2F66	sim	72	1	3	$np0	H28_SAKI_MSG350	4b1f255028fd
+dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	D548917D:p0	0x2F30	sim	18	1	1		GinSEL142	1a8f7404bd3d
+dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	D548917D:p1	0x2F3E	sim	52	1	2		GinSEL142	17f503d39db9
+dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	CC53A03C:p0	0x2F66	sim	72	1	3	$np0	GinSEL152	4b1f255028fd
 dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	9AB6EB45:p0	0x2FA2	sim	27	1	1		H28_SAKI_SEL230	3b1ba17096ed
 dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	D5F77D82:p0	0x2FB8	sim	24	1	1		H28_SAKI_SEL240	fc5011a1f693
-dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	E77EF3FF:p0	0x2FCC	sim	71	1	3		H28_SAKI_MSG360	342c25090786
-dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	E77EF3FF:p1	0x3000	sim	43	1	2		H28_SAKI_MSG360	61ace7038c89
-dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	FE65C2BE:p0	0x3022	sim	98	1	3		H28_SAKI_MSG370	a6b58adc3c62
+dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	E77EF3FF:p0	0x2FCC	sim	71	1	3		GinSEL162	342c25090786
+dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	E77EF3FF:p1	0x3000	sim	43	1	2		GinSEL162	61ace7038c89
+dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	FE65C2BE:p0	0x3022	sim	98	1	3		GinSEL172	a6b58adc3c62
 dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	CCEC4CC3:p0	0x306A	sim	30	1	1		H28_SAKI_SEL250	d4e2b31e2324
 dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	E7C11F00:p0	0x3082	sim	30	1	1		H28_SAKI_SEL260	ad5d610d1f1b
-dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	79FDDE71:p0	0x309A	sim	18	1	1		H28_SAKI_MSG380	270428b3e90c
-dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	79FDDE71:p1	0x30A8	sim	73	1	2		H28_SAKI_MSG380	dee93633b3be
-dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	79FDDE71:p2	0x30DC	sim	89	1	3		H28_SAKI_MSG380	21bc4cd64cb5
+dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	79FDDE71:p0	0x309A	sim	18	1	1		GinSEL182	270428b3e90c
+dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	79FDDE71:p1	0x30A8	sim	73	1	2		GinSEL182	dee93633b3be
+dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	79FDDE71:p2	0x30DC	sim	89	1	3		GinSEL182	21bc4cd64cb5
 dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	FEDA2E41:p0	0x311E	sim	6	1	1		H28_SAKI_SEL270	c92b4cda8bdf
 dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	7942328E:p0	0x3126	sim	9	1	1		H28_SAKI_SEL280	f901585367d6
-dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	60E6EF30:p0	0x3130	sim	30	1	1		H28_SAKI_MSG390	f4a71ba27a26
-dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	60E6EF30:p1	0x3146	sim	65	1	2	$np0	H28_SAKI_MSG390	8ac4d4f996ae
-dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	60E6EF30:p2	0x317A	sim	67	1	2		H28_SAKI_MSG390	f24fc9e588cf
-dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	60E6EF30:p3	0x31AA	sim	43	1	2		H28_SAKI_MSG390	61ace7038c89
+dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	60E6EF30:p0	0x3130	sim	30	1	1		GinSEL192	f4a71ba27a26
+dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	60E6EF30:p1	0x3146	sim	65	1	2	$np0	GinSEL192	8ac4d4f996ae
+dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	60E6EF30:p2	0x317A	sim	67	1	2		GinSEL192	f24fc9e588cf
+dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	60E6EF30:p3	0x31AA	sim	43	1	2		GinSEL192	61ace7038c89
 dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	B46B42FC:p0	0x31CC	sim	96	1	3	$np0	H28_SAKI_MSG400	6a54c5e55b10
 dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	C36C726A:p0	0x3218	sim	6	1	1		H28_SAKI_MSG401	2710ee460ff2
-dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	AD7073BD:p0	0x3220	sim	55	1	2		H28_SAKI_MSG410	5e0a5b95afda
+dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	AD7073BD:p0	0x3220	sim	55	1	2		GinSEL612	5e0a5b95afda
 dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	605903CF:p0	0x324A	sim	6	1	1		H28_SAKI_SEL290	c92b4cda8bdf
-dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	B059D2B1:p0	0x3252	sim	9	1	1		H28_SAKI_SEL300	f901585367d6
-dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	865D207E:p0	0x325C	sim	52	1	2		H28_SAKI_MSG420	fa0c8b6c76b5
-dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	9F46113F:p0	0x3284	sim	56	1	2	$np0	H28_SAKI_MSG430	c614d6e8ef81
-dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	9F46113F:p1	0x32B2	sim	80	1	3	$_1	H28_SAKI_MSG430	29da642f4d2d
-dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	E84121A9:p0	0x32F2	sim	21	1	1		H28_SAKI_MSG431	f5610e052918
-dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	71487013:p0	0x3304	sim	107	1	3		H28_SAKI_MSG432	bb60def6f106
-dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	D00787F8:p0	0x3352	sim	24	1	1		H28_SAKI_MSG440	0f4f33924815
-dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	D00787F8:p1	0x3364	sim	296	1	9	$np0 @k @k @k @k	H28_SAKI_MSG440	d647a0cc9662
-dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	C91CB6B9:p0	0x3448	sim	85	1	3	@w30 $np0	H28_SAKI_MSG450	86e405a493b4
-dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	C91CB6B9:p1	0x3490	sim	70	1	2		H28_SAKI_MSG450	84530c772e41
+dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	B059D2B1:p0	0x3252	sim	9	1	1		GinMSG102	f901585367d6
+dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	865D207E:p0	0x325C	sim	52	1	2		GinSEL622	fa0c8b6c76b5
+dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	9F46113F:p0	0x3284	sim	56	1	2	$np0	GinSEL632	c614d6e8ef81
+dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	9F46113F:p1	0x32B2	sim	80	1	3	$_1	GinSEL632	29da642f4d2d
+dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	E84121A9:p0	0x32F2	sim	21	1	1		GinSEL633	f5610e052918
+dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	71487013:p0	0x3304	sim	107	1	3		GinSEL630	bb60def6f106
+dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	D00787F8:p0	0x3352	sim	24	1	1		GinSEL642	0f4f33924815
+dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	D00787F8:p1	0x3364	sim	296	1	9	$np0 @k @k @k @k	GinSEL642	d647a0cc9662
+dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	C91CB6B9:p0	0x3448	sim	85	1	3	@w30 $np0	GinSEL652	86e405a493b4
+dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	C91CB6B9:p1	0x3490	sim	70	1	2		GinSEL652	84530c772e41
 dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	A942E3F0:p0	0x34C4	sim	18	1	1		GinMSG112	82287ccf24a1
 dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	826FB033:p0	0x34D4	sim	21	1	1		GinMSG122	61513f786b1c
-dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	E231E57A:p0	0x34E6	sim	70	1	2		H28_SAKI_MSG460	ac140f466932
-dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	FB2AD43B:p0	0x351A	sim	61	1	2		H28_SAKI_MSG470	9ec646a84e99
-dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	7CB2C8F4:p0	0x3548	sim	92	1	3		H28_SAKI_MSG480	c5949093e499
-dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	65A9F9B5:p0	0x358C	sim	92	1	3		H28_SAKI_MSG490	90e954d35f10
+dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	E231E57A:p0	0x34E6	sim	70	1	2		GinSEL662	ac140f466932
+dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	FB2AD43B:p0	0x351A	sim	61	1	2		GinSEL672	9ec646a84e99
+dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	7CB2C8F4:p0	0x3548	sim	92	1	3		GinSEL682	c5949093e499
+dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	65A9F9B5:p0	0x358C	sim	92	1	3		GinSEL692	90e954d35f10
 dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	9B748172:p0	0x35D0	sim	12	1	1		GinMSG132	b06cd9ea80e1
-dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	B5A928CB:p0	0x35DC	sim	46	1	2		H28_SAKI_MSG500	7f88f0d24c48
-dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	B5A928CB:p1	0x35FE	sim	52	1	2		H28_SAKI_MSG500	a826e0fd4f63
-dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	ACB2198A:p0	0x3626	sim	21	1	1		H28_SAKI_MSG510	f5610e052918
+dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	B5A928CB:p0	0x35DC	sim	46	1	2		GinSEL702	7f88f0d24c48
+dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	B5A928CB:p1	0x35FE	sim	52	1	2		GinSEL702	a826e0fd4f63
+dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	ACB2198A:p0	0x3626	sim	21	1	1		GinSEL712	f5610e052918
 dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	B64708C9:p0	0x3638	sim	101	1	3			d9bdca13ade9
 dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	2F4E5973:p0	0x3682	sim	46	1	2			ee733504885c
 dialogos	pak	xls/npc/H28/pack_data.pak/000_H28_IN.MSG	584969E5:p0	0x36A6	sim	39	1	1			c7db12ab43f7
@@ -17901,7 +17901,7 @@ dialogos	pak	xls/npc/H33/pack_data.pak/001_H33_OUT.MSG	37FF8FC2:p0	0x18E	sim	101
 dialogos	pak	xls/npc/H33/pack_data.pak/001_H33_OUT.MSG	78BE1905:p0	0x1D8	sim	110	1	3		H33_PARA_MSG40	eccfcdd4094e
 dialogos	pak	xls/npc/H33/pack_data.pak/001_H33_OUT.MSG	DE49D744:p0	0x228	sim	27	1	1		H33_PARA_SEL40	c45287611f64
 dialogos	pak	xls/npc/H33/pack_data.pak/001_H33_OUT.MSG	C752E605:p0	0x23E	sim	42	1	1		H33_PARA_SEL50	e52ccf62cd81
-dialogos	pak	xls/npc/H33/pack_data.pak/001_H33_OUT.MSG	EC7FB5C6:p0	0x25E	sim	24	1	1		H33_PARA_SEL60	adb596a2dd4d
+dialogos	pak	xls/npc/H33/pack_data.pak/001_H33_OUT.MSG	EC7FB5C6:p0	0x25E	sim	24	1	1		DOGB196	adb596a2dd4d
 dialogos	pak	xls/npc/H33/pack_data.pak/001_H33_OUT.MSG	61A52844:p0	0x272	sim	89	1	3	@w30 @w30 @w30	H33_PARA_MSG50	5ae0d60564d8
 dialogos	pak	xls/npc/H33/pack_data.pak/001_H33_OUT.MSG	61A52844:p1	0x2C2	sim	101	1	3		H33_PARA_MSG50	f55b3e96d6d2
 dialogos	pak	xls/npc/H33/pack_data.pak/001_H33_OUT.MSG	4A887B87:p0	0x30C	sim	77	1	3		H33_PARA_MSG60	c13fad061633
@@ -19931,21 +19931,21 @@ dialogos	pak	xls/npc/pack_data.pak/002_FIELD.MSG	10B216AF:p0	0x1C1A	sim	18	1	1		
 dialogos	pak	xls/npc/pack_data.pak/002_FIELD.MSG	5FF38068:p0	0x1C2A	sim	6	1	1		FLD_KENJI_SEL40	2d0cc45ee635
 dialogos	pak	xls/npc/pack_data.pak/002_FIELD.MSG	AF5EE9AF:p0	0x1C32	sim	125	1	3		FLD_KENJI_MSG20	22e2b2068e11
 dialogos	pak	xls/npc/pack_data.pak/002_FIELD.MSG	B645D8EE:p0	0x1C8C	sim	119	1	3		FLD_KENJI_MSG30	7bbab27b4c90
-dialogos	pak	xls/npc/pack_data.pak/002_FIELD.MSG	F9044E29:p0	0x1CE2	sim	92	1	3		FLD_KENJI_MSG40	80bc9840f8c4
-dialogos	pak	xls/npc/pack_data.pak/002_FIELD.MSG	E01F7F68:p0	0x1D26	sim	119	1	3		FLD_KENJI_MSG50	9f15ab46985b
+dialogos	pak	xls/npc/pack_data.pak/002_FIELD.MSG	F9044E29:p0	0x1CE2	sim	92	1	3		DWP_C14EVENT190	80bc9840f8c4
+dialogos	pak	xls/npc/pack_data.pak/002_FIELD.MSG	E01F7F68:p0	0x1D26	sim	119	1	3		DWP_C14EVENT180	9f15ab46985b
 dialogos	pak	xls/npc/pack_data.pak/002_FIELD.MSG	CB322CAB:p0	0x1D7C	sim	98	1	3		FLD_KENJI_MSG60	8412851540f6
 dialogos	pak	xls/npc/pack_data.pak/002_FIELD.MSG	46E8B129:p0	0x1DC4	sim	33	1	1		FLD_KENJI_SEL50	a97646fbebd2
 dialogos	pak	xls/npc/pack_data.pak/002_FIELD.MSG	6DC5E2EA:p0	0x1DDE	sim	12	1	1		FLD_KENJI_SEL60	a44610517cde
 dialogos	pak	xls/npc/pack_data.pak/002_FIELD.MSG	D2291DEA:p0	0x1DEA	sim	63	1	3	$np0	FLD_KENJI_MSG70	3ddd1d798843
 dialogos	pak	xls/npc/pack_data.pak/002_FIELD.MSG	D2291DEA:p1	0x1E1E	sim	64	1	2		FLD_KENJI_MSG70	15176ee3f11a
 dialogos	pak	xls/npc/pack_data.pak/002_FIELD.MSG	D2291DEA:p2	0x1E4C	sim	64	1	2		FLD_KENJI_MSG70	0c1f83f362a7
-dialogos	pak	xls/npc/pack_data.pak/002_FIELD.MSG	55B10125:p0	0x1E7C	sim	53	1	3		FLD_KENJI_MSG80	a74ea6ab5bd3
-dialogos	pak	xls/npc/pack_data.pak/002_FIELD.MSG	55B10125:p1	0x1EA4	sim	52	1	2		FLD_KENJI_MSG80	d20cfa91f9bb
-dialogos	pak	xls/npc/pack_data.pak/002_FIELD.MSG	55B10125:p2	0x1ECA	sim	85	1	2		FLD_KENJI_MSG80	ccc2996bcfff
-dialogos	pak	xls/npc/pack_data.pak/002_FIELD.MSG	55B10125:p3	0x1F06	sim	92	1	3		FLD_KENJI_MSG80	23eb010858ed
-dialogos	pak	xls/npc/pack_data.pak/002_FIELD.MSG	55B10125:p4	0x1F48	sim	58	1	2		FLD_KENJI_MSG80	e395862e9af8
-dialogos	pak	xls/npc/pack_data.pak/002_FIELD.MSG	4CAA3064:p0	0x1F74	sim	113	1	3		FLD_KENJI_MSG90	b252f3e09dbe
-dialogos	pak	xls/npc/pack_data.pak/002_FIELD.MSG	4CAA3064:p1	0x1FC4	sim	39	1	1		FLD_KENJI_MSG90	42f767ae8fab
+dialogos	pak	xls/npc/pack_data.pak/002_FIELD.MSG	55B10125:p0	0x1E7C	sim	53	1	3		DWP_C14EVENT150	a74ea6ab5bd3
+dialogos	pak	xls/npc/pack_data.pak/002_FIELD.MSG	55B10125:p1	0x1EA4	sim	52	1	2		DWP_C14EVENT150	d20cfa91f9bb
+dialogos	pak	xls/npc/pack_data.pak/002_FIELD.MSG	55B10125:p2	0x1ECA	sim	85	1	2		DWP_C14EVENT150	ccc2996bcfff
+dialogos	pak	xls/npc/pack_data.pak/002_FIELD.MSG	55B10125:p3	0x1F06	sim	92	1	3		DWP_C14EVENT150	23eb010858ed
+dialogos	pak	xls/npc/pack_data.pak/002_FIELD.MSG	55B10125:p4	0x1F48	sim	58	1	2		DWP_C14EVENT150	e395862e9af8
+dialogos	pak	xls/npc/pack_data.pak/002_FIELD.MSG	4CAA3064:p0	0x1F74	sim	113	1	3		DWP_C14EVENT140	b252f3e09dbe
+dialogos	pak	xls/npc/pack_data.pak/002_FIELD.MSG	4CAA3064:p1	0x1FC4	sim	39	1	1		DWP_C14EVENT140	42f767ae8fab
 dialogos	pak	xls/npc/pack_data.pak/002_FIELD.MSG	B05B81E8:p0	0x1FE2	sim	38	1	2	$np0	FLD_KENJI_MSG100	7dfd2e72f8dd
 dialogos	pak	xls/npc/pack_data.pak/002_FIELD.MSG	2A398FE6:p0	0x2006	sim	83	1	3			9ef6f3c8be24
 dialogos	pak	xls/npc/pack_data.pak/002_FIELD.MSG	3322BEA7:p0	0x2044	sim	98	1	3			ed6e229a0bb2
@@ -20880,20 +20880,20 @@ dialogos	pak	xls/npc/T01/pack_data.pak/000_T01_BAR_1F.MSG	6641E591:p0	0x47E	sim	
 dialogos	pak	xls/npc/T01/pack_data.pak/000_T01_BAR_1F.MSG	6641E591:p1	0x4A8	sim	87	1	3	$np0	T01_OP1_MSG150	86b857ac04dc
 dialogos	pak	xls/npc/T01/pack_data.pak/000_T01_BAR_1F.MSG	9E291102:p0	0x4EE	sim	12	1	1			69dfd36bdbf1
 dialogos	pak	xls/npc/T01/pack_data.pak/000_T01_BAR_1F.MSG	B50442C1:p0	0x4FA	sim	18	1	1			d0a91067ea83
-dialogos	pak	xls/npc/T01/pack_data.pak/000_T01_BAR_1F.MSG	4D6CB652:p0	0x50A	sim	95	1	3		C05_HICH_Y383	9487e0ddd9b9
-dialogos	pak	xls/npc/T01/pack_data.pak/000_T01_BAR_1F.MSG	54778713:p0	0x550	sim	52	1	2		C05_HICH_Y393	bc2ae550acf6
-dialogos	pak	xls/npc/T01/pack_data.pak/000_T01_BAR_1F.MSG	54778713:p1	0x576	sim	98	1	3		C05_HICH_Y393	21681349fe4b
-dialogos	pak	xls/npc/T01/pack_data.pak/000_T01_BAR_1F.MSG	54778713:p2	0x5BC	sim	67	1	2		C05_HICH_Y393	056e203ffa76
-dialogos	pak	xls/npc/T01/pack_data.pak/000_T01_BAR_1F.MSG	54778713:p3	0x5EC	sim	83	1	3		C05_HICH_Y393	00ef54072f41
-dialogos	pak	xls/npc/T01/pack_data.pak/000_T01_BAR_1F.MSG	D3EF9BDC:p0	0x62A	sim	55	1	2		C05_HICH_Y363	4c020cc1b3fa
-dialogos	pak	xls/npc/T01/pack_data.pak/000_T01_BAR_1F.MSG	D3EF9BDC:p1	0x652	sim	119	1	3		C05_HICH_Y363	a630db946de7
-dialogos	pak	xls/npc/T01/pack_data.pak/000_T01_BAR_1F.MSG	D3EF9BDC:p2	0x6A6	sim	95	1	3		C05_HICH_Y363	7ad2e42d9566
-dialogos	pak	xls/npc/T01/pack_data.pak/000_T01_BAR_1F.MSG	CAF4AA9D:p0	0x6EC	sim	55	1	2		C05_HICH_Y373	4c020cc1b3fa
-dialogos	pak	xls/npc/T01/pack_data.pak/000_T01_BAR_1F.MSG	CAF4AA9D:p1	0x714	sim	119	1	3		C05_HICH_Y373	a630db946de7
-dialogos	pak	xls/npc/T01/pack_data.pak/000_T01_BAR_1F.MSG	CAF4AA9D:p2	0x768	sim	95	1	3		C05_HICH_Y373	7ad2e42d9566
-dialogos	pak	xls/npc/T01/pack_data.pak/000_T01_BAR_1F.MSG	BA9E5E12:p0	0x7AE	sim	55	1	2		C05_HICH_Y376	4c020cc1b3fa
-dialogos	pak	xls/npc/T01/pack_data.pak/000_T01_BAR_1F.MSG	BA9E5E12:p1	0x7D6	sim	119	1	3		C05_HICH_Y376	a630db946de7
-dialogos	pak	xls/npc/T01/pack_data.pak/000_T01_BAR_1F.MSG	BA9E5E12:p2	0x82A	sim	95	1	3		C05_HICH_Y376	7ad2e42d9566
+dialogos	pak	xls/npc/T01/pack_data.pak/000_T01_BAR_1F.MSG	4D6CB652:p0	0x50A	sim	95	1	3		T01_OP1_MSG160	9487e0ddd9b9
+dialogos	pak	xls/npc/T01/pack_data.pak/000_T01_BAR_1F.MSG	54778713:p0	0x550	sim	52	1	2		T01_OP1_MSG170	bc2ae550acf6
+dialogos	pak	xls/npc/T01/pack_data.pak/000_T01_BAR_1F.MSG	54778713:p1	0x576	sim	98	1	3		T01_OP1_MSG170	21681349fe4b
+dialogos	pak	xls/npc/T01/pack_data.pak/000_T01_BAR_1F.MSG	54778713:p2	0x5BC	sim	67	1	2		T01_OP1_MSG170	056e203ffa76
+dialogos	pak	xls/npc/T01/pack_data.pak/000_T01_BAR_1F.MSG	54778713:p3	0x5EC	sim	83	1	3		T01_OP1_MSG170	00ef54072f41
+dialogos	pak	xls/npc/T01/pack_data.pak/000_T01_BAR_1F.MSG	D3EF9BDC:p0	0x62A	sim	55	1	2		T01_OP1_MSG180	4c020cc1b3fa
+dialogos	pak	xls/npc/T01/pack_data.pak/000_T01_BAR_1F.MSG	D3EF9BDC:p1	0x652	sim	119	1	3		T01_OP1_MSG180	a630db946de7
+dialogos	pak	xls/npc/T01/pack_data.pak/000_T01_BAR_1F.MSG	D3EF9BDC:p2	0x6A6	sim	95	1	3		T01_OP1_MSG180	7ad2e42d9566
+dialogos	pak	xls/npc/T01/pack_data.pak/000_T01_BAR_1F.MSG	CAF4AA9D:p0	0x6EC	sim	55	1	2		T01_OP1_MSG190	4c020cc1b3fa
+dialogos	pak	xls/npc/T01/pack_data.pak/000_T01_BAR_1F.MSG	CAF4AA9D:p1	0x714	sim	119	1	3		T01_OP1_MSG190	a630db946de7
+dialogos	pak	xls/npc/T01/pack_data.pak/000_T01_BAR_1F.MSG	CAF4AA9D:p2	0x768	sim	95	1	3		T01_OP1_MSG190	7ad2e42d9566
+dialogos	pak	xls/npc/T01/pack_data.pak/000_T01_BAR_1F.MSG	BA9E5E12:p0	0x7AE	sim	55	1	2		T01_OP1_MSG195	4c020cc1b3fa
+dialogos	pak	xls/npc/T01/pack_data.pak/000_T01_BAR_1F.MSG	BA9E5E12:p1	0x7D6	sim	119	1	3		T01_OP1_MSG195	a630db946de7
+dialogos	pak	xls/npc/T01/pack_data.pak/000_T01_BAR_1F.MSG	BA9E5E12:p2	0x82A	sim	95	1	3		T01_OP1_MSG195	7ad2e42d9566
 dialogos	pak	xls/npc/T01/pack_data.pak/000_T01_BAR_1F.MSG	1970AF8D:p0	0x870	sim	57	1	1	$?s(	T01_OP1_MSG200	a7b19978a91a
 dialogos	pak	xls/npc/T01/pack_data.pak/000_T01_BAR_1F.MSG	1970AF8D:p1	0x8A0	sim	98	1	3		T01_OP1_MSG200	7e72f2502e46
 dialogos	pak	xls/npc/T01/pack_data.pak/000_T01_BAR_1F.MSG	AC1F7380:p0	0x8E8	sim	6	1	1			266bd35e7ca3
@@ -22976,10 +22976,10 @@ dialogos	pak	xls/npc/T02/pack_data.pak/000_T02_BAR.MSG	356B2A8F:p0	0x2F0	sim	55	
 dialogos	pak	xls/npc/T02/pack_data.pak/000_T02_BAR.MSG	356B2A8F:p1	0x318	sim	101	1	3		T02_BAR_N8_MSG10	a26349d615a6
 dialogos	pak	xls/npc/T02/pack_data.pak/000_T02_BAR.MSG	356B2A8F:p2	0x360	sim	73	1	2		T02_BAR_N8_MSG10	7068803f9829
 dialogos	pak	xls/npc/T02/pack_data.pak/000_T02_BAR.MSG	1E46794C:p0	0x396	sim	76	1	2		T02_BAR_N8_MSG20	818c00a3928c
-dialogos	pak	xls/npc/T02/pack_data.pak/000_T02_BAR.MSG	931C213B:p0	0x3CE	sim	89	1	3		MH9__EV111	1f16055727cf
-dialogos	pak	xls/npc/T02/pack_data.pak/000_T02_BAR.MSG	931C213B:p1	0x40E	sim	79	1	2		MH9__EV111	b5bf42bc6b03
-dialogos	pak	xls/npc/T02/pack_data.pak/000_T02_BAR.MSG	931C213B:p2	0x446	sim	73	1	2		MH9__EV111	e8eab6c205df
-dialogos	pak	xls/npc/T02/pack_data.pak/000_T02_BAR.MSG	B83172F8:p0	0x47C	sim	89	1	3		MH9__EV121	1f16055727cf
+dialogos	pak	xls/npc/T02/pack_data.pak/000_T02_BAR.MSG	931C213B:p0	0x3CE	sim	89	1	3		T02_BAR_N9_MSG10	1f16055727cf
+dialogos	pak	xls/npc/T02/pack_data.pak/000_T02_BAR.MSG	931C213B:p1	0x40E	sim	79	1	2		T02_BAR_N9_MSG10	b5bf42bc6b03
+dialogos	pak	xls/npc/T02/pack_data.pak/000_T02_BAR.MSG	931C213B:p2	0x446	sim	73	1	2		T02_BAR_N9_MSG10	e8eab6c205df
+dialogos	pak	xls/npc/T02/pack_data.pak/000_T02_BAR.MSG	B83172F8:p0	0x47C	sim	89	1	3		T02_BAR_N9_MSG20	1f16055727cf
 dialogos	pak	xls/npc/T02/pack_data.pak/000_T02_BAR.MSG	EC8A6285:p0	0x4BE	sim	70	1	2		HhDAh__N118	497e319b9217
 dialogos	pak	xls/npc/T02/pack_data.pak/000_T02_BAR.MSG	EC8A6285:p1	0x4F0	sim	58	1	2		HhDAh__N118	d8fd3f4a27f7
 dialogos	pak	xls/npc/T02/pack_data.pak/000_T02_BAR.MSG	EC8A6285:p2	0x51A	sim	110	1	3		HhDAh__N118	194ebc39e788
@@ -23008,9 +23008,9 @@ nomes_falantes	pak	xls/npc/T02/pack_data.pak/000_T02_BAR.MSG	NAME@2	0xBB4	sim	6	
 nomes_falantes	pak	xls/npc/T02/pack_data.pak/000_T02_BAR.MSG	NAME@8	0xBBA	sim	21	1	1			206a21981c86
 nomes_falantes	pak	xls/npc/T02/pack_data.pak/000_T02_BAR.MSG	NAME@24	0xBCA	sim	18	1	1			507eb97adb7f
 dialogos	pak	xls/npc/T02/pack_data.pak/001_T02_CBLDG_1F.MSG	53C19584:p0	0x1C0	sim	86	1	3		T02_CBL_1F_N1_MSG10	727802b98d12
-dialogos	pak	xls/npc/T02/pack_data.pak/001_T02_CBLDG_1F.MSG	62298F19:p0	0x200	sim	89	1	3		T02_CBL_1F_N2_MSG10	24ff1866fe6d
-dialogos	pak	xls/npc/T02/pack_data.pak/001_T02_CBLDG_1F.MSG	62298F19:p1	0x240	sim	98	1	3		T02_CBL_1F_N2_MSG10	7ed9976f9697
-dialogos	pak	xls/npc/T02/pack_data.pak/001_T02_CBLDG_1F.MSG	62298F19:p2	0x286	sim	58	1	2		T02_CBL_1F_N2_MSG10	529afe8fdb1c
+dialogos	pak	xls/npc/T02/pack_data.pak/001_T02_CBLDG_1F.MSG	62298F19:p0	0x200	sim	89	1	3		ihhTALK160	24ff1866fe6d
+dialogos	pak	xls/npc/T02/pack_data.pak/001_T02_CBLDG_1F.MSG	62298F19:p1	0x240	sim	98	1	3		ihhTALK160	7ed9976f9697
+dialogos	pak	xls/npc/T02/pack_data.pak/001_T02_CBLDG_1F.MSG	62298F19:p2	0x286	sim	58	1	2		ihhTALK160	529afe8fdb1c
 dialogos	pak	xls/npc/T02/pack_data.pak/001_T02_CBLDG_1F.MSG	A78EB197:p0	0x2B2	sim	89	1	3		T02_CBL_1F_N5_MSG10	df760dd6d625
 dialogos	pak	xls/npc/T02/pack_data.pak/001_T02_CBLDG_1F.MSG	A78EB197:p1	0x2F2	sim	110	1	3		T02_CBL_1F_N5_MSG10	3868346e27a7
 dialogos	pak	xls/npc/T02/pack_data.pak/001_T02_CBLDG_1F.MSG	D7E44518:p0	0x342	sim	92	1	3		T02_CBL_1F_N5_MSG15	a70ff0c63777
@@ -23053,10 +23053,10 @@ dialogos	pak	xls/npc/T02/pack_data.pak/001_T02_CBLDG_1F.MSG	034855FC:p0	0xA5C	si
 dialogos	pak	xls/npc/T02/pack_data.pak/001_T02_CBLDG_1F.MSG	3B3CB633:p0	0xA6E	sim	70	1	2		T02_CBL_1F_N20_MSG80	21e1f7781b13
 dialogos	pak	xls/npc/T02/pack_data.pak/001_T02_CBLDG_1F.MSG	22278772:p0	0xAA2	sim	12	1	1		T02_CBL_1F_N20_MSG90	6e5d29337e36
 dialogos	pak	xls/npc/T02/pack_data.pak/001_T02_CBLDG_1F.MSG	22278772:p1	0xAAC	sim	33	1	1		T02_CBL_1F_N20_MSG90	a05832635ca0
-dialogos	pak	xls/npc/T02/pack_data.pak/001_T02_CBLDG_1F.MSG	44E1B90E:p0	0xAC6	sim	37	1	2		T02_CBL_1F_N20_MSG100	026520997d31
-dialogos	pak	xls/npc/T02/pack_data.pak/001_T02_CBLDG_1F.MSG	5DFA884F:p0	0xAE4	sim	15	1	1		T02_CBL_1F_N20_MSG110	e5c2532eb628
-dialogos	pak	xls/npc/T02/pack_data.pak/001_T02_CBLDG_1F.MSG	5DFA884F:p1	0xAF0	sim	83	1	3		T02_CBL_1F_N20_MSG110	2852468277bc
-dialogos	pak	xls/npc/T02/pack_data.pak/001_T02_CBLDG_1F.MSG	76D7DB8C:p0	0xB2E	sim	86	1	3		T02_CBL_1F_N20_MSG120	6f26a1ace2f2
+dialogos	pak	xls/npc/T02/pack_data.pak/001_T02_CBLDG_1F.MSG	44E1B90E:p0	0xAC6	sim	37	1	2		PsIE139	026520997d31
+dialogos	pak	xls/npc/T02/pack_data.pak/001_T02_CBLDG_1F.MSG	5DFA884F:p0	0xAE4	sim	15	1	1		PsIE129	e5c2532eb628
+dialogos	pak	xls/npc/T02/pack_data.pak/001_T02_CBLDG_1F.MSG	5DFA884F:p1	0xAF0	sim	83	1	3		PsIE129	2852468277bc
+dialogos	pak	xls/npc/T02/pack_data.pak/001_T02_CBLDG_1F.MSG	76D7DB8C:p0	0xB2E	sim	86	1	3		PsIE119	6f26a1ace2f2
 dialogos	pak	xls/npc/T02/pack_data.pak/001_T02_CBLDG_1F.MSG	06BD2F03:p0	0xB6E	sim	87	1	3	@w30	T02_CBL_1F_N20_MSG125	c3545cb196d0
 dialogos	pak	xls/npc/T02/pack_data.pak/001_T02_CBLDG_1F.MSG	06BD2F03:p1	0xBB2	sim	110	1	3		T02_CBL_1F_N20_MSG125	c7a7c93c252c
 dialogos	pak	xls/npc/T02/pack_data.pak/001_T02_CBLDG_1F.MSG	06BD2F03:p2	0xC00	sim	77	1	3		T02_CBL_1F_N20_MSG125	27bc541525a8
@@ -23212,8 +23212,8 @@ dialogos	pak	xls/npc/T02/pack_data.pak/004_T02_CBLDG_4F.MSG	708551CA:p2	0xE68	si
 dialogos	pak	xls/npc/T02/pack_data.pak/004_T02_CBLDG_4F.MSG	699E608B:p0	0xEBC	sim	113	1	3		T02_EMA_MSG70	ad7b0c1d0f5c
 dialogos	pak	xls/npc/T02/pack_data.pak/004_T02_CBLDG_4F.MSG	EE067C44:p0	0xF0E	sim	65	1	3		T02_EMA_MSG80	bf16cdbcf562
 dialogos	pak	xls/npc/T02/pack_data.pak/004_T02_CBLDG_4F.MSG	F71D4D05:p0	0xF40	sim	49	1	2		T02_EMA_MSG90	ab066c2a9d88
-dialogos	pak	xls/npc/T02/pack_data.pak/004_T02_CBLDG_4F.MSG	8A55675B:p0	0xF66	sim	44	1	2	@w20	T02_EMA_MSG100	af08a5abcaad
-dialogos	pak	xls/npc/T02/pack_data.pak/004_T02_CBLDG_4F.MSG	934E561A:p0	0xF8E	sim	60	1	3	@w20	T02_EMA_MSG110	6f9b94469d55
+dialogos	pak	xls/npc/T02/pack_data.pak/004_T02_CBLDG_4F.MSG	8A55675B:p0	0xF66	sim	44	1	2	@w20	I2_star__A97	af08a5abcaad
+dialogos	pak	xls/npc/T02/pack_data.pak/004_T02_CBLDG_4F.MSG	934E561A:p0	0xF8E	sim	60	1	3	@w20	I2_star__A87	6f9b94469d55
 dialogos	pak	xls/npc/T02/pack_data.pak/004_T02_CBLDG_4F.MSG	B86305D9:p0	0xFC2	sim	52	1	2		T02_EMA_MSG120	19800a1d8fb7
 dialogos	pak	xls/npc/T02/pack_data.pak/004_T02_CBLDG_4F.MSG	48160A28:p0	0xFEA	sim	30	1	1	$?s(	T02_EMA_SEL67	b660d5c1178a
 dialogos	pak	xls/npc/T02/pack_data.pak/004_T02_CBLDG_4F.MSG	D8A917B9:p0	0x100A	sim	21	1	1		T02_EMA_SEL68	c70fff4ea8f3
@@ -23235,7 +23235,7 @@ dialogos	pak	xls/npc/T02/pack_data.pak/004_T02_CBLDG_4F.MSG	87486791:p1	0x1284	s
 dialogos	pak	xls/npc/T02/pack_data.pak/004_T02_CBLDG_4F.MSG	DC0FC0DD:p0	0x12A6	sim	87	1	3	@w20	T02_EMA_MSG160	c55df5be7d25
 dialogos	pak	xls/npc/T02/pack_data.pak/004_T02_CBLDG_4F.MSG	DC0FC0DD:p1	0x12EA	sim	74	1	3		T02_EMA_MSG160	36091b5d07c7
 dialogos	pak	xls/npc/T02/pack_data.pak/004_T02_CBLDG_4F.MSG	C514F19C:p0	0x1322	sim	104	1	3		T02_EMA_MSG170	ff7614f86963
-dialogos	pak	xls/npc/T02/pack_data.pak/004_T02_CBLDG_4F.MSG	428CED53:p0	0x136E	sim	34	1	2		T02_EMA_MSG180	a4ac0f264702
+dialogos	pak	xls/npc/T02/pack_data.pak/004_T02_CBLDG_4F.MSG	428CED53:p0	0x136E	sim	34	1	2		I2_star__A17	a4ac0f264702
 dialogos	pak	xls/npc/T02/pack_data.pak/004_T02_CBLDG_4F.MSG	5B97DC12:p0	0x138A	sim	46	1	2		T02_EMA_MSG190	540db09c62fe
 dialogos	pak	xls/npc/T02/pack_data.pak/004_T02_CBLDG_4F.MSG	B91E8311:p0	0x13AE	sim	12	1	1		T02_EMA_SEL120	a2f46f051a59
 dialogos	pak	xls/npc/T02/pack_data.pak/004_T02_CBLDG_4F.MSG	A005B250:p0	0x13BA	sim	18	1	1		T02_EMA_SEL130	d6791ba8bbfc
@@ -23730,7 +23730,7 @@ dialogos	pak	xls/npc/T02/pack_data.pak/006_T02_ETENT.MSG	CCF44073:p0	0x14E0	sim	
 dialogos	pak	xls/npc/T02/pack_data.pak/006_T02_ETENT.MSG	CF83E749:p0	0x14F2	sim	15	1	1			883d49839c3b
 dialogos	pak	xls/npc/T02/pack_data.pak/006_T02_ETENT.MSG	568AB6F3:p0	0x1500	sim	27	1	1			93244163f541
 nomes_falantes	pak	xls/npc/T02/pack_data.pak/006_T02_ETENT.MSG	NAME@2	0x15E8	sim	24	1	1			7dd8405a6a50
-dialogos	pak	xls/npc/T02/pack_data.pak/007_T02_OUT.MSG	2D6DA9BC:p0	0x470	sim	107	1	3		o6J_86	5c303f70d8b3
+dialogos	pak	xls/npc/T02/pack_data.pak/007_T02_OUT.MSG	2D6DA9BC:p0	0x470	sim	107	1	3		T02_OUT_N1_MSG10	5c303f70d8b3
 dialogos	pak	xls/npc/T02/pack_data.pak/007_T02_OUT.MSG	0640FA7F:p0	0x4BE	sim	120	1	3	@w30 @w30 @w30 @w30	T02_OUT_N1_MSG20	d9545047beaf
 dialogos	pak	xls/npc/T02/pack_data.pak/007_T02_OUT.MSG	1C85B321:p0	0x52A	sim	76	1	2		T02_OUT_N2_MSG10	4ca829ff812e
 dialogos	pak	xls/npc/T02/pack_data.pak/007_T02_OUT.MSG	1C85B321:p1	0x560	sim	110	1	3		T02_OUT_N2_MSG10	3f0a269e71ae
@@ -27967,9 +27967,9 @@ dialogos	pak	xls/npc/T07/pack_data.pak/009_T07_EDOCK_2F.MSG	30A22392:p1	0x992	si
 dialogos	pak	xls/npc/T07/pack_data.pak/009_T07_EDOCK_2F.MSG	30A22392:p2	0x9EE	sim	101	1	3	$_1	T07_LOST_PAPA_MSG110	206adff16e7f
 dialogos	pak	xls/npc/T07/pack_data.pak/009_T07_EDOCK_2F.MSG	30A22392:p3	0xA3A	sim	76	1	2	$_1	T07_LOST_PAPA_MSG110	2e1713233c39
 dialogos	pak	xls/npc/T07/pack_data.pak/009_T07_EDOCK_2F.MSG	F9062F52:p0	0xA76	sim	18	1	1		T07_LOST_PAPA_SEL190	4e87a9cc2a97
-dialogos	pak	xls/npc/T07/pack_data.pak/009_T07_EDOCK_2F.MSG	2A822A42:p0	0xA86	sim	24	1	1		bmB__N188	294441101a2f
+dialogos	pak	xls/npc/T07/pack_data.pak/009_T07_EDOCK_2F.MSG	2A822A42:p0	0xA86	sim	24	1	1		T07_LOST_PAPA_SEL200	294441101a2f
 dialogos	pak	xls/npc/T07/pack_data.pak/009_T07_EDOCK_2F.MSG	1B8F7051:p0	0xA9A	sim	88	1	2	$_1	T07_LOST_PAPA_MSG120	4948c762cf68
-dialogos	pak	xls/npc/T07/pack_data.pak/009_T07_EDOCK_2F.MSG	33991B03:p0	0xADE	sim	18	1	1		bmB__N198	4d2fb30c6c95
+dialogos	pak	xls/npc/T07/pack_data.pak/009_T07_EDOCK_2F.MSG	33991B03:p0	0xADE	sim	18	1	1		T07_LOST_PAPA_SEL210	4d2fb30c6c95
 dialogos	pak	xls/npc/T07/pack_data.pak/009_T07_EDOCK_2F.MSG	18B448C0:p0	0xAEE	sim	12	1	1		T07_LOST_PAPA_SEL220	42e6bfe6dd6c
 dialogos	pak	xls/npc/T07/pack_data.pak/009_T07_EDOCK_2F.MSG	01AF7981:p0	0xAFA	sim	30	1	1		T07_LOST_PAPA_SEL230	cca30d5530a9
 dialogos	pak	xls/npc/T07/pack_data.pak/009_T07_EDOCK_2F.MSG	02944110:p0	0xB12	sim	104	1	3	$_1	T07_LOST_PAPA_MSG130	8b8c35e966ae
@@ -27988,7 +27988,7 @@ dialogos	pak	xls/npc/T07/pack_data.pak/009_T07_EDOCK_2F.MSG	19C9CE08:p1	0xD66	si
 dialogos	pak	xls/npc/T07/pack_data.pak/009_T07_EDOCK_2F.MSG	19C9CE08:p2	0xD8A	sim	119	1	3		T07_LOST_PAPA_MSG220	714c6872f89f
 dialogos	pak	xls/npc/T07/pack_data.pak/009_T07_EDOCK_2F.MSG	7CD88DC4:p0	0xDE0	sim	18	1	1		T07_LOST_PAPA_SEL260	744b23259dfb
 dialogos	pak	xls/npc/T07/pack_data.pak/009_T07_EDOCK_2F.MSG	65C3BC85:p0	0xDF0	sim	36	1	1		T07_LOST_PAPA_SEL270	8c5b8fe5af49
-dialogos	pak	xls/npc/T07/pack_data.pak/009_T07_EDOCK_2F.MSG	E25BA04A:p0	0xE0C	sim	27	1	1		bmB__N108	d932242d36d7
+dialogos	pak	xls/npc/T07/pack_data.pak/009_T07_EDOCK_2F.MSG	E25BA04A:p0	0xE0C	sim	27	1	1		T07_LOST_PAPA_SEL280	d932242d36d7
 dialogos	pak	xls/npc/T07/pack_data.pak/009_T07_EDOCK_2F.MSG	00D2FF49:p0	0xE22	sim	45	1	3	$np0	T07_LOST_PAPA_MSG230	c14806f101f7
 dialogos	pak	xls/npc/T07/pack_data.pak/009_T07_EDOCK_2F.MSG	00D2FF49:p1	0xE4A	sim	52	1	2		T07_LOST_PAPA_MSG230	5da5b6f68f3b
 dialogos	pak	xls/npc/T07/pack_data.pak/009_T07_EDOCK_2F.MSG	00D2FF49:p2	0xE70	sim	86	1	3		T07_LOST_PAPA_MSG230	08fbee3c1693
@@ -28003,7 +28003,7 @@ dialogos	pak	xls/npc/T07/pack_data.pak/009_T07_EDOCK_2F.MSG	0AA23B9A:p0	0xFDE	si
 dialogos	pak	xls/npc/T07/pack_data.pak/009_T07_EDOCK_2F.MSG	93AB6A20:p0	0x1018	sim	70	1	2		T07_LOST_PAPA_MSG262	835a7c581cec
 dialogos	pak	xls/npc/T07/pack_data.pak/009_T07_EDOCK_2F.MSG	E4AC5AB6:p0	0x104C	sim	48	1	1		T07_LOST_PAPA_MSG263	d63df2d9291e
 dialogos	pak	xls/npc/T07/pack_data.pak/009_T07_EDOCK_2F.MSG	7AC8CF15:p0	0x1070	sim	119	1	3		T07_LOST_PAPA_MSG264	3d88abda7189
-dialogos	pak	xls/npc/T07/pack_data.pak/009_T07_EDOCK_2F.MSG	FB40910B:p0	0x10C6	sim	24	1	1		bmB__N118	1c94191e64f9
+dialogos	pak	xls/npc/T07/pack_data.pak/009_T07_EDOCK_2F.MSG	FB40910B:p0	0x10C6	sim	24	1	1		T07_LOST_PAPA_SEL290	1c94191e64f9
 dialogos	pak	xls/npc/T07/pack_data.pak/009_T07_EDOCK_2F.MSG	2B404075:p0	0x10DA	sim	12	1	1		T07_LOST_PAPA_SEL300	a44610517cde
 dialogos	pak	xls/npc/T07/pack_data.pak/009_T07_EDOCK_2F.MSG	64BE3A4D:p0	0x10E6	sim	51	1	1		T07_LOST_PAPA_MSG270	8addef40d4f8
 dialogos	pak	xls/npc/T07/pack_data.pak/009_T07_EDOCK_2F.MSG	325B7134:p0	0x110C	sim	15	1	1		T07_LOST_PAPA_SEL310	8aa16c7821c7
@@ -28231,8 +28231,8 @@ dialogos	pak	xls/npc/T07/pack_data.pak/012_T07_SDOCK_1F.MSG	A98BA724:p0	0x4DE	si
 dialogos	pak	xls/npc/T07/pack_data.pak/012_T07_SDOCK_1F.MSG	403DFFA2:p0	0x514	sim	9	1	1		T07_MECHAMAN_SEL30	3b62237eb52b
 dialogos	pak	xls/npc/T07/pack_data.pak/012_T07_SDOCK_1F.MSG	0F7C6965:p0	0x51E	sim	24	1	1		T07_MECHAMAN_SEL40	3fcedb4b910c
 dialogos	pak	xls/npc/T07/pack_data.pak/012_T07_SDOCK_1F.MSG	B0909665:p0	0x532	sim	55	1	2		T07_MECHAMAN_MSG50	82f9d16c8567
-dialogos	pak	xls/npc/T07/pack_data.pak/012_T07_SDOCK_1F.MSG	9BBDC5A6:p0	0x55C	sim	61	1	2		T11_CBL_N9BMSG0	203566977525
-dialogos	pak	xls/npc/T07/pack_data.pak/012_T07_SDOCK_1F.MSG	9BBDC5A6:p1	0x588	sim	62	1	3	$_0	T11_CBL_N9BMSG0	950002e74cb5
+dialogos	pak	xls/npc/T07/pack_data.pak/012_T07_SDOCK_1F.MSG	9BBDC5A6:p0	0x55C	sim	61	1	2		T07_MECHAMAN_MSG60	203566977525
+dialogos	pak	xls/npc/T07/pack_data.pak/012_T07_SDOCK_1F.MSG	9BBDC5A6:p1	0x588	sim	62	1	3	$_0	T07_MECHAMAN_MSG60	950002e74cb5
 dialogos	pak	xls/npc/T07/pack_data.pak/012_T07_SDOCK_1F.MSG	12CC52E1:p0	0x5BC	sim	27	1	1		T07_SDC_1F_KINZ_MSG10	0952787542fa
 dialogos	pak	xls/npc/T07/pack_data.pak/012_T07_SDOCK_1F.MSG	12CC52E1:p1	0x5D0	sim	46	1	2		T07_SDC_1F_KINZ_MSG10	005b67a12108
 dialogos	pak	xls/npc/T07/pack_data.pak/012_T07_SDOCK_1F.MSG	B43B9CA0:p0	0x5F4	sim	15	1	1		T07_SDC_1F_KINZ_SEL10	b340e9717b5b
@@ -28616,7 +28616,7 @@ dialogos	pak	xls/npc/T07/pack_data.pak/022_T07_WHOUSE_1F.MSG	28312A50:p0	0x50	si
 dialogos	pak	xls/npc/T07/pack_data.pak/022_T07_WHOUSE_1F.MSG	031C7993:p0	0x60	sim	18	1	1		T07_WHS_1F_N1_MSG20	fb7159899575
 dialogos	pak	xls/npc/T07/pack_data.pak/022_T07_WHOUSE_1F.MSG	8EC6E411:p0	0x70	sim	21	1	1		T07_WHS_1F_N1_SEL10	c497fbe35876
 dialogos	pak	xls/npc/T07/pack_data.pak/022_T07_WHOUSE_1F.MSG	A5EBB7D2:p0	0x82	sim	15	1	1		T07_WHS_1F_N1_SEL20	7c565cb5f6f9
-dialogos	pak	xls/npc/T07/pack_data.pak/022_T07_WHOUSE_1F.MSG	19D930CD:p0	0x90	sim	122	1	3		D06_25F_STOPPER_SEL273	a2451ca1cab5
+dialogos	pak	xls/npc/T07/pack_data.pak/022_T07_WHOUSE_1F.MSG	19D930CD:p0	0x90	sim	122	1	3		T07_WHS_1F_N2_MSG10	a2451ca1cab5
 dialogos	pak	xls/npc/T07/pack_data.pak/022_T07_WHOUSE_1F.MSG	BFAE3B79:p0	0xE8	sim	64	1	2		T07_WHS_1F_N3_MSG10	6f81313813fd
 dialogos	pak	xls/npc/T07/pack_data.pak/022_T07_WHOUSE_1F.MSG	BFAE3B79:p1	0x116	sim	111	1	3	$np0	T07_WHS_1F_N3_MSG10	f0179d1266db
 dialogos	pak	xls/npc/T07/pack_data.pak/022_T07_WHOUSE_1F.MSG	BFAE3B79:p2	0x16A	sim	134	1	3		T07_WHS_1F_N3_MSG10	fe4f47e8d12e
@@ -28673,19 +28673,19 @@ dialogos	pak	xls/npc/T08/pack_data.pak/000_T08_1F.MSG	7567E139:p0	0xA8C	sim	61	1
 dialogos	pak	xls/npc/T08/pack_data.pak/000_T08_1F.MSG	7567E139:p1	0xAB8	sim	92	1	3		T08_1F_N3_MSG40	e1a985d337ed
 dialogos	pak	xls/npc/T08/pack_data.pak/000_T08_1F.MSG	6C7CD078:p0	0xAFC	sim	64	1	2		T08_1F_N3_MSG50	07682899e480
 dialogos	pak	xls/npc/T08/pack_data.pak/000_T08_1F.MSG	6C7CD078:p1	0xB2A	sim	62	1	3		T08_1F_N3_MSG50	1df11e63244c
-dialogos	pak	xls/npc/T08/pack_data.pak/000_T08_1F.MSG	CDB72BF2:p0	0xB5A	sim	74	1	2	$np0	cZcSEL27	e5a826591b0e
-dialogos	pak	xls/npc/T08/pack_data.pak/000_T08_1F.MSG	CDB72BF2:p1	0xB94	sim	73	1	2		cZcSEL27	0a5082a1cf19
-dialogos	pak	xls/npc/T08/pack_data.pak/000_T08_1F.MSG	CDB72BF2:p2	0xBC8	sim	71	1	2	$np0	cZcSEL27	f326cd5ea475
-dialogos	pak	xls/npc/T08/pack_data.pak/000_T08_1F.MSG	CDB72BF2:p3	0xC00	sim	59	1	2	$np0	cZcSEL27	0b6e3917c149
-dialogos	pak	xls/npc/T08/pack_data.pak/000_T08_1F.MSG	E69A7831:p0	0xC32	sim	74	1	2	$np0	cZcSEL17	e5a826591b0e
-dialogos	pak	xls/npc/T08/pack_data.pak/000_T08_1F.MSG	E69A7831:p1	0xC6C	sim	73	1	2		cZcSEL17	0a5082a1cf19
-dialogos	pak	xls/npc/T08/pack_data.pak/000_T08_1F.MSG	E69A7831:p2	0xCA0	sim	95	1	3		cZcSEL17	9ecd72d4023e
+dialogos	pak	xls/npc/T08/pack_data.pak/000_T08_1F.MSG	CDB72BF2:p0	0xB5A	sim	74	1	2	$np0	T08_1F_N4_MSG10	e5a826591b0e
+dialogos	pak	xls/npc/T08/pack_data.pak/000_T08_1F.MSG	CDB72BF2:p1	0xB94	sim	73	1	2		T08_1F_N4_MSG10	0a5082a1cf19
+dialogos	pak	xls/npc/T08/pack_data.pak/000_T08_1F.MSG	CDB72BF2:p2	0xBC8	sim	71	1	2	$np0	T08_1F_N4_MSG10	f326cd5ea475
+dialogos	pak	xls/npc/T08/pack_data.pak/000_T08_1F.MSG	CDB72BF2:p3	0xC00	sim	59	1	2	$np0	T08_1F_N4_MSG10	0b6e3917c149
+dialogos	pak	xls/npc/T08/pack_data.pak/000_T08_1F.MSG	E69A7831:p0	0xC32	sim	74	1	2	$np0	T08_1F_N4_MSG20	e5a826591b0e
+dialogos	pak	xls/npc/T08/pack_data.pak/000_T08_1F.MSG	E69A7831:p1	0xC6C	sim	73	1	2		T08_1F_N4_MSG20	0a5082a1cf19
+dialogos	pak	xls/npc/T08/pack_data.pak/000_T08_1F.MSG	E69A7831:p2	0xCA0	sim	95	1	3		T08_1F_N4_MSG20	9ecd72d4023e
 dialogos	pak	xls/npc/T08/pack_data.pak/000_T08_1F.MSG	FF814970:p0	0xCE6	sim	77	1	3		T08_1F_N4_MSG30	2c9cbe3e6a69
 dialogos	pak	xls/npc/T08/pack_data.pak/000_T08_1F.MSG	FF814970:p1	0xD1E	sim	47	1	3		T08_1F_N4_MSG30	5dd04f577ec4
-dialogos	pak	xls/npc/T08/pack_data.pak/000_T08_1F.MSG	B0C0DFB7:p0	0xD44	sim	86	1	3		cZcSEL77	62fbcb0dfd63
-dialogos	pak	xls/npc/T08/pack_data.pak/000_T08_1F.MSG	B0C0DFB7:p1	0xD82	sim	30	1	1		cZcSEL77	4667bf3db354
-dialogos	pak	xls/npc/T08/pack_data.pak/000_T08_1F.MSG	A9DBEEF6:p0	0xD9A	sim	52	1	2		cZcSEL67	5ea442e9dc0c
-dialogos	pak	xls/npc/T08/pack_data.pak/000_T08_1F.MSG	A9DBEEF6:p1	0xDC0	sim	58	1	2		cZcSEL67	d1884d812186
+dialogos	pak	xls/npc/T08/pack_data.pak/000_T08_1F.MSG	B0C0DFB7:p0	0xD44	sim	86	1	3		T08_1F_N4_MSG40	62fbcb0dfd63
+dialogos	pak	xls/npc/T08/pack_data.pak/000_T08_1F.MSG	B0C0DFB7:p1	0xD82	sim	30	1	1		T08_1F_N4_MSG40	4667bf3db354
+dialogos	pak	xls/npc/T08/pack_data.pak/000_T08_1F.MSG	A9DBEEF6:p0	0xD9A	sim	52	1	2		T08_1F_N4_MSG50	5ea442e9dc0c
+dialogos	pak	xls/npc/T08/pack_data.pak/000_T08_1F.MSG	A9DBEEF6:p1	0xDC0	sim	58	1	2		T08_1F_N4_MSG50	d1884d812186
 dialogos	pak	xls/npc/T08/pack_data.pak/000_T08_1F.MSG	534F64C5:p0	0xDEC	sim	52	1	2	$_2	T08_1F_IZZ_MSG10	e70c953141a3
 dialogos	pak	xls/npc/T08/pack_data.pak/000_T08_1F.MSG	534F64C5:p1	0xE16	sim	101	1	3	$_2	T08_1F_IZZ_MSG10	5602aa4970bc
 dialogos	pak	xls/npc/T08/pack_data.pak/000_T08_1F.MSG	78623706:p0	0xE64	sim	27	1	1		T08_1F_IZZ_MSG20	0d626806820f
@@ -29393,7 +29393,7 @@ dialogos	pak	xls/npc/T09/pack_data.pak/003_T09_CAVE.MSG	32CE303F:p1	0x8A2	sim	88
 dialogos	pak	xls/npc/T09/pack_data.pak/003_T09_CAVE.MSG	4E7BAE4D:p0	0x8E2	sim	79	1	2		T09_ICEMAN_MSG300	f348b7693f22
 dialogos	pak	xls/npc/T09/pack_data.pak/003_T09_CAVE.MSG	397C9EDB:p0	0x91C	sim	64	1	2		T09_ICEMAN_MSG301	ce8b490dae80
 dialogos	pak	xls/npc/T09/pack_data.pak/003_T09_CAVE.MSG	397C9EDB:p1	0x94A	sim	82	1	2		T09_ICEMAN_MSG301	38ba3d0172df
-dialogos	pak	xls/npc/T09/pack_data.pak/003_T09_CAVE.MSG	49C9AB89:p0	0x986	sim	37	1	2		T09_KABE_MSG10	fd27a97efe6b
+dialogos	pak	xls/npc/T09/pack_data.pak/003_T09_CAVE.MSG	49C9AB89:p0	0x986	sim	37	1	2		HS0EVENT31	fd27a97efe6b
 dialogos	pak	xls/npc/T09/pack_data.pak/003_T09_CAVE.MSG	EF3E65C8:p0	0x9A4	sim	6	1	1		T09_KABE_SEL10	c92b4cda8bdf
 dialogos	pak	xls/npc/T09/pack_data.pak/003_T09_CAVE.MSG	C413360B:p0	0x9AC	sim	9	1	1		T09_KABE_SEL20	f901585367d6
 dialogos	pak	xls/npc/T09/pack_data.pak/003_T09_CAVE.MSG	62E4F84A:p0	0x9B6	sim	24	1	1		T09_KABE_MSG20	f437e5c44ebe
@@ -29776,14 +29776,14 @@ dialogos	pak	xls/npc/T09/pack_data.pak/009_T09_TENT.MSG	E48C0B9D:p0	0x16C	sim	30
 dialogos	pak	xls/npc/T09/pack_data.pak/009_T09_TENT.MSG	ABCD9D5A:p0	0x184	sim	27	1	1		T09_TN_N1_SEL40	3544deab2ab2
 dialogos	pak	xls/npc/T09/pack_data.pak/009_T09_TENT.MSG	0D3A531B:p0	0x19A	sim	36	1	1		T09_TN_N1_MSG40	6cb8b85ba284
 dialogos	pak	xls/npc/T09/pack_data.pak/009_T09_TENT.MSG	1421625A:p0	0x1B6	sim	110	1	3		T09_TN_N1_MSG50	f56d85b542de
-dialogos	pak	xls/npc/T09/pack_data.pak/009_T09_TENT.MSG	41A5BDC3:p0	0x206	sim	107	1	3		T09_TN_N2_MSG10	72d91ea42d8e
-dialogos	pak	xls/npc/T09/pack_data.pak/009_T09_TENT.MSG	41A5BDC3:p1	0x252	sim	128	1	3		T09_TN_N2_MSG10	b42939eea0b2
-dialogos	pak	xls/npc/T09/pack_data.pak/009_T09_TENT.MSG	41A5BDC3:p2	0x2AC	sim	131	1	3		T09_TN_N2_MSG10	91f43c46fbf3
-dialogos	pak	xls/npc/T09/pack_data.pak/009_T09_TENT.MSG	6A88EE00:p0	0x30A	sim	134	1	3		T09_TN_N2_MSG20	17f820c2644d
-dialogos	pak	xls/npc/T09/pack_data.pak/009_T09_TENT.MSG	6A88EE00:p1	0x368	sim	88	1	2		T09_TN_N2_MSG20	da1b491e21c7
-dialogos	pak	xls/npc/T09/pack_data.pak/009_T09_TENT.MSG	6A88EE00:p2	0x3A6	sim	42	1	1		T09_TN_N2_MSG20	f0acf5396e6e
-dialogos	pak	xls/npc/T09/pack_data.pak/009_T09_TENT.MSG	6A88EE00:p3	0x3C4	sim	88	1	2		T09_TN_N2_MSG20	a73f076bd433
-dialogos	pak	xls/npc/T09/pack_data.pak/009_T09_TENT.MSG	6A88EE00:p4	0x402	sim	116	1	3		T09_TN_N2_MSG20	12ef93bb3afa
+dialogos	pak	xls/npc/T09/pack_data.pak/009_T09_TENT.MSG	41A5BDC3:p0	0x206	sim	107	1	3		IBHCSEL41	72d91ea42d8e
+dialogos	pak	xls/npc/T09/pack_data.pak/009_T09_TENT.MSG	41A5BDC3:p1	0x252	sim	128	1	3		IBHCSEL41	b42939eea0b2
+dialogos	pak	xls/npc/T09/pack_data.pak/009_T09_TENT.MSG	41A5BDC3:p2	0x2AC	sim	131	1	3		IBHCSEL41	91f43c46fbf3
+dialogos	pak	xls/npc/T09/pack_data.pak/009_T09_TENT.MSG	6A88EE00:p0	0x30A	sim	134	1	3		IBHCSEL71	17f820c2644d
+dialogos	pak	xls/npc/T09/pack_data.pak/009_T09_TENT.MSG	6A88EE00:p1	0x368	sim	88	1	2		IBHCSEL71	da1b491e21c7
+dialogos	pak	xls/npc/T09/pack_data.pak/009_T09_TENT.MSG	6A88EE00:p2	0x3A6	sim	42	1	1		IBHCSEL71	f0acf5396e6e
+dialogos	pak	xls/npc/T09/pack_data.pak/009_T09_TENT.MSG	6A88EE00:p3	0x3C4	sim	88	1	2		IBHCSEL71	a73f076bd433
+dialogos	pak	xls/npc/T09/pack_data.pak/009_T09_TENT.MSG	6A88EE00:p4	0x402	sim	116	1	3		IBHCSEL71	12ef93bb3afa
 dialogos	pak	xls/npc/T09/pack_data.pak/009_T09_TENT.MSG	78536486:p0	0x456	sim	125	1	3		T09_TN_UF_MSG10	7cdae2a6045c
 dialogos	pak	xls/npc/T09/pack_data.pak/009_T09_TENT.MSG	DEA4AAC7:p0	0x4B0	sim	18	1	1		T09_TN_UF_SEL10	fb70106d3f4f
 dialogos	pak	xls/npc/T09/pack_data.pak/009_T09_TENT.MSG	F589F904:p0	0x4C0	sim	33	1	1		T09_TN_UF_SEL20	3176f63fbfe7
@@ -29860,7 +29860,7 @@ dialogos	pak	xls/npc/T09/pack_data.pak/012_T09_WHOUSE_3F.MSG	A2A8C934:p0	0x960	s
 dialogos	pak	xls/npc/T09/pack_data.pak/012_T09_WHOUSE_3F.MSG	EDE95FF3:p0	0x98C	sim	79	1	2			703cc1b9fffc
 dialogos	pak	xls/npc/T09/pack_data.pak/012_T09_WHOUSE_3F.MSG	EDE95FF3:p1	0x9C4	sim	61	1	2			126ac84ead2d
 dialogos	pak	xls/npc/T09/pack_data.pak/012_T09_WHOUSE_3F.MSG	EDE95FF3:p2	0x9F0	sim	58	1	2			5a8e2affb6c6
-dialogos	pak	xls/npc/T10/pack_data.pak/000_T10_1F.MSG	5883364E:p0	0x3E8	sim	43	1	2		T10_1F_N1_MSG10	d1ac8787c84e
+dialogos	pak	xls/npc/T10/pack_data.pak/000_T10_1F.MSG	5883364E:p0	0x3E8	sim	43	1	2		fCCY177	d1ac8787c84e
 dialogos	pak	xls/npc/T10/pack_data.pak/000_T10_1F.MSG	696B2CD3:p0	0x40A	sim	80	1	3		T10_1F_N2_MSG10	c833c8e4bd50
 dialogos	pak	xls/npc/T10/pack_data.pak/000_T10_1F.MSG	42467F10:p0	0x446	sim	125	1	3	$?m(	T10_1F_N2_MSG20	221f4360b744
 dialogos	pak	xls/npc/T10/pack_data.pak/000_T10_1F.MSG	CF1C2767:p0	0x4A8	sim	92	1	3		T10_1F_N3_MSG10	86ae4d13e1df
@@ -30327,9 +30327,9 @@ dialogos	pak	xls/npc/T10/pack_data.pak/002_T10_3F.MSG	055733C9:p0	0x336C	sim	83	
 dialogos	pak	xls/npc/T10/pack_data.pak/002_T10_3F.MSG	1C4C0288:p0	0x33AA	sim	58	1	2		T10_JENNY_MSG350	0afae00de865
 dialogos	pak	xls/npc/T10/pack_data.pak/002_T10_3F.MSG	1C4C0288:p1	0x33D4	sim	98	1	3		T10_JENNY_MSG350	79239e040cc7
 dialogos	pak	xls/npc/T10/pack_data.pak/002_T10_3F.MSG	3761514B:p0	0x341C	sim	77	1	3		T10_JENNY_MSG360	262e8ae7196a
-dialogos	pak	xls/npc/T10/pack_data.pak/002_T10_3F.MSG	60467005:p0	0x3456	sim	33	1	1		T10_JENNY_SEL300	00f1f50c0bd1
-dialogos	pak	xls/npc/T10/pack_data.pak/002_T10_3F.MSG	795D4144:p0	0x3470	sim	27	1	1		T10_JENNY_SEL310	6ec873871cb4
-dialogos	pak	xls/npc/T10/pack_data.pak/002_T10_3F.MSG	52701287:p0	0x3486	sim	18	1	1		T10_JENNY_SEL320	eb4591623a8f
+dialogos	pak	xls/npc/T10/pack_data.pak/002_T10_3F.MSG	60467005:p0	0x3456	sim	33	1	1		5JjD__TALK137	00f1f50c0bd1
+dialogos	pak	xls/npc/T10/pack_data.pak/002_T10_3F.MSG	795D4144:p0	0x3470	sim	27	1	1		5JjD__TALK127	6ec873871cb4
+dialogos	pak	xls/npc/T10/pack_data.pak/002_T10_3F.MSG	52701287:p0	0x3486	sim	18	1	1		5JjD__TALK117	eb4591623a8f
 dialogos	pak	xls/npc/T10/pack_data.pak/002_T10_3F.MSG	2E7A600A:p0	0x3496	sim	49	1	2		T10_JENNY_MSG370	620a4a3f41cd
 dialogos	pak	xls/npc/T10/pack_data.pak/002_T10_3F.MSG	2E7A600A:p1	0x34BA	sim	64	1	2		T10_JENNY_MSG370	c939c4543987
 dialogos	pak	xls/npc/T10/pack_data.pak/002_T10_3F.MSG	2E7A600A:p2	0x34E8	sim	95	1	3		T10_JENNY_MSG370	574e90bfb1c8
@@ -30341,20 +30341,20 @@ dialogos	pak	xls/npc/T10/pack_data.pak/002_T10_3F.MSG	B0F94D84:p0	0x3604	sim	89	
 dialogos	pak	xls/npc/T10/pack_data.pak/002_T10_3F.MSG	B0F94D84:p1	0x3644	sim	33	1	1		T10_JENNY_MSG390	7e3104468c78
 dialogos	pak	xls/npc/T10/pack_data.pak/002_T10_3F.MSG	6474E048:p0	0x365E	sim	107	1	3		T10_JENNY_MSG400	c8c091a70a37
 dialogos	pak	xls/npc/T10/pack_data.pak/002_T10_3F.MSG	6474E048:p1	0x36AA	sim	48	1	1		T10_JENNY_MSG400	65dcc5da5192
-dialogos	pak	xls/npc/T10/pack_data.pak/002_T10_3F.MSG	25772211:p0	0x36CE	sim	21	1	1		T10_JENNY_SEL321	d0b6973b69d7
-dialogos	pak	xls/npc/T10/pack_data.pak/002_T10_3F.MSG	BC7E73AB:p0	0x36E0	sim	18	1	1		T10_JENNY_SEL322	44547ecaec9b
+dialogos	pak	xls/npc/T10/pack_data.pak/002_T10_3F.MSG	25772211:p0	0x36CE	sim	21	1	1		5JjD__TALK116	d0b6973b69d7
+dialogos	pak	xls/npc/T10/pack_data.pak/002_T10_3F.MSG	BC7E73AB:p0	0x36E0	sim	18	1	1		5JjD__TALK115	44547ecaec9b
 dialogos	pak	xls/npc/T10/pack_data.pak/002_T10_3F.MSG	7D6FD109:p0	0x36F0	sim	116	1	3		T10_JENNY_MSG410	5c7d9afdf592
 dialogos	pak	xls/npc/T10/pack_data.pak/002_T10_3F.MSG	7D6FD109:p1	0x3742	sim	73	1	2		T10_JENNY_MSG410	10bcb848a273
 dialogos	pak	xls/npc/T10/pack_data.pak/002_T10_3F.MSG	564282CA:p0	0x3778	sim	64	1	2		T10_JENNY_MSG420	7b6011b8f004
-dialogos	pak	xls/npc/T10/pack_data.pak/002_T10_3F.MSG	4B6B23C6:p0	0x37A8	sim	18	1	1		T10_JENNY_SEL330	bcf5bc234948
-dialogos	pak	xls/npc/T10/pack_data.pak/002_T10_3F.MSG	042AB501:p0	0x37B8	sim	30	1	1		T10_JENNY_SEL340	2a9dcbdf5ff3
+dialogos	pak	xls/npc/T10/pack_data.pak/002_T10_3F.MSG	4B6B23C6:p0	0x37A8	sim	18	1	1		5JjD__TALK107	bcf5bc234948
+dialogos	pak	xls/npc/T10/pack_data.pak/002_T10_3F.MSG	042AB501:p0	0x37B8	sim	30	1	1		5JjD__TALK177	2a9dcbdf5ff3
 dialogos	pak	xls/npc/T10/pack_data.pak/002_T10_3F.MSG	4F59B38B:p0	0x37D0	sim	74	1	3		T10_JENNY_MSG430	e74e48df8762
 dialogos	pak	xls/npc/T10/pack_data.pak/002_T10_3F.MSG	4F59B38B:p1	0x3806	sim	67	1	2		T10_JENNY_MSG430	309719f894c5
 dialogos	pak	xls/npc/T10/pack_data.pak/002_T10_3F.MSG	0018254C:p0	0x3838	sim	86	1	3		T10_JENNY_MSG440	e4719b47af42
 dialogos	pak	xls/npc/T10/pack_data.pak/002_T10_3F.MSG	0018254C:p1	0x3876	sim	89	1	3		T10_JENNY_MSG440	2961af4509d6
-dialogos	pak	xls/npc/T10/pack_data.pak/002_T10_3F.MSG	1D318440:p0	0x38B8	sim	36	1	1		T10_JENNY_SEL350	74d0af66a710
-dialogos	pak	xls/npc/T10/pack_data.pak/002_T10_3F.MSG	361CD783:p0	0x38D4	sim	33	1	1		T10_JENNY_SEL360	699651c273c0
-dialogos	pak	xls/npc/T10/pack_data.pak/002_T10_3F.MSG	2F07E6C2:p0	0x38EE	sim	27	1	1		T10_JENNY_SEL370	54b11b1d74f6
+dialogos	pak	xls/npc/T10/pack_data.pak/002_T10_3F.MSG	1D318440:p0	0x38B8	sim	36	1	1		5JjD__TALK167	74d0af66a710
+dialogos	pak	xls/npc/T10/pack_data.pak/002_T10_3F.MSG	361CD783:p0	0x38D4	sim	33	1	1		5JjD__TALK157	699651c273c0
+dialogos	pak	xls/npc/T10/pack_data.pak/002_T10_3F.MSG	2F07E6C2:p0	0x38EE	sim	27	1	1		5JjD__TALK147	54b11b1d74f6
 dialogos	pak	xls/npc/T10/pack_data.pak/002_T10_3F.MSG	A89FFA0D:p0	0x3904	sim	18	1	1		T10_JENNY_SEL380	dea019d4ebf1
 dialogos	pak	xls/npc/T10/pack_data.pak/002_T10_3F.MSG	1903140D:p0	0x3914	sim	98	1	3		T10_JENNY_MSG450	d02bef5e216e
 dialogos	pak	xls/npc/T10/pack_data.pak/002_T10_3F.MSG	322E47CE:p0	0x395C	sim	86	1	3		T10_JENNY_MSG460	3c303ded2f65
@@ -30373,9 +30373,9 @@ dialogos	pak	xls/npc/T10/pack_data.pak/002_T10_3F.MSG	0BAA8BA8:p0	0x3B80	sim	27	
 dialogos	pak	xls/npc/T10/pack_data.pak/002_T10_3F.MSG	92A3DA12:p0	0x3B96	sim	39	1	1		T10_JENNY_MSG512	b444fb2e4aba
 dialogos	pak	xls/npc/T10/pack_data.pak/002_T10_3F.MSG	5780E8FD:p0	0x3BB4	sim	104	1	3		T10_JENNY_MSG520	97a30aea3364
 dialogos	pak	xls/npc/T10/pack_data.pak/002_T10_3F.MSG	5780E8FD:p1	0x3BFE	sim	80	1	3		T10_JENNY_MSG520	78befc940e7f
-dialogos	pak	xls/npc/T10/pack_data.pak/002_T10_3F.MSG	7C1257C1:p0	0x3C3A	sim	12	1	1		T10_JENNY_SEL410	3d3e0bfd30f1
-dialogos	pak	xls/npc/T10/pack_data.pak/002_T10_3F.MSG	573F0402:p0	0x3C46	sim	24	1	1		T10_JENNY_SEL420	196321c7f8f5
-dialogos	pak	xls/npc/T10/pack_data.pak/002_T10_3F.MSG	4E243543:p0	0x3C5A	sim	42	1	1		T10_JENNY_SEL430	93bbc98724c4
+dialogos	pak	xls/npc/T10/pack_data.pak/002_T10_3F.MSG	7C1257C1:p0	0x3C3A	sim	12	1	1		5JjD__TALK627	3d3e0bfd30f1
+dialogos	pak	xls/npc/T10/pack_data.pak/002_T10_3F.MSG	573F0402:p0	0x3C46	sim	24	1	1		5JjD__TALK617	196321c7f8f5
+dialogos	pak	xls/npc/T10/pack_data.pak/002_T10_3F.MSG	4E243543:p0	0x3C5A	sim	42	1	1		5JjD__TALK607	93bbc98724c4
 dialogos	pak	xls/npc/T10/pack_data.pak/002_T10_3F.MSG	4E9BD9BC:p0	0x3C7A	sim	61	1	2		T10_JENNY_MSG530	783523c0f606
 dialogos	pak	xls/npc/T10/pack_data.pak/002_T10_3F.MSG	4E9BD9BC:p1	0x3CA6	sim	77	1	3		T10_JENNY_MSG530	bf8e8cfa0129
 dialogos	pak	xls/npc/T10/pack_data.pak/002_T10_3F.MSG	01DA4F7B:p0	0x3CE0	sim	86	1	3		T10_JENNY_MSG540	f95c02056bfb
@@ -30794,7 +30794,7 @@ dialogos	pak	xls/npc/T11/pack_data.pak/001_T11_CBLDG_2F.MSG	20EB799E:p0	0x58	sim
 dialogos	pak	xls/npc/T11/pack_data.pak/001_T11_CBLDG_2F.MSG	20EB799E:p1	0xA6	sim	70	1	2		T11_WOMAN2_MSG10	39172b40e341
 dialogos	pak	xls/npc/T11/pack_data.pak/001_T11_CBLDG_2F.MSG	20EB799E:p2	0xD8	sim	68	1	3		T11_WOMAN2_MSG10	e5cbdb9d2e73
 dialogos	pak	xls/npc/T11/pack_data.pak/001_T11_CBLDG_2F.MSG	869C722A:p0	0x10C	sim	64	1	2		T11_WOMAN3_MSG10	7e0d9b44fa25
-dialogos	pak	xls/npc/T11/pack_data.pak/001_T11_CBLDG_2F.MSG	433B4CA4:p0	0x13C	sim	52	1	2		T11_WOMAN4_MSG10	903bee85f60f
+dialogos	pak	xls/npc/T11/pack_data.pak/001_T11_CBLDG_2F.MSG	433B4CA4:p0	0x13C	sim	52	1	2		0o0L0Y0C104	903bee85f60f
 dialogos	pak	xls/npc/T11/pack_data.pak/007_T11_CBLDG_8F.MSG	E1F860FB:p0	0x38	sim	39	1	1		T11_SCANKSCOPY_MSG10	943e75f16667
 dialogos	pak	xls/npc/T11/pack_data.pak/007_T11_CBLDG_8F.MSG	E1F860FB:p1	0x54	sim	30	1	1		T11_SCANKSCOPY_MSG10	1a848e2baa43
 dialogos	pak	xls/npc/T11/pack_data.pak/007_T11_CBLDG_8F.MSG	470FAEBA:p0	0x6C	sim	15	1	1		T11_SCANKSCOPY_SEL10	723ad3510583
@@ -31124,11 +31124,11 @@ dialogos	pak	xls/npc/T12/pack_data.pak/000_T12_1F.MSG	183ED5EC:p0	0x1BF6	sim	27	
 dialogos	pak	xls/npc/T12/pack_data.pak/000_T12_1F.MSG	F630B4C0:p0	0x1C0C	sim	18	1	1		T12_LOST_SEL177	e937572edbee
 dialogos	pak	xls/npc/T12/pack_data.pak/000_T12_1F.MSG	242E8F35:p0	0x1C1C	sim	98	1	3	$_1	T12_LOST_MSG200	c2cf05a1817d
 dialogos	pak	xls/npc/T12/pack_data.pak/000_T12_1F.MSG	3C4838BC:p0	0x1C68	sim	30	1	1		T12_LOST_SEL210	49756cee9206
-dialogos	pak	xls/npc/T12/pack_data.pak/000_T12_1F.MSG	17656B7F:p0	0x1C80	sim	24	1	1		T12_LOST_SEL220	bc1067a468dd
+dialogos	pak	xls/npc/T12/pack_data.pak/000_T12_1F.MSG	17656B7F:p0	0x1C80	sim	24	1	1		3xv__E186	bc1067a468dd
 dialogos	pak	xls/npc/T12/pack_data.pak/000_T12_1F.MSG	3D35BE74:p0	0x1C94	sim	70	1	2	$_1	T12_LOST_MSG210	45525907f13e
 dialogos	pak	xls/npc/T12/pack_data.pak/000_T12_1F.MSG	1618EDB7:p0	0x1CCC	sim	92	1	3	$_1	T12_LOST_MSG220	060a22177126
 dialogos	pak	xls/npc/T12/pack_data.pak/000_T12_1F.MSG	1618EDB7:p1	0x1D12	sim	52	1	2	$_1	T12_LOST_MSG220	0ed8a6d536b8
-dialogos	pak	xls/npc/T12/pack_data.pak/000_T12_1F.MSG	0E7E5A3E:p0	0x1D3E	sim	24	1	1		T12_LOST_SEL230	730e1703b242
+dialogos	pak	xls/npc/T12/pack_data.pak/000_T12_1F.MSG	0E7E5A3E:p0	0x1D3E	sim	24	1	1		3xv__E196	730e1703b242
 dialogos	pak	xls/npc/T12/pack_data.pak/000_T12_1F.MSG	413FCCF9:p0	0x1D52	sim	18	1	1		T12_LOST_SEL240	81790f4700ee
 dialogos	pak	xls/npc/T12/pack_data.pak/000_T12_1F.MSG	0F03DCF6:p0	0x1D62	sim	42	1	1	$_1 @w30 @w30 @w30	T12_LOST_MSG230	e18cd73b907c
 dialogos	pak	xls/npc/T12/pack_data.pak/000_T12_1F.MSG	40424A31:p0	0x1D96	sim	55	1	2	$_1	T12_LOST_MSG240	e9974d808689

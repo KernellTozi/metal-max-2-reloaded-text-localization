@@ -33,7 +33,8 @@ def main():
                [f'{P.IDIOMA_ORIGEM_EN} (bytes)', f'{rot} (bytes)'], img / 'comparacao_bytes.svg', 'UTF-8 bytes of displayed text.')
         for l in comp:
             print(l)
-    (SAIDA / 'volumes.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf-8')
+    from comum import gravar_json, proveniencia
+    gravar_json(SAIDA / 'volumes.json', out, proveniencia())
 
 
 if __name__ == '__main__':

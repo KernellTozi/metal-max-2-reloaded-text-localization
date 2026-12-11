@@ -26,7 +26,7 @@ import json
 import re
 import sys
 
-from comum import P, SAIDA, arquivos, args_fontes
+from comum import P, SAIDA, arquivos, args_fontes, fontes, proveniencia, gravar_json
 from textdoc import registros as R
 from textdoc import varredura as V
 from textdoc.alfabetos import PERFIS, plausivel
@@ -177,7 +177,7 @@ def main():
                fora_revisado_por_trecho=sum(l['fora_revisado_por_trecho'] for l in linhas),
                fora_em_arquivos_nao_revisados=sum(l['fora_dos_registros'] for l in linhas if l['situacao'] == 'FALTANDO'),
                exemplos_identidade_falhou=falhas_id[:20])
-    (pasta / 'cobertura_intervalos_resumo.json').write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding='utf-8')
+    gravar_json(pasta / 'cobertura_intervalos_resumo.json', res, proveniencia(fontes(sub)))
     print(json.dumps({k: v for k, v in res.items() if k != 'exemplos_identidade_falhou'}, ensure_ascii=False))
     faltando = [l for l in linhas if l['situacao'] in ('FALTANDO', 'IDENTIDADE_FALHOU')]
     for l in faltando[:30]:

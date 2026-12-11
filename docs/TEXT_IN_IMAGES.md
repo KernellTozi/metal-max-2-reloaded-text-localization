@@ -35,7 +35,7 @@ The other images were checked and have no text to translate: portraits, maps, ef
 | `World/tex` | 1 | A sign on the world map |
 | `pack_data.pak` | 1 | The **WANTED poster font** `WTD16.NFTR` (see below) |
 
-**2D screens** (`NCGR` + `NSCR`) are tiled. A translation has to redraw the tiles and keep the tile count, or rebuild the screen map. **Textures** keep their size and format; 4×4 compressed textures need a re-encoder.
+**2D screens** (`NCGR` + `NSCR`) are tiled. **Textures** keep their size and format. `tools/17_graficos.py` exports all of them to PNG and rebuilds the game files from edited PNGs, including 4×4 compressed textures and screens that need new tiles: see [GRAPHICS.md](GRAPHICS.md).
 
 ## Fonts
 
@@ -43,10 +43,10 @@ There are four `NFTR` fonts, all with **UTF-16** character maps:
 
 | Font | Height | Glyphs | Used for | Latin coverage |
 |---|---:|---:|---|---|
-| `LC12.NFTR` (NitroFS root) | 11 | 7,111 | Dialogue and most menus | ASCII + `§ ¨ ° ± ´ ¶ × ÷`, Greek, Cyrillic, full-width forms |
+| `LC12.NFTR` (NitroFS root) | 11 | 7,111 | Dialogue and menus: it has every character of every original text (proven) | ASCII + `§ ¨ ° ± ´ ¶ × ÷`, Greek, Cyrillic, full-width forms |
 | `debug_LC_10.NFTR` (NitroFS root) | 9 | 7,111 | Debug screens | same as LC12 |
-| `ITEM.NFTR` (`pack_data.pak`) | 14 | 3,724 | Item and name windows | same Latin set, fewer kanji |
-| `WTD16.NFTR` (`pack_data.pak`) | 16 | 104 | WANTED poster names | **only** the kana and kanji of the bosses' names, 3 ASCII signs |
+| `ITEM.NFTR` (`pack_data.pak`) | 14 | 3,724 | named "Item" in the executable's font table; which screens use it is **not known** (hypothesis) | same Latin set, fewer kanji |
+| `WTD16.NFTR` (`pack_data.pak`) | 16 | 104 | WANTED poster names: exactly the characters of the 42 names in `WANTED_DATA.NAM` (proven by data) | **only** the kana and kanji of the bosses' names, 3 ASCII signs |
 
 - **None of them has accented Latin letters** (`á é ç ã ñ ü`…). A translation into a European language must add glyphs. Two options:
   - extend the character map: add a map entry and a glyph in the `CGLP` block, plus its width in `CWDH`;

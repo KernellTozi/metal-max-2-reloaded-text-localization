@@ -5,13 +5,17 @@ Ordered by how much each item blocks a translation. Status words: done, partial,
 | Item | Status | Notes |
 |---|---|---|
 | Text extraction with coverage proof (counts and byte ranges) | done | steps 00–02, 05, 12 |
-| `.pot` export, `.po`/TSV import and checks | done | steps 03, 14 |
+| `.pot` export, `.po`/TSV import and checks | done | steps 03, 14; TSV from spreadsheets (UTF-8/UTF-16, quoted cells) |
+| Structural check of control codes | done | `kit/codes.py`: windows, pages, choices, nested conditions, substitutions, printf |
+| Provenance from the ROM to the patch | done | SHA-256 in every report; mismatches refused by step 14 |
 | Rebuild of every text format, PAK, NCPS, ARM9/overlays, ROM, patches | done | steps 15, 16; [REINSERTION.md](docs/REINSERTION.md) |
-| `.NAM` reference tables | partial | 5,727 of 5,855 strings; 4 small pools, 10 strings and 13 disputed boundary fields without a table |
-| Font glyphs | partial | adding works; glyphs must be drawn by hand |
-| Executable strings longer than their slot | open | needs a pointer map built from code (disassembly), not a pointer search |
-| Name buffers and window widths | open | measure in game or from code; then add width checks to step 14 |
+| Pictures with text (`.TEX`, `NCGR`/`NSCR`/`NCLR`) | done | step 17 ([GRAPHICS.md](docs/GRAPHICS.md)); video-memory limits of larger tile sets are not checked |
+| Executable strings longer than their slot | partial | inside their run, with direct pointers only ([EXECUTABLE_STRINGS.md](docs/EXECUTABLE_STRINGS.md)); moving strings to new space needs the memory map |
+| Line widths in pixels | partial | per font and per group, against the widest original line; real window sizes are not mapped |
+| `.NAM` reference tables | partial | 5,727 of 5,855 strings; the other 128 have no table in any file (computed or unused) |
+| Font glyphs | partial | adding works and is checked; glyphs must be drawn by hand |
+| Tools for translators | done | step 18 and `tools/mm2r.py` ([TRANSLATOR_TOOLS.md](docs/TRANSLATOR_TOOLS.md)) |
+| CI on Windows and Linux, VCDIFF checked with xdelta3 | done (set up) | first result after the workflow runs on GitHub |
+| Name buffers in memory | open | needs the code that copies names, or in-game tests |
 | Which script literals and table strings players actually see | open | needs in-game checks |
-| Pictures with text (`.TEX`, `NCGR`/`NSCR`) | open | decoding exists (step 09); writing back does not |
-| VCDIFF tested with the xdelta3 program | open | BPS is the safe choice meanwhile |
 | A translated build played from start to end | open | the only real proof |

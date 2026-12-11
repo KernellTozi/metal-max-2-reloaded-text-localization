@@ -87,6 +87,20 @@ def _rotulos():
     return _ROTULOS
 
 
+_ROTULOS_ORIGEM = None
+
+
+def _rotulos_origem():
+    """'direto' (texto achado nos scripts/executáveis) ou 'inferido_…' (variação numérica: pode ser colisão)."""
+    global _ROTULOS_ORIGEM
+    if _ROTULOS_ORIGEM is None:
+        import json
+        from comum import SAIDA
+        f = SAIDA / 'rotulos_crc_origem.json'
+        _ROTULOS_ORIGEM = json.loads(f.read_text(encoding='utf-8'))['origem'] if f.exists() else {}
+    return _ROTULOS_ORIGEM
+
+
 def ler_msg(origem, arquivo, b):
     s = msg_secoes(b)
     texto = s[b'TEXT']
@@ -111,6 +125,7 @@ def ler_msg(origem, arquivo, b):
                 info = dict(grupo=f'0x{o:X}', pagina=pag, ordem_tcrc=ordem[o])
                 if chaves[0] in _rotulos():
                     info['rotulo'] = _rotulos()[chaves[0]]
+                    info['rotulo_origem'] = _rotulos_origem().get(chaves[0], 'desconhecida')
                 if len(chaves) > 1:
                     info['mesmo_texto_que'] = chaves[1:]
                 out.append(Registro('dialogos', origem, arquivo, f'{chaves[0]}:p{pag}', t, base_text + pos, info=info))
@@ -341,15 +356,19 @@ def ler_executavel(origem, arquivo, b):
                     ped = _pedacos_plausiveis(b[i:j], 'utf-16le')
                     if ped and ped[0][0]:
                         o2, t2 = ped[0]
+                        info = dict(codificacao='utf-16le')
+                        if base + i + o2 not in ptr:
+                            info['referencia'] = 'sem_ponteiro_direto'
                         out.append(Registro('executavel', origem, arquivo, f'0x{base + i + o2:08X}', t2, i + o2,
-                                            info=dict(codificacao='utf-16le', referencia='sem_ponteiro_direto')))
+                                            info=info))
                 i = j + 2
                 continue
         i += 2
     # Segunda passada: strings com forma de string que NENHUM ponteiro direto aponta. Podem ser lidas por
     # base + índice, por tabelas de deslocamentos, ou não ser usadas. A auditoria por intervalos (passo 12)
     # mostrou que existiam (ex.: nomes de lojas em Shift-JIS no overlay 6, nomes de mapas do Download Play).
-    # Saem com info.referencia = 'sem_ponteiro_direto' — uso no jogo a confirmar.
+    # Saem com info.referencia = 'sem_ponteiro_direto' só se nenhum u32 alinhado apontar para elas — uso no jogo a
+    # confirmar (o passo 5 mostra se estão dentro de um bloco referenciado: base + deslocamento).
     from textdoc.varredura import regioes_com_forma_de_string
     ocupado = bytearray(len(b))
     for r in out:
@@ -360,9 +379,10 @@ def ler_executavel(origem, arquivo, b):
         if not ocupado[o]:
             # an automatic record inside this span (e.g. only the kana tail of the string) gives way to it
             out[:] = [r for r in out if not (o <= r.deslocamento < fim)]
-            out.append(Registro('executavel', origem, arquivo, f'0x{base + o:08X}', t, o,
-                                info=dict(codificacao='utf-16le', referencia='sem_ponteiro_direto',
-                                          revisado_a_mao=True)))
+            info = dict(codificacao='utf-16le', revisado_a_mao=True)
+            if base + o not in ptr:
+                info['referencia'] = 'sem_ponteiro_direto'
+            out.append(Registro('executavel', origem, arquivo, f'0x{base + o:08X}', t, o, info=info))
             ocupado[o:fim] = b'\1' * (fim - o)
     for ini, fim, cods in regioes_com_forma_de_string(b):
         if any(ocupado[ini:fim]):
@@ -374,8 +394,12 @@ def ler_executavel(origem, arquivo, b):
             if o in ruido:
                 continue
             enc = 'utf-16le' if codec == 'utf-16le' else 'shift_jis'
-            out.append(Registro('executavel', origem, arquivo, f'0x{base + o:08X}', t, o,
-                                info=dict(codificacao=enc, referencia='sem_ponteiro_direto')))
+            # A string found by its shape can still have a direct pointer (e.g. it follows an ASCII name that ends
+            # in a single NUL, which the first pass does not accept as a start). Only mark what really has none.
+            info = dict(codificacao=enc)
+            if base + o not in ptr:
+                info['referencia'] = 'sem_ponteiro_direto'
+            out.append(Registro('executavel', origem, arquivo, f'0x{base + o:08X}', t, o, info=info))
     return out
 
 

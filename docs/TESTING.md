@@ -6,43 +6,77 @@ playing the game.
 ## 1. Synthetic tests (no game data)
 
 ```powershell
-cd tools
-python -X utf8 -B -m unittest discover -s testes -v
+python -X utf8 -B -m unittest discover -s tools/testes -v
 ```
 
-Every fixture is built inside `tools/testes/test_kit.py`. Covered:
+GitHub Actions runs them on every push, on Windows and Linux, with Python 3.11 and 3.13
+(`.github/workflows/tests.yml`). The Linux job installs the **xdelta3** program to check the VCDIFF patches. No
+ROM, game file or translation is used: every fixture is built inside the tests.
 
-- `.MSG`: keys, byte-identical rebuild, longer text, longer names with `NPCT` references, empty page refused,
-  unknown key, NUL inside a string, truncated file;
-- `.NAM`: in place, append with the old slot kept, refused growth without a reference, space padding,
-  repack when the pool would pass its offset range;
-- `.SET` (with trailer), `NAME_*.ARR` (hashes kept), `STAFF_LIST.ARR`, `.NUT` (Shift-JIS only, lookup keys
-  refused), banner (CRC16, 127-character limit), executable fixed slots;
-- LZ11/`NCPS` (including empty data), BLZ to an exact size (and the error when it cannot fit);
-- PAK identity, growth, empty member filled, bad index, truncated file;
-- BPS and VCDIFF made and applied, wrong source refused;
-- NFTR: a glyph added, old glyphs and mappings unchanged, wrong glyph size refused;
-- `.po` reading (multi-line, `fuzzy` skipped, empty skipped) and the checks (control codes, unknown key,
-  missing glyphs).
+| File | What it covers |
+|---|---|
+| `test_kit.py` | Writers:<ul><li>`.MSG`: keys, identical rebuild, longer text, `NPCT` references, refusals;</li><li>`.NAM`: in place, append, repack, padding;</li><li>`.SET`, `NAME_*.ARR`, `STAFF_LIST.ARR`, `.NUT`, banner, executable slots.</li></ul>Containers and formats:<ul><li>LZ11/`NCPS`, BLZ to an exact size;</li><li>PAK;</li><li>NFTR glyphs;</li><li>`.po` reading.</li></ul> |
+| `test_validation.py` | TSV import:<ul><li>UTF-8, UTF-8 with BOM, UTF-16 with BOM;</li><li>accents, real line breaks inside quoted cells, `\0` pages, backslashes;</li><li>duplicate keys, invalid keys, empty cells, `<!empty>`;</li><li>a changed original, missing or renamed headers, spreadsheet quoting.</li></ul>Control codes:<ul><li>window sequence, choices, nested conditions;</li><li>substitutions reordered (allowed);</li><li>printf order (refused);</li><li>unknown codes.</li></ul>Fonts and widths:<ul><li>missing glyph per font;</li><li>a line wider than the screen;</li><li>a warning above the group limit and after a substitution.</li></ul>Reports and builds:<ul><li>reports rewritten with provenance;</li><li>step 15 refuses an existing output and the original ROM.</li></ul> |
+| `test_graphics.py` | <ul><li>`.TEX` formats 1–7 and 4×4, with raw, LZ11 and RLE chunks;</li><li>PNG reader and writer;</li><li>screens: identity, flips, appended tiles, refusal past the end of the tile set;</li><li>tile sheets, palettes.</li></ul> |
+| `test_exepack.py` | executable strings in place, relocation inside a run with pointers rewritten, and every blocker |
+| `test_patches.py` | <ul><li>BPS and VCDIFF made by the toolkit and decoded by a second decoder written separately from the format documents (RFC 3284, with address caches and the default code table);</li><li>hand-made vectors;</li><li>a patch larger than one VCDIFF window;</li><li>`xdelta3 -d` when installed.</li></ul> |
+| `test_translator_tools.py` | progress, repeated translations, glossary file and check, speaker inference |
+| `test_repository.py` | The publication audit, inside the public repository only, on the files git would commit:<ul><li>`.gitignore` blocks every game-file extension and the output folders;</li><li>no game files, ROMs, patches or images outside `docs/img/`;</li><li>no Japanese characters, local paths or e-mail addresses;</li><li>every relative Markdown link resolves.</li></ul>Also: empty reports with provenance. |
+
+Result of this version: 73 tests, run on Windows with Python 3.13.
+
+- In the maintainers' working folder, 6 are skipped: the 5 publication-audit tests, which run only inside the
+  repository, and the xdelta3 test.
+- Inside the public repository, the 5 audit tests run too. They look only at files that git would commit (the
+  `.gitignore` rules), so a clone where you already ran the tools (`extraido/`, `saida/`, ROMs, `.po` files) still
+  passes. A fifth test checks that `.gitignore` blocks every game-file extension, in both cases.
+- The CI result is recorded on GitHub.
 
 ## 2. Round trip on your ROM
 
 ```powershell
-python -X utf8 -B tools/16_ida_e_volta.py --rom="D:\dumps\mm2r.nds"          # ~45 min; --quick (40 NCPS) ~3 min
+python -X utf8 -B tools/16_ida_e_volta.py --rom="D:\dumps\mm2r.nds"          # ~55 min; --quick (40 NCPS) ~5 min
 ```
 
 Everything happens in memory except a temporary extraction, deleted at the end. Result in
 `saida/ida_e_volta/resultado.json`.
 
-| Check | What it proves |
-|---|---|
-| Rebuild with no change = original ROM, byte for byte | the ROM writer changes nothing by itself |
-| Every text file re-serialized with no change = original | each format is fully understood (no field lost) |
-| `NCPS` decompress → compress → decompress | the LZ11 compressor |
-| Pseudo-translation of **every** translatable string (accented, longer where the format allows), build, extract the new ROM with step 00, read it with the step 02 readers | the whole chain; every string reads back as written and every other string is unchanged |
-| Every known `.NAM` reference field of the new ROM followed to its string | what the game would read through those tables |
+| Part | Check | What it proves |
+|---|---|---|
+| A | Rebuild with no change = original ROM, byte for byte | the ROM writer changes nothing by itself |
+| A | Every text file re-serialized with no change = original | each format is fully understood |
+| A | `NCPS` decompress → compress → decompress | the LZ11 compressor |
+| B | Pseudo-translation of every translatable string (accented, longer where the format allows), build, extract the new ROM with step 00, read it with the step 02 readers | the whole chain |
+| B | Every known `.NAM` reference field of the new ROM followed to its string | what the game would read through those tables |
+| C | Executable runs relocated with longer strings, every pointer followed after the BLZ rebuild | `--allow-exe-repack` ([EXECUTABLE_STRINGS.md](EXECUTABLE_STRINGS.md)) |
 
-Results on the Japanese ROM: see [CHANGELOG.md](../CHANGELOG.md).
+### Why "pseudo-translated" and "read back" give different numbers
+
+Part B pseudo-translates 30,924 strings: every text except 587 in development files, 263 script lookup keys and
+38 suspicious executable strings. They are checked in three ways, and `read_back_breakdown` in the result counts
+each:
+
+1. **directly at their key:** read back from the new ROM and compared, together with every untranslated text;
+2. **MSG shop-window names:** keyed by offset, which changes when the pool is repacked, so they are compared in
+   order;
+3. **`.NAM` strings with a known reference:** they may move. They are checked through every reference field of the
+   new ROM: that is what the game reads, and a string reached by several fields is checked once per field.
+
+On the Japanese ROM (`read_back_breakdown`):
+
+| How it is checked | Strings |
+|---|---:|
+| compared directly at their key (translated and untranslated) | 25,298 |
+| MSG shop-window names, compared in order | 225 |
+| = "read back" | **25,523** |
+| `.NAM` strings with a known reference, checked through 7,448 reference fields | 5,727 |
+| in development files, not part of the game | 562 |
+
+So 25,523 is not "30,924 minus failures": it counts a different set. Every pseudo-translated string is covered by
+one of the rows above.
+
+The pseudo-translation keeps every code that the step 14 checks parse (choices with their parentheses and commas,
+conditions, substitutions, printf formats), and all 30,924 entries pass those checks before the build.
 
 ## 3. In game (by people)
 
@@ -52,6 +86,7 @@ Not automated and not done by the maintainers' tools. For a release, at least:
 2. shop (item names, prices, shop window titles), equipment and item menus (name lengths);
 3. a battle (commands, battle messages with names inside, enemy names);
 4. hunter office / WANTED list, hunting guide, options menu (`@x` column codes), save and load;
-5. Download Play, only if the child program was translated (see KNOWN_ISSUES).
+5. every screen with an edited image (step 17) and every screen with relocated executable strings;
+6. Download Play, only if the child program was translated (see [KNOWN_ISSUES.md](KNOWN_ISSUES.md)).
 
-Record what was checked; until then, call the build "technically validated", not "working".
+Record what was checked. Until then, call the build "technically validated", not "working".

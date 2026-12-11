@@ -89,7 +89,7 @@ A sequence of sections, each `char[4] tag` + `u32 size` + data. Two layouts exis
   - from ASCII strings in the executables;
   - from numeric variations of the labels found, since scripts build many labels at run time.
 
-  The label is in `info.rotulo` and in `rotulo_script` of the text map. Most missing labels belong to `COMMON.MSG` and `SHOP01.MSG`, which are called from code.
+  The label is in `info.rotulo` and in `rotulo_script` of the text map; `info.rotulo_origem` says whether it was found as text (1,093) or rebuilt by variation (7,838, hints only). Most missing labels belong to `COMMON.MSG` and `SHOP01.MSG`, which are called from code.
 - If several keys pointed to the same group, the export would keep the first and list the others in `info.mesmo_texto_que` (no such case in this game).
 - **Rebuilding:** rewrite `TEXT`, recompute every offset in `TCRC` (keys stay the same) and the section sizes. Keep the number of NULs (pages) of each group. Then fix the `NPCT` fields +0, +24 and +28. Writer: `tools/kit/textfmt.py` (`msg_rebuild`).
 
@@ -150,8 +150,8 @@ That removes the noise of a raw UTF-16 scan of code. The result is 1,330 strings
 - **Key:** the RAM address (`0x0211xxxx`).
 - **Shift-JIS exception:** overlay 1 (frog-race minigame) stores the frogs' katakana names as fixed-size Shift-JIS fields between NULs. They are exported with `info.codificacao = shift_jis`.
 - Screens with `@xNNN`/`@yNNN` codes (options menu) place each part of the string at a pixel column/row, so a translation must fit those columns.
-- **Rebuilding:** in place only (the translation must fit the original bytes). Relocation is not implemented: see [KNOWN_ISSUES.md](KNOWN_ISSUES.md). The ARM9 is recompressed to exactly its original size; overlays the same way, or stored uncompressed with the compression flag cleared.
-- Strings marked `info.referencia = sem_ponteiro_direto` are inside tables of strings with no direct pointer; `info.suspeito` marks pointed-to strings that may be data.
+- **Rebuilding:** in place by default (the translation must fit the original bytes). With `--allow-exe-repack` a longer string moves inside its run of strings and its direct pointers are rewritten, where that is safe: see [EXECUTABLE_STRINGS.md](EXECUTABLE_STRINGS.md). The ARM9 is recompressed to exactly its original size; overlays the same way, or stored uncompressed with the compression flag cleared.
+- 16 strings are marked `info.referencia = sem_ponteiro_direto`: 14 are reached as base + offset of their block, 2 have no reference found (2.0 counted 410: its pointer reader missed strings that follow an ASCII identifier). `info.suspeito` marks pointed-to strings that may be data.
 
 ## 9. Banner (`ler_banner`)
 

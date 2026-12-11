@@ -1,0 +1,28 @@
+# Synthetic tests only: no ROM, no game files, no translation is downloaded or needed.
+name: tests
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.11', '3.13']
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install xdelta3 (Linux) to check the VCDIFF patches with an independent decoder
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y xdelta3
+      - name: Unit, integration and publication tests
+        run: python -X utf8 -B -m unittest discover -s tools/testes -v
+      - name: Every script starts and prints its usage
+        shell: bash
+        run: python -X utf8 -B tools/mm2r.py help

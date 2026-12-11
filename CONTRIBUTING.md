@@ -13,9 +13,10 @@ Thanks for helping. Three rules protect the project:
 Before a pull request:
 
 ```powershell
-cd tools
-python -X utf8 -B -m unittest discover -s testes
+python -X utf8 -B -m unittest discover -s tools/testes
 ```
+
+The same tests run on GitHub Actions (Windows and Linux) for every push and pull request.
 
 and, if you changed a reader or a writer, the round trip on your own ROM (`tools/16_ida_e_volta.py`).
 New readers or writers need a synthetic test in `tools/testes/` built without game data.

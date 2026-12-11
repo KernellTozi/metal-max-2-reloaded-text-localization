@@ -1,5 +1,100 @@
 # Changelog
 
+## 2.1.0 — 2026-12-11 — graphics, safer checks, longer executable strings
+
+This version follows an external audit of 2.0.1. Each point was checked against the code and the data before
+changing anything; the results are recorded in the docs with their evidence class
+([KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md)).
+
+### Added
+
+- **Graphics** (`tools/17_graficos.py`, `kit/gfx.py`, `kit/png.py`), standard library only:
+  - export to PNG, one image or a batch, with a JSON sidecar and a JASC palette;
+  - rebuild of `.TEX` (all seven formats, including 4×4 compressed; raw, LZ11 and RLE chunks), `NCGR`, `NSCR`
+    (text and affine) and `NCLR` from edited PNGs;
+  - sizes and formats kept; unedited pixels keep their stored values;
+  - screens reuse tiles (with flips) or append new ones when safe;
+  - every rebuilt file is decoded again and compared.
+  
+  See [GRAPHICS.md](docs/GRAPHICS.md).
+- **Longer executable strings** (`kit/exerefs.py`, `kit/exepack.py`, `--allow-exe-repack`): a string moves inside its
+  run and every direct pointer to it is rewritten, across the ARM9 and overlays or in the child. It is refused
+  wherever a run has any other kind of reference. See [EXECUTABLE_STRINGS.md](docs/EXECUTABLE_STRINGS.md).
+- **Structural check of control codes** (`kit/codes.py`):
+  - window and page sequence;
+  - choices and their option count;
+  - nested conditions;
+  - substitutions, which may be reordered;
+  - printf order.
+- **Fonts and widths** (`kit/widths.py`): each text is checked against the font that draws it. Every line is measured
+  in pixels with the font's own advance widths. Choices, conditions and substitutions are accounted for.
+- **Provenance:**
+  - the SHA-256 of the source ROM and the toolkit version are written into every report and every `.pot` header;
+  - step 14 refuses mixed sources (`--allow-other-source`);
+  - a changed `msgid` is an error (`--allow-changed-msgid`).
+- **Safer builds:** step 15 stages every output in a temporary folder, reads the ROM back, applies both patches to the
+  original and compares, and only then moves the files into place. Existing outputs and the original ROM are
+  refused.
+- **Tools for translators** (`tools/18_traducao.py`, `tools/mm2r.py`):
+  - progress per category;
+  - repeated and inconsistent translations;
+  - glossary export and check;
+  - JSON lines with context (map, inferred speaker, script label and how it was found, neighbours, font, width
+    limit);
+  - dialogue grouped by map, speaker or event;
+  - one entry point for every step.
+  
+  See [TRANSLATOR_TOOLS.md](docs/TRANSLATOR_TOOLS.md).
+- **Script labels:** step 11 records whether each label was found as text (1,093) or rebuilt by variation (7,838,
+  with the expected number of CRC32 coincidences). Step 02 exports this as `info.rotulo_origem`.
+- **Round trip, part C:** 87 executable runs (1,092 strings) relocated with longer text on the Japanese ROM; 1,525
+  pointers followed after the BLZ rebuild, all correct; 0 bytes changed outside the runs and pointers.
+- **CI:** GitHub Actions on Windows and Linux, Python 3.11 and 3.13, synthetic tests only. The Linux job installs
+  xdelta3 to apply the VCDIFF test patches.
+- **Tests:** 72 synthetic tests (20 in 2.0). New:
+  - TSV import edge cases;
+  - control codes;
+  - fonts and widths;
+  - provenance;
+  - build outputs;
+  - graphics;
+  - executable relocation;
+  - an independent BPS/VCDIFF decoder;
+  - translator tools;
+  - a publication audit (no game files, no Japanese text, no local paths, working links).
+
+### Changed
+
+- **TSV import:**
+  - reads UTF-8 (with or without BOM) and UTF-16 with BOM, and refuses other encodings;
+  - accepts quoted cells with real line breaks, English column names and columns in any order;
+  - an invalid header is an error;
+  - `<!empty>` writes an empty string on purpose;
+  - keys whose leading zeros a spreadsheet removed are found with a warning.
+- **Step 05** reads translated folders, uses the game's own readers for executable strings, and classifies every
+  reference: direct, ARM/Thumb address computation, unaligned, base + offset, none. Its output is always rewritten.
+- **Reports** of steps 02, 03, 04, 05, 06, 07, 12, 13, 14 and 15 are rewritten on every run, even when empty, and
+  name the tool version and the source they were made from (`_provenance`; `_meta` in the reference map).
+- **`ITEM` font:** documented as "screens not known" (hypothesis) instead of "item and name windows". Characters it
+  lacks are a warning, not an error.
+
+### Fixed
+
+- Publication-audit tests failed in a clone where the user had already run the tools: they scanned `extraido/` and
+  `saida/` too. They now follow `.gitignore`. A new test checks that `.gitignore` blocks every game-file extension,
+  and it found that lowercase `*.msg`, `*.nam`, `*.set`, `*.arr`, `*.nut`, `*.ncgr`, `*.nclr`, `*.nscr` and the save
+  extensions were missing (git is case-sensitive outside Windows). Found by the clean-room test.
+
+- **Executable strings "without a pointer":** 2.0 reported 410. 394 of them have a direct pointer that the old
+  reader missed (a string right after an ASCII identifier ending in one NUL byte). The real number is 16: 14
+  reached as base + offset, 2 with no reference found.
+- **Plain parentheses in text** were reported as unbalanced codes (476 false errors). Only real codes are parsed now.
+
+### Not changed
+
+- Every 2.0 feature and option still works; the numbered scripts keep their names and arguments.
+- Licenses: MIT for code, CC BY 4.0 for docs and data.
+
 ## 2.0.1 — 2026-12-10
 
 - `LICENSE` now holds only the standard MIT text, so GitHub recognises the license. The note on what it covers

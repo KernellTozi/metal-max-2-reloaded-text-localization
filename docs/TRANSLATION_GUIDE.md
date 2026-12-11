@@ -62,16 +62,17 @@ Rules for the codes are in [CONTROL_CODES.md](CONTROL_CODES.md). In short:
 - translate the arguments of `$WSA(…)`/`$WSB(…)` (they are menu options) and of `$?s(…)`, `$?m(…)` and `$?r(…)`;
 - stay within 3 lines per dialogue page.
 
-The script label (`info.rotulo`, e.g. `T11_CBL_N8_SEL20`) usually tells you the place (`T11`), the NPC (`N8`) and the kind of line (`SEL` seems to mark a choice prompt) of an entry. Use it to group lines by speaker when there is no other context.
+The script label (`info.rotulo`, e.g. `T11_CBL_N8_SEL20`) usually tells you the place (`T11`), the NPC (`N8`) and the kind of line (`SEL` seems to mark a choice prompt) of an entry. `info.rotulo_origem` says whether the label was found as text (`direto`) or rebuilt by variation (`inferido_…`, a hint only). `tools/18_traducao.py` groups lines by map, speaker or event and exports every entry with its context as JSON lines: see [TRANSLATOR_TOOLS.md](TRANSLATOR_TOOLS.md).
 
 ## 4. Fonts
 
-The game fonts have no accented Latin letters. See [TEXT_IN_IMAGES.md → Fonts](TEXT_IN_IMAGES.md#fonts) for what is there and the two ways to add glyphs. Rebuild `WTD16.NFTR` (WANTED posters) with the translated boss names.
+The game fonts have no accented Latin letters. See [TEXT_IN_IMAGES.md → Fonts](TEXT_IN_IMAGES.md#fonts) for what is there and the two ways to add glyphs. Rebuild `WTD16.NFTR` (WANTED posters) with the translated boss names. Step 14 checks each text against the font that draws it and measures every line in pixels ([REINSERTION.md](REINSERTION.md) §2).
 
 ## 5. Rebuild the files
 
 `tools/14_validar_traducao.py` checks your `.po` files and `tools/15_montar_rom.py` builds the ROM and a patch.
-How each format is written, the font-glyph file and the limits: [REINSERTION.md](REINSERTION.md).
+How each format is written, the font-glyph file and the limits: [REINSERTION.md](REINSERTION.md). Images:
+[GRAPHICS.md](GRAPHICS.md). Executable strings that need more room: [EXECUTABLE_STRINGS.md](EXECUTABLE_STRINGS.md).
 
 ## 6. Check what is still untranslated
 

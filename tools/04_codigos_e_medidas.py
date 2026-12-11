@@ -31,7 +31,8 @@ def main():
     out = {k: dict(registros=sum(1 for r in regs if r['categoria'] == k), max_linhas_pagina=max(v['linhas']), linhas_pagina_p99=p99(v['linhas']),
                    linhas_pagina_moda=collections.Counter(v['linhas']).most_common(1)[0][0], max_chars_linha=max(v['chars']),
                    chars_linha_p99=p99(v['chars']), chars_linha_moda=collections.Counter(v['chars']).most_common(1)[0][0]) for k, v in med.items()}
-    (SAIDA / 'textos_origem/medidas.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf-8')
+    from comum import gravar_json, proveniencia
+    gravar_json(SAIDA / 'textos_origem/medidas.json', out, proveniencia())
     print(len(c), 'formas de código;', sum(x['ocorrencias'] for x in c), 'ocorrências')
 
 
