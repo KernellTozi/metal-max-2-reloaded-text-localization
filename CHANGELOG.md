@@ -1,5 +1,29 @@
 # Changelog
 
+## 2.1.2 — 2026-12-11
+
+Corrections only, found while the same method was applied to another game.
+
+### Fixed
+
+- **36 executable strings were missing** and are now exported (ARM9, overlays and Download Play child). They follow a data
+  field with no NUL in between, or are made only of full-width letters and digits: some menu questions, minigame help
+  titles, two pages of a diary, shop messages. If you have a translation of 2.1.1, export again and translate
+  the new keys; the other keys did not change.
+- **7 strings removed: they were not text** (ASCII names and formats read as UTF-16). A translation that holds one of
+  them now gets `unknown file/key` in step 14. Totals: 32,667 texts, 1,852 in the executables.
+- **Images that nobody edited were counted as edited** (step 17 `import`): the colour of transparent pixels made 7 of 24
+  2D images differ from the original. The files rebuilt from them were identical, so no build was damaged, but the report was
+  wrong and an edited tile sheet could be mixed with an unedited screen. Whether a screen was edited is now decided
+  against the original files, and a sheet and its screen edited together are refused with a clear message.
+- **Builds larger than the original chip** (`kit/rombuild.py`): files that grew were always written at the end, so a full
+  translation could pass 64 MiB although the room they left was free. That room is now used when needed, the report says
+  `larger_than_the_original_chip`, and the result is checked for files that overlap.
+
+### Tests
+
+- 15 new synthetic tests for these points (116 in all).
+
 ## 2.1.1 — 2026-12-11 — consolidation: fixes, reuse docs, reliability
 
 The end of the intensive development phase. Each point of an external review was first reproduced with a test

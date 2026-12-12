@@ -24,16 +24,21 @@ A check without the original ROM is the text level only: it does not show that t
 
 | Claim | Class |
 |---|---|
-| 32,638 texts exported. Each is read back at its offset with the same bytes. | proven (step 12) |
-| 610 files are fully covered by the exported byte ranges | proven (step 12) |
-| 241 binary files (collision, camera, animation, map, model data) have byte pairs that only look like kanji | estimated (reviewed by format); 26 short ARM9 spans reviewed one by one |
+| 32,667 texts exported. Each is read back at its offset with the same bytes. | proven (step 12) |
+| 611 files are fully covered by the exported byte ranges | proven (step 12) |
+| 241 binary files (collision, camera, animation, map, model data) have byte pairs that only look like kanji | estimated (reviewed by format); 27 short ARM9 spans reviewed one by one |
 | 1,487 raw-scan candidates kept apart | estimated noise (reviewed) |
 | Debug menus, development notes (25), script keys (263), the internal map-ID list (826) | internal |
 | Script literals (`.NUT`) other than keys and debug | potentially visible; which ones appear is pending |
-| Executable strings without a direct pointer (16: 14 reached as base + offset, 2 with no reference found) | potentially visible; pending |
-| Executable strings with a direct pointer and another kind of reference (6) | proven (step 05); never relocated |
+| Executable strings without a direct pointer (17: 16 reached as base + offset, 1 with no reference found) | potentially visible; pending |
+| Executable strings with a direct pointer and another kind of reference (7) | proven (step 05); never relocated |
 | Executable strings flagged suspicious (38: one character, or mixed with ASCII) | hypothesis: some are labels, some are data; refused unless `--allow-suspicious` |
 | Text drawn in images: 124 images with text (90 Japanese) | proven by visual review of all 12,498 images |
+
+A byte scan has blind spots. Until 2.1.1 the export missed 36 strings of the executables: those that
+follow a data field with no NUL in between, and texts made only of full-width letters and digits. They were found by
+comparing the result with other evidence, not by the scan itself, and are now covered by tests. Another kind may exist.
+If you find a text that is not in [`data/mapa_de_textos.tsv`](../data/mapa_de_textos.tsv), please report it.
 
 ## What a translation can and cannot do today
 
@@ -48,6 +53,7 @@ A check without the original ROM is the text level only: it does not show that t
 | 7 | 128 `.NAM` strings have no known reference table | proven (all 16,628 files searched) | They change only in place (same length or shorter) | [REINSERTION.md](REINSERTION.md) §4 |
 | 8 | Which screens use the `ITEM` font | hypothesis | Characters missing there are only a warning | Add glyphs to both `LC12` and `ITEM` |
 | 9 | Larger tile sets from step 17 are not checked against video memory | pending | A screen may show garbage if too many tiles are added | Few new tiles; emulator test |
+| 10 | The ROM is nearly full: about 674 KiB free of 64 MiB | proven | A build whose files grow more than that passes the size of the original chip. Since 2.1.2 moved files are placed in the room they free, and the report of step 15 says `larger_than_the_original_chip: true` when that is not enough. A bigger ROM declares a 128 MiB chip in its header; whether a given flash cart accepts it is pending | Fewer or smaller new files |
 
 ## Data and formats
 

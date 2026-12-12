@@ -181,6 +181,9 @@ def load_png(path, meta):
     im = png.read(path)
     if (im.width, im.height) != (meta['width'], meta['height']):
         raise ValueError(f'{path}: {im.width}x{im.height}, must stay {meta["width"]}x{meta["height"]}')
+    if meta['kind'] in ('nscr', 'ncgr'):
+        # a transparent pixel has no colour: the PNG palette keeps one for it, gfx.render_* gives (0, 0, 0, 0)
+        im.rgba = [c if c[3] >= 128 else (0, 0, 0, 0) for c in im.rgba]
     return im
 
 
@@ -248,6 +251,8 @@ def cmd_import(args, opt, check_only=False):
         try:
             ncgr = gfx.Ncgr(out_files.get(gkey) or read_key(fs, gkey))
             colors = gfx.Nclr(out_files.get(ckey) or read_key(fs, ckey)).colors
+            # whether a screen was edited is decided against what was exported, not against an edited sheet or palette
+            ncgr0, colors0 = gfx.Ncgr(read_key(fs, gkey)), gfx.Nclr(read_key(fs, ckey)).colors
             # every screen of the package paired with this tile set, edited or not (for the past-the-end check)
             folder = gkey.rsplit('/', 1)[0]
             all_scr = [f'{folder}/{s}' for s in siblings(fs, gkey, '.NSCR')
@@ -259,8 +264,9 @@ def cmd_import(args, opt, check_only=False):
                 new = None
                 if sk in edited:
                     im = load_png(src / (sk + '.png'), edited[sk])
-                    old, _ = gfx.render_screen(ncgr, colors, s)
-                    if im.rgba != old:
+                    if im.rgba != gfx.render_screen(ncgr0, colors0, s)[0]:
+                        if gkey in out_files:
+                            raise ValueError(f'the tile sheet and the screen {sk} were both edited: edit only one of them')
                         new = im.rgba
                 objs.append((s, new))
                 keys.append(sk)

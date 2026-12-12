@@ -15,7 +15,7 @@
 - Do not claim a translation works without a test in an emulator or on hardware by a person. Say which validation
   level ran (step 14 `resumo.json`: `level`, `not_checked`): text only (no ROM), structural, dry run, build,
   patches verified. Gameplay is never automated.
-- Development phase: the toolkit is consolidated (2.1.1). New features should come from real needs of translation
+- Development phase: the toolkit is consolidated (2.1.2). New features should come from real needs of translation
   projects or from contributions, not from chasing completeness.
 - After changing a reader (`tools/leitores.py`) or a writer (`tools/kit/`): run the synthetic tests
   (`python -X utf8 -B -m unittest discover -s tools/testes`) and the round trip (`tools/16_ida_e_volta.py`), then

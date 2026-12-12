@@ -19,15 +19,16 @@ ROM, game file or translation is used: every fixture is built inside the tests.
 |---|---|
 | `test_kit.py` | Writers:<ul><li>`.MSG`: keys, identical rebuild, longer text, `NPCT` references, refusals;</li><li>`.NAM`: in place, append, repack, padding;</li><li>`.SET`, `NAME_*.ARR`, `STAFF_LIST.ARR`, `.NUT`, banner, executable slots.</li></ul>Containers and formats:<ul><li>LZ11/`NCPS`, BLZ to an exact size;</li><li>PAK;</li><li>NFTR glyphs;</li><li>`.po` reading.</li></ul> |
 | `test_validation.py` | TSV import:<ul><li>UTF-8, UTF-8 with BOM, UTF-16 with BOM;</li><li>accents, real line breaks inside quoted cells, `\0` pages, backslashes;</li><li>duplicate keys, invalid keys, empty cells, `<!empty>`;</li><li>a changed original, missing or renamed headers, spreadsheet quoting.</li></ul>Control codes:<ul><li>window sequence, choices, nested conditions;</li><li>substitutions reordered (allowed);</li><li>printf order (refused);</li><li>unknown codes.</li></ul>Fonts and widths:<ul><li>missing glyph per font;</li><li>a line wider than the screen;</li><li>a warning above the group limit and after a substitution.</li></ul>Reports and builds:<ul><li>reports rewritten with provenance;</li><li>step 15 refuses an existing output and the original ROM.</li></ul> |
-| `test_graphics.py` | <ul><li>`.TEX` formats 1–7 and 4×4, with raw, LZ11 and RLE chunks;</li><li>PNG reader and writer;</li><li>screens: identity, flips, appended tiles, refusal past the end of the tile set;</li><li>tile sheets, palettes.</li></ul> |
+| `test_graphics.py` | <ul><li>`.TEX` formats 1–7 and 4×4, with raw, LZ11 and RLE chunks;</li><li>PNG reader and writer;</li><li>screens: identity, flips, appended tiles, refusal past the end of the tile set;</li><li>tile sheets, palettes;</li><li>the whole export → edit → import command: nothing edited gives nothing rebuilt; a sheet and its screen edited together are refused.</li></ul> |
 | `test_exepack.py` | executable strings in place, relocation inside a run with pointers rewritten, and every blocker |
-| `test_patches.py` | <ul><li>BPS and VCDIFF made by the toolkit and decoded by a second decoder written separately from the format documents (RFC 3284, with address caches and the default code table);</li><li>hand-made vectors;</li><li>a patch larger than one VCDIFF window;</li><li>`xdelta3 -d` when installed.</li></ul> |
+| `test_patches.py` | <ul><li>BPS and VCDIFF made by the toolkit and decoded by a second decoder written separately from the format documents (RFC 3284, with address caches and the default code table);</li><li>hand-made vectors;</li><li>a patch larger than one VCDIFF window;</li><li>`xdelta3 -d` when installed;</li><li>a made-up ROM: changed files placed in the room they free, without passing the original size.</li></ul> |
+| `test_readers.py` | <ul><li>executable strings that follow a data field or an ASCII name, full-width text, strings with no pointer;</li><li>machine code that looks like a short text, a pointer into the middle of a text.</li></ul> |
 | `test_translator_tools.py` | progress, repeated translations, glossary file and check, speaker inference |
 | `test_consolidation.py` | One test or more per point fixed in 2.1.1:<ul><li>a string with a direct pointer and an `ADR`; Thumb look-alikes inside text;</li><li>mixed encodings; original bytes, terminator, alignment, overlap, unencodable characters;</li><li>substitutions swapped between branches of a condition or a choice;</li><li>widest branch with substitutions;</li><li>optional TSV provenance (column, side file, conflicts, plain TSV);</li><li>mixed or leftover extractions, step 00 refusal;</li><li>stale reports after an error; all-or-nothing delivery of step 15.</li></ul> |
 | `test_docs_examples.py` | every `python` example of [MODULES.md](MODULES.md) runs |
 | `test_repository.py` | The publication audit, inside the public repository only, on the files git would commit:<ul><li>`.gitignore` blocks every game-file extension and the output folders;</li><li>no game files, ROMs, patches or images outside `docs/img/`;</li><li>no Japanese characters, local paths or e-mail addresses;</li><li>every relative Markdown link resolves.</li></ul>Also: empty reports with provenance. |
 
-Result of this version: 101 tests, run on Windows with Python 3.13 (73 in 2.1.0).
+Result of this version: 116 tests, run on Windows with Python 3.13 (101 in 2.1.1).
 
 - In the maintainers' working folder, 6 are skipped: the 5 publication-audit tests, which run only inside the
   repository, and the xdelta3 test.
@@ -45,9 +46,10 @@ python -X utf8 -B tools/16_ida_e_volta.py --rom="D:\dumps\mm2r.nds"          # ~
 Everything happens in memory except a temporary extraction, deleted at the end. Result in
 `saida/ida_e_volta/resultado.json`.
 
-Result of 2.1.1 on the Japanese ROM: `ok: true`, 0 failures. Rebuild with no change identical; 1,011/1,011 text files
-identical; 720 `NCPS` members; 30,924 strings pseudo-translated, 25,523 read back right and 0 wrong (see below);
-7,448 `.NAM` reference fields followed; 86 executable runs relocated, 1,490 pointers followed (3,080 s).
+Result of 2.1.2 on the Japanese ROM: `ok: true`, 0 failures. Rebuild with no change identical; 1,011/1,011 text files
+identical; 720 `NCPS` members; 30,953 strings pseudo-translated, 25,552 read back right and 0 wrong (see below);
+7,448 `.NAM` reference fields followed; 72 executable runs relocated, 1,438 pointers followed (3,101 s).
+The new ROM has 66,758,732 bytes: it fits the 64 MiB of the original chip (2.1.1 gave 70,072,782 bytes for the same test).
 
 | Part | Check | What it proves |
 |---|---|---|
@@ -60,7 +62,7 @@ identical; 720 `NCPS` members; 30,924 strings pseudo-translated, 25,523 read bac
 
 ### Why "pseudo-translated" and "read back" give different numbers
 
-Part B pseudo-translates 30,924 strings: every text except 587 in development files, 263 script lookup keys and
+Part B pseudo-translates 30,953 strings: every text except 587 in development files, 263 script lookup keys and
 38 suspicious executable strings. They are checked in three ways, and `read_back_breakdown` in the result counts
 each:
 
@@ -74,17 +76,17 @@ On the Japanese ROM (`read_back_breakdown`):
 
 | How it is checked | Strings |
 |---|---:|
-| compared directly at their key (translated and untranslated) | 25,298 |
+| compared directly at their key (translated and untranslated) | 25,327 |
 | MSG shop-window names, compared in order | 225 |
-| = "read back" | **25,523** |
+| = "read back" | **25,552** |
 | `.NAM` strings with a known reference, checked through 7,448 reference fields | 5,727 |
 | in development files, not part of the game | 562 |
 
-So 25,523 is not "30,924 minus failures": it counts a different set. Every pseudo-translated string is covered by
+So 25,552 is not "30,953 minus failures": it counts a different set. Every pseudo-translated string is covered by
 one of the rows above.
 
 The pseudo-translation keeps every code that the step 14 checks parse (choices with their parentheses and commas,
-conditions, substitutions, printf formats), and all 30,924 entries pass those checks before the build.
+conditions, substitutions, printf formats), and all 30,953 entries pass those checks before the build.
 
 ## 3. In game (by people)
 

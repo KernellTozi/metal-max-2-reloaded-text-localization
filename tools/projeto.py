@@ -126,13 +126,15 @@ RUIDO_REVISADO = (
 RUIDO_TRECHOS = {
     'rom/sys/arm9.bin': (0xa718, 0x6193c, 0x670c4, 0x7dd34, 0xb2f54, 0xb744a, 0x104e52, 0x105d7c, 0x1069ee, 0x107f90,
                          0x10909a, 0x109718, 0x10f4b0, 0x1109d0, 0x111970, 0x117a6a, 0x117cdc, 0x117eb4, 0x118568,
-                         0x1185bc, 0x118806, 0x118dd2, 0x10907a, 0x11a7c4),
+                         0x1185bc, 0x118806, 0x118dd2, 0x10907a, 0x11a7c4, 0x105d5c),
     'child/rom/sys/arm9.bin': (0x6ff4, 0x506de, 0x526c8, 0x57a70),
 }
 # Strings do executável SEM ponteiro direto que, revisadas, são ruído (não exportar). Deslocamento no arquivo.
-EXE_RUIDO = {'rom/sys/arm9.bin': (0x118B5A, 0x11965E), 'child/rom/sys/arm9.bin': (0x5823A,)}
+# ASCII (nomes, modos de fopen, formatos) lido como UTF-16: 'Shop', '...Outer', '...rom', '*iii', 'P02P01@'.
+EXE_RUIDO = {'rom/sys/arm9.bin': (0x118B5A, 0x11965E, 0x105D5C, 0x10667C, 0x110B00, 0x1178E8, 0x11843A, 0x118444),
+             'child/rom/sys/arm9.bin': (0x5823A, 0x57FF6)}
 # Strings reais SEM ponteiro direto que o filtro automático recusa (kanji raro do JIS nível 2, sem kana).
-EXE_ACEITAR = {'rom/sys/arm9.bin': (0x113482, 0x113522, 0x11466e)}
+EXE_ACEITAR = {'rom/sys/arm9.bin': (0x113482, 0x113522, 0x11466e, 0x10676c)}   # o último: 2 kana e um algarismo, depois de um campo
 
 # Resíduos (passo 6): regras extras do jogo, antes das padrão. (função(registro) -> bool, visibilidade, motivo)
 from textdoc.residuos import regra  # noqa: E402

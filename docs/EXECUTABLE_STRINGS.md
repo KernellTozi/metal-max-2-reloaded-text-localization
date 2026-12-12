@@ -1,12 +1,12 @@
 # Strings in the executables: references and relocation
 
-The game program has 1,823 strings outside the data files:
+The game program has 1,852 strings outside the data files:
 
 | Program | Strings | Encoding |
 |---|---:|---|
-| ARM9 (main executable, BLZ-compressed) | 1,330 | UTF-16LE; a few Shift-JIS |
-| ARM9 overlays 0–8 (all load at `0x02274CC0`) | 94 | UTF-16LE |
-| Download Play child ARM9 | 399 | UTF-16LE; Shift-JIS frog-race names |
+| ARM9 (main executable, BLZ-compressed) | 1,343 | UTF-16LE; a few Shift-JIS |
+| ARM9 overlays 0–8 (all load at `0x02274CC0`) | 107 | UTF-16LE |
+| Download Play child ARM9 | 402 | UTF-16LE; Shift-JIS frog-race names |
 
 They are exported by `tools/02_exportar.py` (category `executavel`). `tools/05_verificacao_profunda.py` tells how
 the code reaches each one. `kit/exepack.py` lets a translation make a string **longer** in some cases.
@@ -25,9 +25,9 @@ starting at address *A*, it looks for:
 | `inside_block` | no reference to *A*; the first string of its contiguous block is referenced: base + offset, or a fixed-size record | no |
 | `none` | nothing found | no |
 
-Result on the Japanese ROM (step 05): **1,807 `direct`, 14 `inside_block`, 2 `none`.**
-6 of the 1,807 strings also have another kind of reference (step 05 column `todos_os_tipos`); they are never moved.
-The 16 strings without a direct reference carry `info.referencia = sem_ponteiro_direto` in the export.
+Result on the Japanese ROM (step 05): **1,835 `direct`, 16 `inside_block`, 1 `none`.**
+7 of the 1,835 strings also have another kind of reference (step 05 column `todos_os_tipos`); they are never moved.
+The 17 strings without a direct reference carry `info.referencia = sem_ponteiro_direto` in the export.
 
 > Version 2.0 reported 410 strings without a direct pointer. That was wrong. 394 of them do have one: the older
 > reader missed pointers to strings that follow an ASCII identifier ending in a single NUL byte (for example
@@ -95,11 +95,11 @@ On the Japanese ROM, part C of `tools/16_ida_e_volta.py` does the following:
 
 | Result | Value |
 |---|---:|
-| Runs laid out again | 86 (1,057 strings) |
-| Pointers rewritten | 803 (ARM9 + overlays), 470 (child) |
-| Pointers followed after the rebuild that reach the expected text | 1,490 of 1,490 |
+| Runs laid out again | 72 (1,021 strings) |
+| Pointers rewritten | 775 (ARM9 + overlays), 468 (child) |
+| Pointers followed after the rebuild that reach the expected text | 1,438 of 1,438 |
 | Bytes changed outside the rewritten runs and pointer words | 0 |
-| Runs refused by a blocker | 22 |
+| Runs refused by a blocker | 25 |
 | Runs where the test's own longer text did not fit | 3 |
 | ROM rebuilt (ARM9 BLZ into its original size), files read back identical | yes |
 
@@ -110,7 +110,8 @@ overlap, characters that the encoding cannot hold).
 
 Version 2.1.0 relocated 87 runs (1,092 strings, 1,525 pointers). In 2.1.1 one more run is blocked: step 05 now
 lists every kind of reference, and 6 strings have a direct pointer **and** another kind (an `ADR` or an unaligned
-reference), which 2.1.0 did not see.
+reference), which 2.1.0 did not see. 2.1.2 knows 29 more strings, so the runs are longer and some have other
+blockers: the table above is the result of this version.
 
 **Pending (gameplay):** whether the screens that show relocated strings display them, and whether any rewritten
 word was data rather than a pointer.

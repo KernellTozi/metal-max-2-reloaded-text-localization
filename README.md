@@ -35,7 +35,7 @@ ROM → extraction → .pot → (your translation) → .po → checks → rebuil
 |---|---|
 | [`docs/`](docs/) | [Tools map](docs/TOOLS_MAP.md) · [Using the modules](docs/MODULES.md) · [File formats](docs/FILE_FORMATS.md) · [Control codes](docs/CONTROL_CODES.md) · [Translation guide](docs/TRANSLATION_GUIDE.md) · [Putting a translation back](docs/REINSERTION.md) · [Graphics](docs/GRAPHICS.md) · [Executable strings](docs/EXECUTABLE_STRINGS.md) · [Tools for translators](docs/TRANSLATOR_TOOLS.md) · [Known issues](docs/KNOWN_ISSUES.md) · [Testing](docs/TESTING.md) · [Text in images](docs/TEXT_IN_IMAGES.md) · [Sources and hashes](docs/SOURCES.md) · [Data dictionary](docs/DATA_DICTIONARY.md) |
 | [`tools/`](tools/) | Python tools (standard library; Pillow only for the optional contact sheets). They unpack the ROM, redo the whole extraction, export gettext templates, check a translation, edit images, rebuild the ROM, make patches and check a translated build for leftovers. `tools/mm2r.py` runs any step by name. Synthetic self-tests in `tools/testes/`, run by GitHub Actions on Windows and Linux. |
-| [`data/`](data/) | The data files, all **without the text**: <ul><li>map of all 32,638 texts (file, key, offset, bytes, pages, codes, script label, hash);</li><li>inventory of the 16,665 files;</li><li>coverage proof;</li><li>control-code census;</li><li>size budgets;</li><li>list of images with text.</li></ul> |
+| [`data/`](data/) | The data files, all **without the text**: <ul><li>map of all 32,667 texts (file, key, offset, bytes, pages, codes, script label, hash);</li><li>inventory of the 16,665 files;</li><li>coverage proof;</li><li>control-code census;</li><li>size budgets;</li><li>list of images with text.</li></ul> |
 
 ### What is *not* included, and how to get it
 
@@ -44,7 +44,7 @@ To respect the rights holders, the Japanese text itself is not published. Runnin
 | Not included | What it is | Created by |
 |---|---|---|
 | `saida/textos_origem/todos.tsv` + one TSV per category | Every text, with its key, offset and notes | `tools/02_exportar.py` |
-| `saida/locale/ja_JP/**/*.pot` | gettext templates ready for Poedit/Weblate (611 files, 32,638 entries) | `tools/03_gerar_pot.py` |
+| `saida/locale/ja_JP/**/*.pot` | gettext templates ready for Poedit/Weblate (613 files, 32,667 entries) | `tools/03_gerar_pot.py` |
 | Transcriptions of the images with Japanese | The words drawn in each image | listed in [`data/texturas_com_texto.tsv`](data/texturas_com_texto.tsv); transcribe from the image itself (`tools/09_folhas_de_contato.py` draws contact sheets) |
 
 Every row of [`data/mapa_de_textos.tsv`](data/mapa_de_textos.tsv) carries a `sha1_texto` hash. It is the SHA-1 of the unescaped text, first 12 hex digits, so you can confirm that your export matches ours line by line.
@@ -63,16 +63,16 @@ The tools and data use Portuguese names (`dialogos`, `chave`, `arquivo`…); [do
 | Name lists (items, enemies, skills, vehicles, NPCs, towns…) | 3,032 | 23,871 | 21 `.NAM` + `NAME_NPC.ARR`, `NAME_TOWN.ARR` |
 | Descriptions and hunting guide | 1,908 | 47,650 | `SETUMEI_*.SET`, `SETUMEI_*.NAM`, `GUIDE_*.NAM` |
 | Staff credits | 450 | 4,859 | `STAFF_LIST.ARR` |
-| Executable strings | 1,823 | 13,599 | ARM9 (1,330), 6 ARM9 overlays (94), Download Play child ARM9 (399) |
+| Executable strings | 1,852 | 14,233 | ARM9 (1,343), 8 ARM9 overlays (107), Download Play child ARM9 (402) |
 | DS menu title | 12 | 348 | banner (6 languages × 2 programs) |
 | Script literals (NPC keys, flags, debug) | 2,182 | 20,511 | `Script/**/*.NUT` (Squirrel 3) |
 | Internal map ID list | 826 | 7,037 (ASCII) | `MAP_INFOA.NAM` |
 | Development notes | 25 | 366 | `.TXT`, `.BAT` |
 | Text in images | 90 images with Japanese (+23 with English, 9 logos) | — | [docs/TEXT_IN_IMAGES.md](docs/TEXT_IN_IMAGES.md) |
 
-- **Total:** 32,638 texts in 611 files (31,812 without the 826 internal map IDs, which are never shown; this is the total that `progress` counts), out of 16,665 files read: 20 loose NitroFS files and executable parts (header, banner, ARM9, ARM7, overlays), 16,640 members of 899 `pack_data.pak` packages, and the 5 files of the Download Play child.
+- **Total:** 32,667 texts in 613 files (31,841 without the 826 internal map IDs, which are never shown; this is the total that `progress` counts), out of 16,665 files read: 20 loose NitroFS files and executable parts (header, banner, ARM9, ARM7, overlays), 16,640 members of 899 `pack_data.pak` packages, and the 5 files of the Download Play child.
 - **Script labels:** the dialogue ID is the CRC32 of an ASCII script label. 8,931 of the 12,478 labels were recovered, so 13,748 of the 19,973 dialogue pages carry the name of the script label that calls them. 1,093 labels were found as text; the others were rebuilt by numeric variation and are marked as inferred ([TRANSLATOR_TOOLS.md](docs/TRANSLATOR_TOOLS.md)).
-- **Control codes:** 81 distinct forms, 7,133 occurrences.
+- **Control codes:** 81 distinct forms, 7,136 occurrences.
 - **Window:** 99% of dialogue pages have at most 3 lines of 17 full-width characters.
 
 ## How we checked that nothing was left out
@@ -83,7 +83,7 @@ The tools and data use Portuguese names (`dialogos`, `chave`, `arquivo`…); [do
    - 16,422 files match exactly.
    - 243 files without a reader were reviewed one by one, mostly collision (`.COL`), camera (`.TCP`) and animation (`.ADB`) data. Their fragments are binary data that happens to look like kanji.
 4. A deeper pass (`tools/05_verificacao_profunda.py`) re-scanned the 16,664 files and found 5,790 compressed blocks embedded in other files. It also searched the 11 executables for strings in other encodings. It found nothing new: only text already exported and binary noise.
-5. **Coverage by byte ranges** (`tools/12_auditoria_cobertura.py`): character counts alone could match by chance, so every exported record is read back at its offset (32,638 of 32,638 identical), the exported byte ranges are merged, and every Japanese character the raw scan finds outside them must be in a reviewed file or a reviewed span. Result, over the 851 files where the raw scan finds Japanese-looking characters: 610 proven by ranges, 241 binary files reviewed as noise (estimated, by format), 0 unexplained. What is actually **shown** in game (script literals, executable strings without a direct pointer) still depends on playing: see [KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md).
+5. **Coverage by byte ranges** (`tools/12_auditoria_cobertura.py`): character counts alone could match by chance, so every exported record is read back at its offset (32,667 of 32,667 identical), the exported byte ranges are merged, and every Japanese character the raw scan finds outside them must be in a reviewed file or a reviewed span. Result, over the 851 files where the raw scan finds Japanese-looking characters: 610 proven by ranges, 241 binary files reviewed as noise (estimated, by format), 0 unexplained. What is actually **shown** in game (script literals, executable strings without a direct pointer) still depends on playing: see [KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md).
 6. Text drawn in images has no bytes to find, so all 12,498 images were inspected visually through contact sheets: 12,309 3D textures (`.TEX`) plus the 2D `NCGR`/`NSCR` screens ([docs/TEXT_IN_IMAGES.md](docs/TEXT_IN_IMAGES.md)).
 
 ## Quick start
@@ -131,7 +131,7 @@ The same steps by name: `python -X utf8 -B tools/mm2r.py help`.
 ## The things translators miss most
 
 1. **Choices are text inside a control code.** `$WSB(…,…)` and `$WSA(…,…,…)` show their arguments as menu options: translate them, keep the commas.
-2. **The executable has 1,823 strings**, many of them in screens with no data file: options menu, save/load, naming screen, shops, minigames, Download Play. Japanese names in the frog-race minigame are **Shift-JIS** fixed-size fields, not UTF-16.
+2. **The executable has 1,852 strings**, many of them in screens with no data file: options menu, save/load, naming screen, shops, minigames, Download Play. Japanese names in the frog-race minigame are **Shift-JIS** fixed-size fields, not UTF-16.
 3. **The Download Play child program** (`child.srl`, inside the cartridge) has its own executable with 399 strings and its own banner title.
 4. **Many labels are pictures, not text** (edit them with `tools/17_graficos.py`):
    - the battle command list and the field menu column;

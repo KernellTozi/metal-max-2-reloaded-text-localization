@@ -2,11 +2,15 @@
 
 Run from the tools folder:  python -X utf8 -B -m unittest discover -s testes -v
 """
+import contextlib
+import importlib
+import io
 import struct
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -187,6 +191,65 @@ class Screens(unittest.TestCase):
         cols[1] = (0, 0, 255, 255)
         n.set_colors(cols)
         self.assertEqual(gfx.Nclr(n.build()).colors[1], (0, 0, 255, 255))
+
+
+class Step17(unittest.TestCase):
+    """export -> edit -> import through the command, on a small made-up package."""
+    KEY = 'pak/a.pak/'
+
+    def setUp(self):
+        self.g17 = importlib.import_module('17_graficos')
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.dir = Path(self.tmp.name)
+        pack = self.dir / 'src/a.pak'
+        pack.mkdir(parents=True)
+        tiles = [[0] * 64, [1] * 64, [k % 3 for k in range(64)]]         # value 0 = transparent
+        # the first colour of the palette is not black: the PNG keeps it for transparent pixels
+        (pack / '000_S.NCLR').write_bytes(make_nclr([(0, 255, 0)] + PAL16[1:]))
+        (pack / '001_S.NCGR').write_bytes(make_ncgr(tiles))
+        (pack / '002_S.NSCR').write_bytes(make_nscr(16, 16, [1, 2, 2 | 1 << 10, 0]))
+        for name, value in (('fontes', lambda: {'pak': self.dir / 'src'}), ('manifesto', lambda fs: {}),
+                            ('proveniencia', lambda fs: {}),
+                            ('similar', lambda name, names: names[0] if names else None)):
+            m = mock.patch.object(self.g17, name, value)
+            m.start()
+            self.addCleanup(m.stop)
+        self.assertEqual(self.run17('cmd_export', ['pak/*'], {'--to': self.dir / 'png'}), 0)
+
+    def run17(self, command, args, opt):
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            code = getattr(self.g17, command)(args, opt)
+        self.out = out.getvalue()
+        return code
+
+    def paint(self, name, at, color):
+        p = self.dir / 'png' / (self.KEY + name + '.png')
+        im = png.read(p)
+        im.rgba[at] = color + (255,)
+        png.write_rgba(p, im.width, im.height, im.rgba)
+
+    def imported(self):
+        to = self.dir / 'new'
+        code = self.run17('cmd_import', [str(self.dir / 'png')], {'--to': to})
+        return code, sorted(p.name for p in to.rglob('*') if p.is_file() and p.suffix != '.json')
+
+    def test_nothing_edited_rebuilds_nothing(self):
+        self.assertEqual(self.imported(), (0, []))
+
+    def test_edited_screen(self):
+        self.paint('002_S.NSCR', 0, (255, 255, 255))
+        self.assertEqual(self.imported(), (0, ['001_S.NCGR', '002_S.NSCR']))
+
+    def test_edited_sheet_leaves_the_screens_alone(self):
+        self.paint('001_S.NCGR', 8, (255, 255, 255))
+        self.assertEqual(self.imported(), (0, ['001_S.NCGR']))
+
+    def test_sheet_and_screen_both_edited_is_refused(self):
+        self.paint('001_S.NCGR', 8, (255, 255, 255))
+        self.paint('002_S.NSCR', 0, (255, 255, 255))
+        self.assertEqual(self.imported(), (1, []))
+        self.assertIn('both edited', self.out)
 
 
 if __name__ == '__main__':

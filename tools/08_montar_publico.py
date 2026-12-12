@@ -14,6 +14,7 @@ necessária. Sai com código 1 se achar qualquer conteúdo proibido — nesse ca
 from pathlib import Path
 import collections
 import hashlib
+import json
 import re
 import shutil
 import sys
@@ -24,6 +25,14 @@ from textdoc.alfabetos import PERFIS
 PUB = RAIZ / 'repositorio'
 TXT = RAIZ / (RAIZ.name.replace('_TEXTOS', '') + '_texto_original')
 ABREVIA = re.compile(r'\(.*\)$')
+
+
+def copiar_json(de, para):
+    """Copia um relatório sem as pastas do seu disco (_provenance.source.folders)."""
+    d = json.loads(de.read_text(encoding='utf-8'))
+    if isinstance(d, dict):
+        d.get('_provenance', {}).get('source', {}).pop('folders', None)
+    para.write_text(json.dumps(d, ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
 
 
 def main():
@@ -43,7 +52,7 @@ def main():
     R.gravar(dados / 'mapa_de_textos.tsv', mapa, campos=list(mapa[0]))
     for n in ('cobertura.tsv', 'medidas.json', 'resumo.json'):
         if (SAIDA / 'textos_origem' / n).exists():
-            shutil.copy2(SAIDA / 'textos_origem' / n, dados / n)
+            (copiar_json if n.endswith('.json') else shutil.copy2)(SAIDA / 'textos_origem' / n, dados / n)
     cods = list(R.ler(SAIDA / 'textos_origem/codigos_controle.tsv', desescapar=False)) if (SAIDA / 'textos_origem/codigos_controle.tsv').exists() else []
     ag = collections.OrderedDict()
     for c in cods:
@@ -57,7 +66,7 @@ def main():
         linhas = [{k: v for k, v in l.items() if k != 'amostra'} for l in R.ler(inv, desescapar=False)]
         R.gravar(dados / 'inventario_arquivos.tsv', linhas, campos=list(linhas[0]))
     if (SAIDA / 'volumes.json').exists():
-        shutil.copy2(SAIDA / 'volumes.json', dados / 'volumes.json')
+        copiar_json(SAIDA / 'volumes.json', dados / 'volumes.json')
     for extra in getattr(P, 'DADOS_PUBLICOS_EXTRAS', ()):
         # tabelas já sem texto do jogo geradas por ferramentas do projeto (ex.: texturas com texto)
         if (RAIZ / extra).exists():

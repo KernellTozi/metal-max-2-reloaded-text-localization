@@ -34,4 +34,4 @@ def barras(titulo: str, dados: list[tuple[str, list[float]]], series: list[str],
         s.append(f'<text x="20" y="{H - 12 - 16 * (len(rod) - 1 - i)}" fill="#57606a">{escape(r.rstrip(".") + ".")}</text>')
     s.append('</svg>')
     Path(arquivo).parent.mkdir(parents=True, exist_ok=True)
-    Path(arquivo).write_text('\n'.join(s), encoding='utf-8')
+    Path(arquivo).write_text('\n'.join(s), encoding='utf-8', newline='\n')

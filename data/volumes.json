@@ -1,10 +1,21 @@
 {
+ "_provenance": {
+  "tool": "07_volumes.py",
+  "toolkit_version": "2.1.2",
+  "generated_utc": "2026-12-12T00:46:00Z",
+  "source": {
+   "rom_sha256": "72bc78befd3005901fce222ab10d30171ef0757ed87f05509a16b78823f1c528",
+   "manifest_sha256": "6e3cb01b09b90299c728576671a5e1495c98eed051ae4b5694b81fced5584bca",
+   "code": "TMXJ",
+   "title": "METALMAX2R"
+  }
+ },
  "original": {
   "executavel": {
-   "registros": 1820,
-   "caracteres": 13599,
-   "bytes_utf8": 39803,
-   "restos_origem": 11451
+   "registros": 1849,
+   "caracteres": 14233,
+   "bytes_utf8": 41697,
+   "restos_origem": 11972
   },
   "menu_interface": {
    "registros": 12,

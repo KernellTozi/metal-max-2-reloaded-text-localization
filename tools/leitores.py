@@ -327,10 +327,20 @@ def _exe(origem, arquivo):
     return EXECUTAVEIS.get(f'{origem}/{arquivo}')
 
 
+_JIS2_REAIS = '燐痺雹榴墟咆哮'          # kanji do JIS nível 2 que aparecem de verdade nos textos Shift-JIS do executável
+_OK_ABRE = re.compile(r'[$@%(\[0-9]')         # ASCII com que um texto do jogo pode começar
+
+
+def _largura_cheia(t):
+    """Só letras, algarismos e sinais de largura cheia (3+), com espaços: 'ＮＯ ＤＡＴＡ', '０１２３…'."""
+    return len(re.findall('[０-９Ａ-Ｚａ-ｚ]', t)) >= 3 and all('！' <= c <= '～' or c in ' \u3000\n' for c in t)
+
+
 def ler_executavel(origem, arquivo, b):
     cfg = _exe(origem, arquivo)
     base = cfg['base']
     ptr = _ponteiros(cfg['grupo'])
+    ruido = set(getattr(P, 'EXE_RUIDO', {}).get(f'{origem}/{arquivo}', ()))
     out = []
     i = 0
     while i < len(b) - 2:                       # UTF-16 alinhado em 2, depois de NUL, apontado por ponteiro
@@ -342,7 +352,7 @@ def ler_executavel(origem, arquivo, b):
                 t = b[i:j].decode('utf-16le')
             except UnicodeDecodeError:
                 t = ''
-            if t and _OK.match(t) and contar(t, PERFIL):
+            if t and i not in ruido and _OK.match(t) and contar(t, PERFIL):
                 if not _identificador_ascii(t):
                     # A pointer points here: keep the whole string. Flag what still looks odd (one character,
                     # ASCII letters between Japanese) so that the import step refuses to change it unconfirmed.
@@ -354,7 +364,7 @@ def ler_executavel(origem, arquivo, b):
                     # An ASCII identifier read as UTF-16 ('sqobject.h'); sometimes Japanese text follows right
                     # after its NUL (an ASCII name, then a Japanese word): export only that part.
                     ped = _pedacos_plausiveis(b[i:j], 'utf-16le')
-                    if ped and ped[0][0]:
+                    if ped and ped[0][0] and i + ped[0][0] not in ruido:
                         o2, t2 = ped[0]
                         info = dict(codificacao='utf-16le')
                         if base + i + o2 not in ptr:
@@ -364,15 +374,71 @@ def ler_executavel(origem, arquivo, b):
                 i = j + 2
                 continue
         i += 2
+    ocupado = bytearray(len(b))
+
+    def ocupar(r, enc='utf-16le'):
+        n = len(r.texto.encode('cp932' if enc == 'shift_jis' else 'utf-16le'))
+        ocupado[r.deslocamento:r.deslocamento + n] = b'\1' * n
+    for r in out:
+        ocupar(r)
+    # Textos UTF-16 cujo começo não vem depois de dois NUL: depois de uma string de bytes que termina num só NUL, ou
+    # depois de um campo de uma tabela (u16, ponteiro). Só com ponteiro direto para o início e aparência de texto.
+    # (Exigir NUL antes escondeu 36 textos reais até a v2.1.1.)
+    for i in range(2, len(b) - 1, 2):
+        if base + i in ptr and not ocupado[i] and i not in ruido:
+            try:
+                t, _ = _u16z(b, i)
+            except (UnicodeDecodeError, FormatoInvalido):
+                continue
+            # um ponteiro de outro overlay (todos usam o mesmo endereço) pode cair no meio de um texto: fica o inteiro
+            k = i
+            while k >= 2 and b[k - 2:k] != b'\0\0':
+                k -= 2
+            if k < i and _boa(b[k:i].decode('utf-16le', 'replace') + t):
+                continue
+            if _boa(t) and not _identificador_ascii(t):
+                out.append(Registro('executavel', origem, arquivo, f'0x{base + i:08X}', t, i, info=dict(codificacao='utf-16le')))
+                ocupar(out[-1])
+    # Textos Shift-JIS misturados com ASCII (mensagens de erro do interpretador de scripts, lista do teste de som):
+    # entre NULs, decodificam inteiros, só kanji comuns e sem kana de meia largura (código de máquina lido como texto).
+    for m in re.finditer(rb'(?<=\x00)[^\x00]{4,}(?=\x00)', b):
+        i = m.start()
+        if any(ocupado[i:m.end()]) or i in ruido:
+            continue
+        try:
+            t = m.group().decode('cp932')
+        except UnicodeDecodeError:
+            continue
+        if re.search(r'[ -~]', t) and _OK.match(t) and not re.search(r'[｡-ﾟ]', t) and contar(t, PERFIL) >= 2 \
+                and all(_jis1(c) or c in _JIS2_REAIS for c in t if '一' <= c <= '鿿'):
+            info = dict(codificacao='shift_jis', desenvolvimento=True)
+            if base + i not in ptr:
+                # sem ponteiro, 2 ou 3 caracteres japoneses seguidos podem ser só código de máquina: exige 4
+                if not re.search(r'[぀-ヿ一-鿿ー]{4}', t):
+                    continue
+                info['referencia'] = 'sem_ponteiro_direto'
+            out.append(Registro('executavel', origem, arquivo, f'0x{base + i:08X}', t, i, info=info))
+            ocupar(out[-1], 'shift_jis')
+    # E os que não têm ponteiro direto para o início: o maior fim de trecho, até o NUL, só com caracteres de texto.
+    from textdoc.varredura import finais_de_texto
+    for i, t in finais_de_texto(b, _jis1):
+        if i % 2 == 0 and i not in ruido and not any(ocupado[i:i + 2 * len(t)]) and (_boa(t) or _largura_cheia(t)) \
+                and not _identificador_ascii(t) \
+                and (any('぀' <= c <= 'ヿ' for c in t) or _largura_cheia(t)):
+            while t[0] < '\x80' and not _OK_ABRE.match(t):      # letra ASCII colada antes do texto (um campo)
+                t, i = t[1:], i + 2
+            if base + i in ptr or contar(t, PERFIL) >= 3 or _largura_cheia(t):
+                info = dict(codificacao='utf-16le')
+                if base + i not in ptr:
+                    info['referencia'] = 'sem_ponteiro_direto'
+                out.append(Registro('executavel', origem, arquivo, f'0x{base + i:08X}', t, i, info=info))
+                ocupar(out[-1])
     # Segunda passada: strings com forma de string que NENHUM ponteiro direto aponta. Podem ser lidas por
     # base + índice, por tabelas de deslocamentos, ou não ser usadas. A auditoria por intervalos (passo 12)
-    # mostrou que existiam (ex.: nomes de lojas em Shift-JIS no overlay 6, nomes de mapas do Download Play).
+    # mostra se sobrou alguma.
     # Saem com info.referencia = 'sem_ponteiro_direto' só se nenhum u32 alinhado apontar para elas — uso no jogo a
     # confirmar (o passo 5 mostra se estão dentro de um bloco referenciado: base + deslocamento).
     from textdoc.varredura import regioes_com_forma_de_string
-    ocupado = bytearray(len(b))
-    for r in out:
-        ocupado[r.deslocamento:r.deslocamento + len(r.texto.encode('utf-16le'))] = b'\1' * len(r.texto.encode('utf-16le'))
     # Real strings the automatic filter rejects (rare kanji of JIS level 2, no kana), reviewed by hand.
     for o in getattr(P, 'EXE_ACEITAR', {}).get(f'{origem}/{arquivo}', ()):
         t, fim = _u16z(b, o)
@@ -388,10 +454,9 @@ def ler_executavel(origem, arquivo, b):
         if any(ocupado[ini:fim]):
             continue
         codec = cods[0]
-        ruido = set(getattr(P, 'EXE_RUIDO', {}).get(f'{origem}/{arquivo}', ()))
         for o, t in _pedacos_plausiveis(b[ini:fim], codec):
             o += ini
-            if o in ruido:
+            if o in ruido or (codec == 'utf-16le' and base + o not in ptr and _identificador_ascii(t)):
                 continue
             enc = 'utf-16le' if codec == 'utf-16le' else 'shift_jis'
             # A string found by its shape can still have a direct pointer (e.g. it follows an ASCII name that ends
@@ -404,7 +469,11 @@ def ler_executavel(origem, arquivo, b):
 
 
 def _identificador_ascii(t):
-    """True when most 'kanji' are two printable ASCII bytes (an ASCII name read as UTF-16LE)."""
+    """True when most 'kanji' are two printable ASCII bytes (an ASCII name read as UTF-16LE).
+    Hiragana from U+3041 to U+307E are also such a pair ('A0'…'~0'): a sentence with several kana is text."""
+    kana = sum('぀' <= c <= 'ヿ' for c in t)
+    if kana >= 3 and kana * 2 >= len(t.strip()):
+        return False
     cjk = [c for c in t if ord(c) >= 0x100]
     par = [c for c in cjk if 0x20 <= ord(c) & 0xFF < 0x7F and 0x20 <= ord(c) >> 8 < 0x7F]
     return len(par) >= 2 and len(par) * 2 >= len(cjk)

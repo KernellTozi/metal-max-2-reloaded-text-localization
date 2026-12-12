@@ -1,4 +1,15 @@
 {
+ "_provenance": {
+  "tool": "04_codigos_e_medidas.py",
+  "toolkit_version": "2.1.2",
+  "generated_utc": "2026-12-12T00:43:43Z",
+  "source": {
+   "rom_sha256": "72bc78befd3005901fce222ab10d30171ef0757ed87f05509a16b78823f1c528",
+   "manifest_sha256": "6e3cb01b09b90299c728576671a5e1495c98eed051ae4b5694b81fced5584bca",
+   "code": "TMXJ",
+   "title": "METALMAX2R"
+  }
+ },
  "varredura_candidatos": {
   "registros": 1487,
   "max_linhas_pagina": 6,
@@ -9,12 +20,12 @@
   "chars_linha_moda": 3
  },
  "executavel": {
-  "registros": 1823,
+  "registros": 1852,
   "max_linhas_pagina": 15,
-  "linhas_pagina_p99": 8,
+  "linhas_pagina_p99": 9,
   "linhas_pagina_moda": 1,
   "max_chars_linha": 108,
-  "chars_linha_p99": 21,
+  "chars_linha_p99": 22,
   "chars_linha_moda": 4
  },
  "menu_interface": {

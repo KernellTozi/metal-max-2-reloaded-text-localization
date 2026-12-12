@@ -206,7 +206,7 @@ def trechos_com_forma_de_string(b: bytes, sjis: bool = True) -> bytes:
     controle (exceto quebra de linha) nem substitutos; (2) Shift-JIS entre bytes NUL, que decodifica do começo ao
     fim. DEVOLVE TUDO EM UTF-16LE (o Shift-JIS é convertido), trechos separados por NUL: na cobertura, deixe só a
     busca UTF-16 ligada para esses arquivos (SJIS_EM falso). Em binários de código (ARM, MIPS…) a varredura comum acha centenas de falsos
-    'textos' no meio das instruções; string de verdade sempre termina em NUL, então fica. Lição do MM2R (DS)."""
+    'textos' no meio das instruções; string de verdade sempre termina em NUL, então fica."""
     out = bytearray()
     i, n = 0, len(b) - len(b) % 2
     while i < n:                                   # UTF-16
@@ -230,6 +230,42 @@ def trechos_com_forma_de_string(b: bytes, sjis: bool = True) -> bytes:
             if all(c == '\n' or ord(c) >= 0x20 for c in t):
                 out += b'\0' + m.group() + b'\0'
     return bytes(out)
+
+
+_TEXTO = re.compile(r'[ -~\n\u3000-\u30ff\uff01-\uff9f\u2010-\u2026\u2190-\u2193\u203b\u25a0-\u25cf\u2605\u2606\u00d7\u00f7\u2212\u301c]')
+
+
+def finais_de_texto(b: bytes, kanji_comum=None):
+    """Rede de segurança dos executáveis: para cada NUL UTF-16 (nos DOIS alinhamentos), o maior trecho logo antes dele
+    formado só por caracteres de texto: [(deslocamento, texto)], com 2+ caracteres japoneses.
+
+    regioes_com_forma_de_string só enxerga o que vem depois de outro NUL e decodifica inteiro; um texto colado depois
+    de um campo de tabela (u16, ponteiro) fica invisível para ela e para quem confere com ela. Lição do MM3 (DS)."""
+    import struct
+    comum = kanji_comum or (lambda c: True)
+    out = []
+    for al in (0, 1):
+        n = (len(b) - al) // 2
+        u = struct.unpack_from(f'<{n}H', b, al)
+        i = 0
+        while i < n:
+            if not u[i]:
+                i += 1
+                continue
+            j = i
+            while j < n and u[j]:
+                j += 1
+            k = j
+            while k > i and not 0xD800 <= u[k - 1] < 0xE000 and \
+                    (_TEXTO.match(chr(u[k - 1])) or (0x4E00 <= u[k - 1] <= 0x9FFF and comum(chr(u[k - 1])))):
+                k -= 1
+            t = ''.join(map(chr, u[k:j]))
+            # 2+ kana/kanji, ou 3+ letras/algarismos de largura cheia ("ＮＯ ＤＡＴＡ" colado depois de um ponteiro)
+            if sum('\u3041' <= c <= '\u30ff' or '\u4e00' <= c <= '\u9fff' for c in t) >= 2 or \
+                    sum(c.isalnum() and '\uff10' <= c <= '\uff5a' for c in t) >= 3:
+                out.append((al + 2 * k, t))
+            i = j + 1
+    return out
 
 
 def regioes_com_forma_de_string(b: bytes, sjis: bool = True):
@@ -257,4 +293,22 @@ def regioes_com_forma_de_string(b: bytes, sjis: bool = True):
                 continue
             if all(c == '\n' or ord(c) >= 0x20 for c in t):
                 out.append((m.start(), m.end(), ['cp932']))
+    # textos colados depois de um campo (sem NUL antes): só os que nenhum trecho acima cobre
+    ja = bytearray(len(b))
+    for a, z, _ in out:
+        ja[a:z] = b'\1' * (z - a)
+    for o, t in finais_de_texto(b, _comum_ja):
+        z = o + 2 * len(t)
+        kana = sum('\u3041' <= c <= '\u30ff' for c in t)
+        if kana >= 2 and not any(ja[o:z]):
+            out.append((o, z, ['utf-16le']))
     return out
+
+
+def _comum_ja(c: str) -> bool:
+    """Kanji do JIS nível 1."""
+    try:
+        x = c.encode('cp932')
+    except UnicodeEncodeError:
+        return False
+    return len(x) == 2 and 0x889F <= (x[0] << 8 | x[1]) <= 0x9872

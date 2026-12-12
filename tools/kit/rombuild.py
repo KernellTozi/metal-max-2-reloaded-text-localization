@@ -13,8 +13,11 @@ What is written where (nothing else in the ROM changes; verified at the end):
   not fit (has not happened with in-place text edits: the compressor here beats the original by several KiB).
 - Overlays: recompressed to their original size when possible (flags untouched); otherwise stored
   uncompressed (flag bit 24 cleared, size field 0) as a resized file.
-- Files whose size changes are appended at the end of the ROM on 0x200 boundaries and their FAT entry is
-  updated. Then: header 0x80 (used size), 0x14 (capacity), 0x15E (header CRC16).
+- Files whose size changes are written after the used area, on 0x200 boundaries, and their FAT entry is updated.
+  Then: header 0x80 (used size), 0x14 (capacity), 0x15E (header CRC16).
+- This game fills its 64 MiB chip almost completely (about 674 KiB free): when the moved files would pass the size
+  of the original ROM, they are placed again using the room that they left as well (place_files). Only if they still
+  do not fit does the ROM grow past the original size; the report then says so (`larger_than_the_original_chip`).
 - child.srl: rebuilt the same way, then stored as a resized file. Its RSA signature (the 0x88 bytes after the
   used size, needed for DS Download Play on real hardware) cannot be recomputed and is kept as it was.
 """
@@ -33,6 +36,42 @@ def crc16(data, crc=0xFFFF):
         for _ in range(8):
             crc = (crc >> 1) ^ (0xA001 if crc & 1 else 0)
     return crc
+
+
+def place_files(sizes: dict, old_used: int, limit: int, freed: list, align: int = 0x200):
+    """Where to write the files that changed size: {id: start}.
+    sizes = {id: new size}; old_used = end of the used area; limit = size of the original ROM; freed = [(start, end)]
+    ranges that those files occupied (up to the next file). First choice: one after the other after the used area, so
+    that nothing that was there changes. If that passes `limit`: the largest file first, each one into the smallest
+    hole where it fits (freed ranges and the end of the ROM); what does not fit goes after everything else."""
+    def up(x):
+        return -(-x // align) * align
+    pos, plain = up(old_used), {}
+    for k, n in sizes.items():
+        plain[k] = pos
+        pos = up(pos + n)
+    if not sizes or max(plain[k] + n for k, n in sizes.items()) <= limit:
+        return plain
+    holes = []
+    for a, z in sorted(freed) + [(old_used, limit)]:
+        if holes and a <= holes[-1][1]:
+            holes[-1][1] = max(z, holes[-1][1])
+        else:
+            holes.append([a, z])
+    out, late = {}, []
+    for k, n in sorted(sizes.items(), key=lambda x: -x[1]):
+        fit = [h for h in holes if up(h[0]) + n <= h[1]]
+        if not fit:
+            late.append(k)
+            continue
+        h = min(fit, key=lambda h: h[1] - up(h[0]) - n)
+        out[k] = up(h[0])
+        h[0] = out[k] + n
+    pos = max([old_used, limit] + [out[k] + sizes[k] for k in out])
+    for k in late:
+        out[k] = up(pos)
+        pos = out[k] + sizes[k]
+    return out
 
 
 class Build:
@@ -192,24 +231,44 @@ class Build:
         fat = self.rom.reg['fat']['ini']
         old_used = struct.unpack_from('<I', self.data, 0x80)[0]
         tail = self.data[old_used:]
-        moved = []
+        moved, sizes, freed = [], {}, []
+        # everything that occupies the ROM: a freed file leaves room up to the next one
+        starts = sorted({a['ini'] for a in self.rom.arquivos if a['tam']} | {old_used} |
+                        {r['ini'] for r in self.rom.reg.values() if r['tam']} | ({self.rom.banner} - {0}))
         for fid, data in sorted(file_repl.items()):
             a = self.rom.arquivos[fid]
             if len(data) == a['tam']:
                 out[a['ini']:a['ini'] + a['tam']] = data
                 in_place.append((a['ini'], a['ini'] + a['tam']))
             else:
-                if not moved:
-                    del out[old_used:]
-                start = (len(out) + 0x1FF) & ~0x1FF
-                out += b'\xFF' * (start - len(out)) + data
+                sizes[fid] = len(data)
+                end = a['ini'] + a['tam']
+                nxt = next((s for s in starts if s >= end), end)
+                if a['tam'] and len(set(self.data[end:nxt])) <= 1 and \
+                        not any(b is not a and b['tam'] and b['ini'] < end and a['ini'] < b['ini'] + b['tam']
+                                for b in self.rom.arquivos):
+                    freed.append((a['ini'], nxt))
+        if sizes:
+            # what follows the used area and is not padding is written again after everything: keep its room
+            limit = len(self.data) - (len(tail) if len(set(tail)) > 1 else 0)
+            place = place_files(sizes, old_used, limit, freed)
+            del out[old_used:]
+            for a0, z0 in freed:
+                if any(a0 <= s < z0 for s in place.values()):       # this room is used again: clear the old file
+                    out[a0:z0] = b'\xFF' * (z0 - a0)
+                    in_place.append((a0, z0))
+            for fid, start in sorted(place.items(), key=lambda x: x[1]):
+                data, a = file_repl[fid], self.rom.arquivos[fid]
+                if len(out) < start + len(data):
+                    out += b'\xFF' * (start + len(data) - len(out))
+                out[start:start + len(data)] = data
+                in_place.append((start, start + len(data)))
                 struct.pack_into('<II', out, fat + 8 * fid, start, start + len(data))
                 in_place.append((fat + 8 * fid, fat + 8 * fid + 8))
                 moved.append(dict(file=a['caminho'], old=a['ini'], new=start, old_size=a['tam'], new_size=len(data)))
-        if moved:
             struct.pack_into('<I', out, 0x80, len(out))
-            # what followed the used area: a Download Play RSA signature is kept (now invalid if the ROM
-            # changed); uniform padding is dropped (the result is a 'trimmed' ROM)
+            # what followed the used area: anything but padding is kept (a Download Play RSA signature, now invalid
+            # if the ROM changed); uniform padding is dropped (the result is a 'trimmed' ROM)
             if tail and len(set(tail)) > 1:
                 out += tail
             cap = out[0x14]
@@ -217,7 +276,7 @@ class Build:
                 cap += 1
             out[0x14] = cap
             in_place += [(0x14, 0x15), (0x80, 0x84)]
-            self.report.append(dict(moved_files=moved))
+            self.report.append(dict(moved_files=moved, larger_than_the_original_chip=len(out) > len(self.data)))
         if bytes(out[:0x15E]) != self.data[:0x15E]:
             struct.pack_into('<H', out, 0x15E, crc16(out[:0x15E]))
             in_place.append((0x15E, 0x160))
@@ -233,6 +292,12 @@ class Build:
         for path, data in self.changes.items():
             if new.get(path) != data:
                 raise ValueError(f'readback mismatch: {path}')
+        ends = 0
+        for i, f, z in sorted((f['ini'], f['id'], f['ini'] + f['tam']) for f in new.rom.arquivos if f['tam']):
+            old = self.rom.arquivos[f]
+            if i < ends and (i, z) != (old['ini'], old['ini'] + old['tam']):
+                raise ValueError(f'file {new.rom.arquivos[f]["caminho"]} overlaps another one')
+            ends = max(ends, z)
         # every original byte outside the allowed ranges is unchanged (up to the old used size)
         used = min(struct.unpack_from('<I', self.data, 0x80)[0], len(res))
         cur = 0

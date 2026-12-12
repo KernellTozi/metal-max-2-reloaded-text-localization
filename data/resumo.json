@@ -1,8 +1,8 @@
 {
  "_provenance": {
   "tool": "02_exportar.py",
-  "toolkit_version": "2.1.0",
-  "generated_utc": "2026-12-10T23:42:38Z",
+  "toolkit_version": "2.1.2",
+  "generated_utc": "2026-12-12T00:43:28Z",
   "source": {
    "rom_sha256": "72bc78befd3005901fce222ab10d30171ef0757ed87f05509a16b78823f1c528",
    "manifest_sha256": "6e3cb01b09b90299c728576671a5e1495c98eed051ae4b5694b81fced5584bca",
@@ -12,7 +12,7 @@
   "folders": "projeto.FONTES"
  },
  "arquivos_lidos": 16665,
- "registros": 34125,
+ "registros": 34154,
  "falhas": 0,
  "arquivos_com_texto_faltando": 0,
  "por_categoria": {
@@ -21,7 +21,7 @@
   "scripts": 2182,
   "mensagens_sistema": 2182,
   "descricoes": 1908,
-  "executavel": 1823,
+  "executavel": 1852,
   "varredura_candidatos": 1487,
   "listas_internas": 826,
   "creditos": 450,

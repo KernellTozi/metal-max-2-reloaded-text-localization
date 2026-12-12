@@ -29,7 +29,7 @@ python -X utf8 -B tools/04_codigos_e_medidas.py
 | 1 | Dialogue (`dialogos`) | 19,973 pages | 337 `.MSG` files. Watch the choice and conditional codes. |
 | 1 | System, battle, shop and WANTED messages (`mensagens_sistema`) | 2,182 | Shown constantly; heavy use of `$BN`, `$_I`, `$WW`. |
 | 1 | Name lists (`tabelas`) | 3,032 | Items (1,580), enemies, skills, vehicles, classes, titles, paints, NPC and town names. Names are reused inside dialogue through codes, so fix them first. |
-| 1 | **Executable strings** (`executavel`) | 1,823 | Options, save/load, naming screen, shops, minigames, Download Play. Fixed slots: must fit the original bytes (§5). |
+| 1 | **Executable strings** (`executavel`) | 1,852 | Options, save/load, naming screen, shops, minigames, Download Play. Fixed slots: must fit the original bytes (§5). |
 | 1 | **Text in images** | 90 images | Menus, battle commands, town map, title screen, opening text: [TEXT_IN_IMAGES.md](TEXT_IN_IMAGES.md) |
 | 2 | Descriptions and hunting guide (`descricoes`) | 1,908 | Item/skill/class help and the monster guide. |
 | 2 | Shop window titles (`nomes_falantes`) | 225 | `NAME` section of shop `.MSG` files. |

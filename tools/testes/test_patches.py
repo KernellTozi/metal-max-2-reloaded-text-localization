@@ -9,6 +9,7 @@ import hashlib
 import os
 import random
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
@@ -264,6 +265,99 @@ class Patches(unittest.TestCase):
                     self.assertEqual(r.returncode, 0, r.stderr)
                     self.assertEqual(hashlib.sha256(out.read_bytes()).digest(), hashlib.sha256(dst).digest())
                     os.remove(out)
+
+
+def make_rom(files, size=0x4000, code=b'TEST'):
+    """A tiny DS ROM: header, empty ARM9/ARM7, FNT and FAT, files one after the other on 0x200 boundaries."""
+    names = list(files)
+    fnt = struct.pack('<IHH', 8, 0, 1) + b''.join(bytes([len(n)]) + n.encode() for n in names) + b'\0'
+    rom = bytearray(b'\xFF' * size)
+    rom[:0x200] = bytes(0x200)
+    rom[:16] = b'SYNTHETIC\0\0\0' + code
+    fat_at = 0x200 + (len(fnt) + 3 & ~3)
+    pos, fat = 0x400, b''
+    rom[0x200:0x200 + len(fnt)] = fnt
+    for n in names:
+        rom[pos:pos + len(files[n])] = files[n]
+        fat += struct.pack('<II', pos, pos + len(files[n]))
+        end = pos + len(files[n])
+        pos = end + 0x1FF & ~0x1FF
+    rom[fat_at:fat_at + len(fat)] = fat
+    struct.pack_into('<4I', rom, 0x40, 0x200, len(fnt), fat_at, len(fat))
+    struct.pack_into('<I', rom, 0x80, end)
+    rom[0x14] = 0
+    struct.pack_into('<4I', rom, 0x20, 0x400, 0, 0x02000000, 0)
+    struct.pack_into('<4I', rom, 0x30, 0x400, 0, 0x03800000, 0)
+    return bytes(rom)
+
+
+class RomBuild(unittest.TestCase):
+    """kit/rombuild.py: where files that changed size go, on a synthetic ROM."""
+    FILES = {'a.txt': b'A' * 0x500, 'b.txt': b'B' * 0x100, 'c.txt': b'C' * 0x700, 'd.txt': b'D' * 0x80}
+
+    def build(self, size, changes):
+        from kit.rombuild import Build
+        rom = make_rom(self.FILES, size)
+        b = Build(rom)
+        for k, v in changes.items():
+            b.put(f'rom/{k}', v)
+        new = b.result()
+        back = Build(new)
+        for k, v in {**self.FILES, **changes}.items():
+            self.assertEqual(back.get(f'rom/{k}'), v)
+        return rom, new, next(r for r in b.report if 'moved_files' in r) if b.report else None
+
+    def test_no_change_is_identical(self):
+        from kit.rombuild import Build
+        rom = make_rom(self.FILES)
+        self.assertEqual(Build(rom).result(), rom)
+
+    def test_with_room_files_go_after_the_used_area(self):
+        rom, new, rep = self.build(0x8000, {'a.txt': b'x' * 0x900})
+        self.assertEqual(new[0x400:0x900], rom[0x400:0x900])              # the old copy is untouched
+        self.assertFalse(rep['larger_than_the_original_chip'])
+
+    def test_full_rom_reuses_the_room_that_was_freed(self):
+        # the used area ends at 0x1480 of 0x1800: the two new files fit only if the old room of a and b is used again
+        rom, new, rep = self.build(0x1800, {'a.txt': b'x' * 0x300, 'b.txt': b'y' * 0x380})
+        self.assertLessEqual(len(new), len(rom))
+        self.assertFalse(rep['larger_than_the_original_chip'])
+
+    def test_too_much_data_grows_and_says_so(self):
+        rom, new, rep = self.build(0x1800, {'a.txt': b'x' * 0x3000})
+        self.assertGreater(len(new), len(rom))
+        self.assertTrue(rep['larger_than_the_original_chip'])
+
+    def test_placement_never_overlaps(self):
+        import random
+        from kit.rombuild import place_files
+        rnd = random.Random(5)
+        for _ in range(300):
+            sizes = {k: rnd.randrange(1, 0x1800) for k in range(rnd.randrange(1, 7))}
+            freed, p = [], 0x400
+            for k in sizes:
+                q = p + rnd.randrange(1, 8) * 0x200
+                freed.append((p, q))
+                p = q + rnd.choice((0, 0, 0x400))
+            place = place_files(sizes, p, p + rnd.randrange(0, 0x2000), freed)
+            self.assertEqual(set(place), set(sizes))
+            spans = sorted((a, a + sizes[k]) for k, a in place.items())
+            for (a, z), (a2, _) in zip(spans, spans[1:]):
+                self.assertLessEqual(z, a2)
+            for a, z in spans:
+                self.assertEqual(a % 0x200, 0)
+                inside = any(x <= a and z <= y for x, y in merge(freed + [(p, 1 << 30)]))
+                self.assertTrue(inside, (hex(a), hex(z)))
+
+
+def merge(ranges):
+    out = []
+    for a, z in sorted(ranges):
+        if out and a <= out[-1][1]:
+            out[-1][1] = max(z, out[-1][1])
+        else:
+            out.append([a, z])
+    return out
 
 
 if __name__ == '__main__':
