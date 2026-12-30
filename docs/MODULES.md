@@ -19,7 +19,7 @@ Reliability words: see [TOOLS_MAP.md](TOOLS_MAP.md#tools-map-what-each-tool-need
 | `kit/textfmt.py` | read and rebuild every text container: `.MSG`, `.NAM`, `.SET`, `NAME_*.ARR`, `STAFF_LIST.ARR`, `.NUT`, banner | validated |
 | `kit/translation.py` | read `.po`/`.tsv`, check them against the export, plan the changes of a whole build | validated |
 | `kit/codes.py` | parse and compare the control codes of a text | validated |
-| `kit/widths.py` | line widths in pixels with the game fonts | validated · estimates for substitutions |
+| `kit/widths.py` | line widths in pixels with the game fonts | validated · spacing rules seen in game · estimates for substitutions |
 | `kit/lz.py` | LZ11, `NCPS`, BLZ of an exact size, RLE compressors | validated |
 | `kit/pak.py` | read and rebuild `.pak` packages | validated |
 | `kit/nftr.py` | read fonts, add glyphs | validated · glyphs are drawn by hand |
@@ -45,11 +45,13 @@ print(codes.visible_text('$WQ$_0 hello$WZ'))               # ' hello'
 
 ```python
 from kit import widths
-six_px = lambda s: 6 * len(s)                        # with the game, use widths.Font(nftr_bytes).width
+six_px = lambda s: 6 * len(s)                        # with the game: lambda s: font.width(s, gap=1, space=6)
 for page, line, text, substitutions in widths.lines('First line\nSecond $?s(one,three)', six_px):
     print(page, line, text, substitutions)           # a condition counts with its widest branch
 ```
 
+`font = widths.Font(nftr_bytes)`; `gap` and `space` are the spacing of the program, which the font does not know
+([IN_GAME_LIMITS.md](IN_GAME_LIMITS.md) §2).
 `widths.Checker(fonts, rules, records)` measures the widest original line of each group and checks a translation
 against it (used by step 14).
 

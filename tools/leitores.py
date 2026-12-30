@@ -341,6 +341,7 @@ def ler_executavel(origem, arquivo, b):
     base = cfg['base']
     ptr = _ponteiros(cfg['grupo'])
     ruido = set(getattr(P, 'EXE_RUIDO', {}).get(f'{origem}/{arquivo}', ()))
+    confirmados = set(getattr(P, 'EXE_CONFIRMADOS', {}).get(f'{origem}/{arquivo}', ()))
     out = []
     i = 0
     while i < len(b) - 2:                       # UTF-16 alinhado em 2, depois de NUL, apontado por ponteiro
@@ -357,7 +358,9 @@ def ler_executavel(origem, arquivo, b):
                     # A pointer points here: keep the whole string. Flag what still looks odd (one character,
                     # ASCII letters between Japanese) so that the import step refuses to change it unconfirmed.
                     info = dict(codificacao='utf-16le')
-                    if len(t.strip()) <= 1 or re.search(r'[^\x00-\x7f][A-Za-z][^\x00-\x7f]', t):
+                    if i in confirmados:                    # odd-looking, but a person checked that it is text
+                        info['revisado_a_mao'] = True
+                    elif len(t.strip()) <= 1 or re.search(r'[^\x00-\x7f][A-Za-z][^\x00-\x7f]', t):
                         info['suspeito'] = True
                     out.append(Registro('executavel', origem, arquivo, f'0x{base + i:08X}', t, i, info=info))
                 else:
@@ -441,11 +444,28 @@ def ler_executavel(origem, arquivo, b):
     from textdoc.varredura import regioes_com_forma_de_string
     # Real strings the automatic filter rejects (rare kanji of JIS level 2, no kana), reviewed by hand.
     for o in getattr(P, 'EXE_ACEITAR', {}).get(f'{origem}/{arquivo}', ()):
-        t, fim = _u16z(b, o)
-        if not ocupado[o]:
+        try:                                         # a build whose text was moved may hold something else there
+            t, fim = _u16z(b, o)
+        except (UnicodeDecodeError, FormatoInvalido):
+            continue
+        if t and not ocupado[o]:
             # an automatic record inside this span (e.g. only the kana tail of the string) gives way to it
             out[:] = [r for r in out if not (o <= r.deslocamento < fim)]
             info = dict(codificacao='utf-16le', revisado_a_mao=True)
+            if not contar(t, PERFIL):
+                info['sem_japones'] = True               # a label already in Latin letters or signs in the original
+            if base + o not in ptr:
+                info['referencia'] = 'sem_ponteiro_direto'
+            out.append(Registro('executavel', origem, arquivo, f'0x{base + o:08X}', t, o, info=info))
+            ocupado[o:fim] = b'\1' * (fim - o)
+    for o in getattr(P, 'EXE_ACEITAR_SJIS', {}).get(f'{origem}/{arquivo}', ()):
+        fim = b.find(b'\0', o)
+        try:
+            t = b[o:fim].decode('cp932')
+        except UnicodeDecodeError:
+            continue
+        if fim > o and not any(ocupado[o:fim]):
+            info = dict(codificacao='shift_jis', revisado_a_mao=True)
             if base + o not in ptr:
                 info['referencia'] = 'sem_ponteiro_direto'
             out.append(Registro('executavel', origem, arquivo, f'0x{base + o:08X}', t, o, info=info))

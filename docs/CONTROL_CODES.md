@@ -36,7 +36,7 @@ Meanings below are inferred from context across all occurrences (e.g. `$_M` is a
 | `$?m(plural,singular)` | 75 | Depends on the size of the party (party talking about "we" vs. "I") |
 | `$?r(a,b)`, `$?rN/D(a,b)` | 6 | Random choice. `N/D` is the chance of the first option. One fortune-telling line nests five of them. |
 
-The arguments are displayed text: translate them and keep the comma. A space before `(` (`$?s (`) also occurs and works the same way.
+The arguments are displayed text: translate them and keep the comma. A space before `(` (`$?s (`) also occurs. Do not copy it: an isolated run of the routine did not take the space (hypothesis), and `$?s(` works.
 
 **Each branch keeps what it holds.** Words may change and move inside a branch, and a substitution may move inside
 its own branch, but `$?s($_0,$_1)` → `$?s($_1,$_0)` is refused by step 14: the game picks the branch, so swapping
@@ -73,10 +73,10 @@ substitutions may still be reordered freely (16 original lines already use `$_N`
 
 | Code | Occurrences | Meaning |
 |---|---:|---|
-| `@xNNN` | 70 | Move the drawing position to column NNN (3 ASCII digits) |
+| `@xNNN` | 70 | Step **back**: move the drawing position NNN pixels to the left (3 ASCII digits) |
 | `@yNNN` | 108 | Move the drawing position to row NNN |
 
-These are used in the options and save screens to place labels and values in columns. A translated label must fit before the next `@x`. The digits after the code are always three; a full-width digit right after them is text.
+These are used in the options and save screens to place labels and values in columns. `@xNNN` is **not** a column: it goes back from the end of the text already drawn, so the number depends on the width of the words before it. Work it out again for each translated line (step 14 reminds you). Until 2.1.2 this page called it a column; the program and a played translation show otherwise. The digits after the code are always three; a full-width digit right after them is text.
 
 ## Size budgets
 

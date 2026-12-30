@@ -6,7 +6,7 @@ The tools were written by a Brazilian team, so file, column and category names a
 
 | File | Contents |
 |---|---|
-| `mapa_de_textos.tsv` | **Text map**: one row per text, **without the text** (columns below). 32,667 rows. |
+| `mapa_de_textos.tsv` | **Text map**: one row per text, **without the text** (columns below). 32,705 rows. |
 | `inventario_arquivos.tsv` | **File inventory**: all 16,665 files read, with size, SHA-1, signature, compression and raw-scan counts (`chars_utf8`, `chars_utf16`, `chars_sjis`). |
 | `cobertura.tsv` | **Coverage**: for each file, Japanese characters found by the raw scan (`achado`) vs. exported by the readers (`exportado`), the difference (`faltando`) and the verdict (`situacao`: `ok`, or `ruido_revisado` = reviewed, binary noise). |
 | `codigos_controle.tsv` | **Control-code census**: code, family, occurrences, entries, categories, example references. |
@@ -44,6 +44,8 @@ In your own export (`saida/textos_origem/*.tsv`) there are also:
 | `rotulo_origem` | dialogue | `direto` (label text found in scripts/executables), `inferido_mesmo_mapa` or `inferido_sem_confirmacao` (rebuilt by numeric variation: a hint, may be a CRC32 coincidence) |
 | `referencia` | executable | `sem_ponteiro_direto`: no direct pointer found (reached as base + offset, or no reference found); see [EXECUTABLE_STRINGS.md](EXECUTABLE_STRINGS.md) |
 | `suspeito` | executable | pointed to, but may be data (one character, or mixed with ASCII); refused unless `--allow-suspicious` |
+| `revisado_a_mao` | executable | accepted by hand (`projeto.EXE_ACEITAR`): the shape filters do not see it, or would flag it as suspicious (`EXE_CONFIRMADOS`) |
+| `sem_japones` | executable | already in Latin letters, digits or signs in the original (`exp:`, `OK`): translate it only if your language needs it |
 | `mesmo_texto_que` | any | other keys with the same text (none in this game) |
 | `npcs` | shop titles | NPC labels from `NPCT` that use this title |
 | `indice` | `.NAM`, `.SET` | index of the string in the file |
@@ -78,7 +80,7 @@ In your own export (`saida/textos_origem/*.tsv`) there are also:
 | `tabelas` | name lists (`.NAM`, `NAME_NPC.ARR`, `NAME_TOWN.ARR`) | 3,032 |
 | `descricoes` | descriptions and hunting guide (`.SET`, `SETUMEI_*.NAM`, `GUIDE_*.NAM`) | 1,908 |
 | `creditos` | staff credits | 450 |
-| `executavel` | executable strings | 1,852 |
+| `executavel` | executable strings | 1,890 |
 | `menu_interface` | DS menu title (banner) | 12 |
 | `scripts` | script literals (`.NUT`) | 2,182 |
 | `listas_internas` | internal map ID list (`MAP_INFOA.NAM`) | 826 |

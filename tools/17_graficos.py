@@ -187,6 +187,19 @@ def load_png(path, meta):
     return im
 
 
+def by_index(t, im, pal):
+    """True when the PNG still has the palette of the texture, in its order: then its indices are what the artist drew,
+    also where two entries have the same colour (a transparent black and an opaque one). An editor that reordered the
+    palette or saved RGBA gives False, and the colours are matched instead."""
+    if im.indices is None or t.fmt not in (2, 3, 4):
+        return False
+    own = [c[:3] for c in t.palette][:1 << gfx.BPP[t.fmt]]
+    if pal is not None and [c[:3] for c in pal][:len(own)] != own:
+        return False
+    has = [c[:3] for c in im.palette][:len(own)]
+    return has == own[:len(has)] and max(im.indices) < len(own)
+
+
 def cmd_import(args, opt, check_only=False):
     fs = fontes()
     src = Path(args[0]) if args else sys.exit(__doc__)
@@ -213,7 +226,19 @@ def cmd_import(args, opt, check_only=False):
                 t = gfx.Tex(data)
                 pal = read_pal(base.with_name(base.name + '.pal')) if base.with_name(base.name + '.pal').exists() else None
                 im = load_png(base.with_name(base.name + '.png'), meta)
-                old, _ = t.decode()
+                old, old_idx = t.decode()
+                # the file's own palette, in the same order: the indices of the PNG say more than its colours
+                if by_index(t, im, pal):
+                    if list(im.indices) == list(old_idx):
+                        continue
+                    t.encode_indices(im.indices)
+                    built = t.build()
+                    if list(gfx.Tex(built).decode()[1]) != list(im.indices):
+                        raise ValueError('readback differs')
+                    out_files[key] = built
+                    report.append(dict(key=key, kind='tex', format=meta['format'], changed=True, by='palette index',
+                                       approximate_pixels=0))
+                    continue
                 if im.rgba == old and (pal is None or [c[:3] for c in pal] == [c[:3] for c in t.palette]):
                     continue
                 newpal = pal if pal is not None and [c[:3] for c in pal] != [c[:3] for c in t.palette] else None

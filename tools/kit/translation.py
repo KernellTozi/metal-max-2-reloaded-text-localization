@@ -299,6 +299,12 @@ def check(entries, records, regex_codes: str | None = None, fonts: dict[str, set
         for msg in C.compare(rec['texto'], tr, printf=(kind in ('exe', 'nut')) or None):
             hint = ' (a literal % must be written %%)' if 'printf' in msg else ''
             probs.append(('error', f, key, msg + hint))
+        if kind not in ('exe', 'nut'):
+            msg = C.percent_changes(rec['texto'], tr)
+            if msg:
+                probs.append((C.PERCENT_LEVEL, f, key, msg))
+        for msg in C.step_changes(rec['texto'], tr):
+            probs.append(('warning', f, key, msg))
         if kind == 'nut':
             if info.get('chave_nome'):
                 probs.append(('error', f, key, 'script literal used as a lookup key (NAME hash): must stay as is'))
@@ -414,7 +420,8 @@ def plan(build, entries, records, nam_refs: dict, allow_suspicious=False, exe_cf
                         continue
             try:
                 new_files, rep, n_ptr = exepack.repack_program(files, {k2: exe_cfg[k2]['base'] for k2 in files},
-                                                               records, ch, allow=allow_exe_repack)
+                                                               records, ch, allow=allow_exe_repack,
+                                                               code_end={k2: exe_cfg[k2].get('codigo_ate') for k2 in files})
             except exepack.RepackError as e:
                 raise ValueError(str(e))
             for k2, d2 in new_files.items():

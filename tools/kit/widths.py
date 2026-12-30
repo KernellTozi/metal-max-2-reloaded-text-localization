@@ -1,10 +1,14 @@
 """Line width in pixels, measured with the game's own fonts (NFTR advance widths).
 
 The game does not wrap text: every line break is in the text itself, so a line that is too wide is cut or runs out
-of its window. The real window sizes are not known for every screen, so the limits are measured from the ORIGINAL
-text: for each group of texts (a category, or one table file) the widest original line that fits the screen is a width
-the game shows (developer notes wider than the screen exist in the data and are ignored). A translated line wider than that is reported as a warning (it may still
-fit: check it in game); a line wider than the screen (256 px) is an error.
+of its window. The program does not draw a line with the font widths alone: most windows add 1 pixel after every
+character, and the speech window moves a fixed 6 pixels for an ASCII space, whatever the font says. projeto.LARGURAS
+holds that rule for each group (docs/IN_GAME_LIMITS.md), and the usable width of the windows that were measured.
+Where the window is not known, the limit comes from the ORIGINAL text: for each group (a category, or one table file)
+the widest original line that fits the screen is a width the game shows (developer notes wider than the screen exist in
+the data and are ignored). A translated line wider than that is reported as a warning (it may still fit: check it in
+game); a line wider than the screen (256 px) and than its own original is an error, or a warning when the font of the
+group is only a guess.
 
 Substitutions (`$_0`, `$np`, printf `%s`…) are filled at run time; their width is estimated with
 projeto.LARGURA_SUBSTITUICAO (characters of the widest glyph of the font) and reported separately: an estimate, not a
@@ -38,8 +42,11 @@ class Font:
             self._adv[code] = None if m is None else (m[2] if m[2] < 128 else m[2] - 256)
         return self._adv[code]
 
-    def width(self, text: str) -> int:
-        return sum(self.advance(ord(c)) or 0 for c in text)
+    def width(self, text: str, gap: int = 0, space: int | None = None) -> int:
+        """Pixels that the text takes. gap = pixels the program adds after every character; space = fixed step of the
+        ASCII space in windows that do not read it from the font (then no gap is added to it)."""
+        return sum(space if c == ' ' and space is not None else (a + gap if (a := self.advance(ord(c))) else 0)
+                   for c in text)
 
 
 def _flatten(t: str, font_width, sub_px=0):
@@ -85,12 +92,16 @@ def lines(text: str, font_width=len, sub_px=0):
 
 
 class Checker:
-    """rules = [(group name or callable(file, record) -> group, predicate(file, record), font file name)];
-    the first rule whose predicate accepts a record decides its group and font. Limits come from `records`."""
+    """rules = [(group name or callable(file, record) -> group, predicate(file, record), font file name[, level[, draw]])];
+    the first rule whose predicate accepts a record decides its group and font. Limits come from `records`. level =
+    what a line wider than the screen is: 'error' (default), or 'warning' when the font of the group is a guess.
+    draw = how the program draws that group: dict(gap=pixels added after every character, space=fixed step of the ASCII
+    space, window=usable pixels when the window was measured)."""
 
     def __init__(self, font_bytes: dict, rules, records, sub_chars: int = 6):
         self.fonts = {n: Font(b) for n, b in font_bytes.items()}
-        self.rules = rules
+        self.rules = [(*r, *('error', None)[len(r) - 3:])[:5] for r in rules]
+        self.levels, self.draw = {}, {}
         self.sub_chars = sub_chars
         self.limits = collections.defaultdict(int)
         self.where = {}
@@ -99,31 +110,49 @@ class Checker:
                 g = self.group(f, rec)
                 if not g:
                     continue
-                font = self.fonts[g[1]]
-                for p, n, vis, subs in lines(rec['texto'], font.width, self.sub_chars * font.widest):
-                    w = font.width(vis)
-                    if self.limits[g] < w <= SCREEN:   # a line wider than the screen proves nothing
+                top = self.draw[g].get('window', SCREEN)
+                for *_, w, _ in self.measure(g, rec['texto']):
+                    if self.limits[g] < w <= top:      # a line wider than the window proves nothing
                         self.limits[g] = w
                         self.where[g] = (f, rec['chave'])
 
     def group(self, f, rec):
-        for name, pred, font in self.rules:
+        for name, pred, font, level, draw in self.rules:
             if font in self.fonts and pred(f, rec):
-                return (name(f, rec) if callable(name) else name), font
+                g = (name(f, rec) if callable(name) else name), font
+                self.levels[g], self.draw[g] = level, draw or {}
+                return g
         return None
+
+    def measure(self, g, text):
+        """(page, line, pixels, substitutions) of every line, with the drawing rule of the group. The gap after the last
+        character is not counted: nothing is drawn there."""
+        font, d = self.fonts[g[1]], self.draw[g]
+        gap = d.get('gap', 0)
+
+        def px(t):
+            return font.width(t, gap, d.get('space'))
+        for p, n, vis, subs in lines(text, px, self.sub_chars * (font.widest + gap)):
+            w = px(vis)
+            yield p, n, w - gap if w else 0, subs
 
     def check(self, f, rec, translation):
         g = self.group(f, rec)
         if not g:
             return []
-        font, limit = self.fonts[g[1]], self.limits[g]
+        limit = self.limits[g]
+        window = self.draw[g].get('window')
+        sub = self.sub_chars * (self.fonts[g[1]].widest + self.draw[g].get('gap', 0))
+        own = max([w for *_, w, _ in self.measure(g, rec['texto'])], default=0)
         out = []
-        for p, n, vis, subs in lines(translation, font.width, self.sub_chars * font.widest):
-            w = font.width(vis)
-            est = w + subs * self.sub_chars * font.widest
+        for p, n, w, subs in self.measure(g, translation):
+            est = w + subs * sub
             where = f'page {p + 1} line {n + 1}' if '\0' in translation else f'line {n + 1}'
-            if w > SCREEN:
-                out.append(('error', f'{where}: {w} px, wider than the screen ({SCREEN} px) in {g[1]}'))
+            if w > SCREEN and w > own:                 # some originals pass it too (columns drawn with @x codes)
+                out.append((self.levels[g], f'{where}: {w} px, wider than the screen ({SCREEN} px) in {g[1]}'
+                            + (' (font not confirmed for this text)' if self.levels[g] != 'error' else '')))
+            elif window and w > window:
+                out.append(('warning', f'{where}: {w} px, the window of "{g[0]}" shows {window} px'))
             elif w > limit:
                 out.append(('warning', f'{where}: {w} px, wider than every original line of "{g[0]}" '
                                        f'({limit} px); check in game'))

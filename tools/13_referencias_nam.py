@@ -93,6 +93,61 @@ def corridas(posicoes, valores_de):
     return final
 
 
+def alvo_de(tgt, t, i):
+    """Byte offset in the pool that record i of a table points to."""
+    d, p = tgt[t['file']], t['first'] + i * t['stride']
+    v = int.from_bytes(d[p:p + (2 if t['width'] == 'u16' else 4)], 'little')
+    return v * (2 if t['unit'] == 'char' else 1)
+
+
+def ajustar(mapa, tgt, pools):
+    """Applies projeto.NAM_AJUSTES: fields that the search cannot decide (a small value is a string start in two pools)
+    or takes by mistake, decided by looking at the tables. Each one is proved again on the bytes read; bytes that do not
+    prove it (another version of the game) leave the result of the search as it was.
+      ('add', file, first, count)            the start of a contiguous u16 array: the field before it is 0, its values are
+                                             the first string starts of the pool, in order, and a known table goes on;
+      ('own', file, first, count, stride)    the head of a table: the program holds its address, every value is a string
+                                             start, and a known table of the same stride goes on right after;
+      ('drop_last', file, first, count, next, max)  the table has count records: what follows is the start of a u32 list
+                                             (a pointer of the program leads to it, its values are small)."""
+    feitos = []
+    for pool, regras in getattr(P, 'NAM_AJUSTES', {}).items():
+        if pool not in mapa:
+            continue
+        m = mapa[pool]
+        cheios = [o for o, vazio in inicios(pools[pool]) if not vazio]
+        for tipo, arq, p0, n, *resto in regras:
+            d = tgt.get(arq, b'')
+            if tipo in ('add', 'own'):
+                passo = resto[0] if resto else 2
+                val = [int.from_bytes(d[p0 + i * passo:p0 + i * passo + 2], 'little') for i in range(n)]
+                segue = next((t for t in m['tables'] if t['file'] == arq and t['stride'] == passo and t['width'] == 'u16'
+                              and t['unit'] == 'byte' and t['first'] == p0 + n * passo), None)
+                if tipo == 'add':
+                    prova = d[p0 - 2:p0] == b'\0\0' and val == cheios[:n]
+                else:
+                    prova = set(val) <= set(cheios) and (P.EXECUTAVEIS[arq]['base'] + p0).to_bytes(4, 'little') in d
+                if not segue or not prova:
+                    continue
+                segue['first'], segue['count'] = p0, segue['count'] + n
+                fora = {f'{arq}@0x{p:X}' for p in range(p0, p0 + n * passo)}      # other bytes of those records too
+                for outro in mapa.values():              # decided: no longer disputed by the other pool either
+                    outro['ambiguous_fields'] = [a for a in outro['ambiguous_fields'] if a not in fora]
+            else:
+                prox, maior = resto
+                t = next((t for t in m['tables'] if t['file'] == arq and t['first'] == p0 and t['count'] > n), None)
+                if t is None or p0 + n * t['stride'] != prox:
+                    continue
+                base = P.EXECUTAVEIS[arq]['base']
+                aponta = (base + prox).to_bytes(4, 'little') in d
+                valores = [int.from_bytes(d[prox + 4 * i:prox + 4 * i + 4], 'little') for i in range(16)]
+                if not aponta or max(valores) > maior:
+                    continue
+                t['count'] = n
+            feitos.append(f"{pool.rsplit('/', 1)[-1]} {tipo} {arq.rsplit('/', 1)[-1]}@0x{p0:X} x{n}")
+    return feitos
+
+
 def main():
     sub, _ = args_fontes(sys.argv[1:])
     fs = {k: str(v) for k, v in fontes(sub).items()}
@@ -247,6 +302,15 @@ def main():
             mapa[t['pool']]['tables'].append(dict(file=t['arquivo'], first=seg[0], stride=st, count=len(seg),
                                                   width=t['largura'], unit=t['unidade'], kind=t['tipo']))
         t['campos_descartados'] = len(t['_fora'])
+    ajustes = ajustar(mapa, tgt, pools)
+    for x in por_pool:
+        campos_ = {alvo_de(tgt, t, i) for t in mapa[x['pool']]['tables'] for i in range(t['count'])}
+        st = {o for o, vazio in inicios(pools[x['pool']]) if not vazio}
+        m = mapa[x['pool']]
+        x['com_referencia_conhecida'] = m['referenced'] = len(campos_ & st)
+        x['sem_referencia_conhecida'] = len(st - campos_)
+        x['campos_ambiguos'] = len(m['ambiguous_fields'])
+        ambiguos[x['pool']] = m['ambiguous_fields']
     out = SAIDA / 'referencias_nam'
     out.mkdir(parents=True, exist_ok=True)
     for x in por_pool:
@@ -272,6 +336,8 @@ def main():
                com_referencia=sum(x['com_referencia_conhecida'] for x in por_pool))
     gravar_json(out / 'resumo.json', res, prov)
     print(json.dumps(res))
+    for a in ajustes:
+        print('decided from the structure of the tables:', a)
     for x in por_pool:
         print(f"{x['pool'].rsplit('/', 1)[-1]:28} {x['nao_vazias']:5} strings  {x['com_referencia_conhecida']:5} referenced  {x['tabelas']} tables"
               + (f"  ambiguous: {ambiguos[x['pool']]}" if ambiguos[x['pool']] else ''))

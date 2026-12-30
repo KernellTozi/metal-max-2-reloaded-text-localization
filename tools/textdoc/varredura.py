@@ -312,3 +312,46 @@ def _comum_ja(c: str) -> bool:
     except UnicodeEncodeError:
         return False
     return len(x) == 2 and 0x889F <= (x[0] << 8 | x[1]) <= 0x9872
+
+
+_TEXTO = re.compile('[\x20-\x7e\\n\\t\u00b0-\u00f7\u0391-\u044f\u2010-\u266f\u3000-\u30ff\u4e00-\u9fff\uff01-\uff5e\uffe5]+')
+
+
+def apontados_fora(arquivos, exportados, ponteiros, maximo=400):
+    """Pointed text that the export does not have: [(file, offset, encoding, text, holders)]. arquivos = [(name, bytes,
+    load address)] of one program; exportados = {name: [(start, end)]}; ponteiros = {address: [(file, position)]}.
+    A candidate decodes up to its terminator, has only characters of text, and holds two Latin letters in a row, a
+    printf format beside other text, or a common character of the language (JIS level 1 for kanji). Many are still ASCII names or
+    machine code: a list for review, never applied."""
+    def comum(c):
+        try:
+            x = c.encode('cp932')
+        except UnicodeEncodeError:
+            return False
+        return len(x) == 2 and (x[0] << 8 | x[1]) <= 0x9872
+    out = []
+    for nome, d, base in arquivos:
+        vaos = sorted(exportados.get(nome, ()))
+        for v in sorted(x for x in ponteiros if base <= x < base + len(d) - 1):
+            i = v - base
+            if any(a <= i < z for a, z in vaos):
+                continue
+            for cod, passo in (('utf-16-le', 2), ('cp932', 1)):
+                if passo == 2 and i % 2:
+                    continue
+                j = i
+                while j + passo <= len(d) and j - i < maximo and d[j:j + passo] != bytes(passo):
+                    j += passo
+                try:
+                    t = d[i:j].decode(cod)
+                except UnicodeDecodeError:
+                    continue
+                largos = [c for c in t if ord(c) >= 0x3000]
+                if len(t) < 2 or not _TEXTO.fullmatch(t) or not all(comum(c) for c in largos):
+                    continue
+                if passo == 1 and (len(t) < 4 or not largos):
+                    continue
+                if largos or re.search('[A-Za-z]{2}', t):
+                    out.append((nome, i, cod, t, ponteiros[v]))
+                    break
+    return out

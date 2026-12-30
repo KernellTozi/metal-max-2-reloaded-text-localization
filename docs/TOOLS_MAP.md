@@ -17,7 +17,7 @@ Reliability words, as defined in [KNOWN_ISSUES.md](KNOWN_ISSUES.md#how-claims-ar
 | **experimental** | works in its tests, but its effect in game depends on facts not yet confirmed |
 | **maintainer** | needs private files of the maintainers; kept for transparency |
 
-**Nothing is gameplay-confirmed yet** (no translated build made with these tools has been played).
+A complete translation made with these tools was built and played; what was seen is in [IN_GAME_LIMITS.md](IN_GAME_LIMITS.md).
 
 ## Numbered steps
 
@@ -29,7 +29,7 @@ Reliability words, as defined in [KNOWN_ISSUES.md](KNOWN_ISSUES.md#how-claims-ar
 | `02_exportar.py` | Export every text with stable keys; coverage per file | extraction (+ 11 for labels) | `saida/textos_origem/todos.tsv`, per-category TSVs, `cobertura.tsv`, `resumo.json` | extraction | `tools/leitores.py`, `textdoc/registros.py`, `cobertura.py` | validated | coverage is proven per file within the limits in [KNOWN_ISSUES.md](KNOWN_ISSUES.md#coverage-of-the-text) |
 | `03_gerar_pot.py` | One `.pot` per game file | step 02 | `saida/locale/ja_JP/**/*.pot` | 02 | `textdoc/pot.py` | validated | — |
 | `04_codigos_e_medidas.py` | Control-code census, lines and characters per page | step 02 | `codigos_controle.tsv`, `medidas.json` | 02 | `textdoc/codigos.py` | validated | measures the original text, not the real windows |
-| `05_verificacao_profunda.py` | Embedded compressed blocks, other encodings, how the code reaches each executable string (every kind) | extraction, step 02 | `saida/verificacao/` | 02 | `kit/exerefs.py`, `textdoc/varredura.py` | validated (search) · hypothesis (base + offset access) | "no reference found" does not prove a string is unused |
+| `05_verificacao_profunda.py` | Embedded compressed blocks, other encodings, how the code reaches each executable string (every kind), and pointed text that is not in the export | extraction, step 02 | `saida/verificacao/` | 02 | `kit/exerefs.py`, `textdoc/varredura.py` | validated (search) · hypothesis (base + offset access) | "no reference found" does not prove a string is unused |
 | `12_auditoria_cobertura.py` | Coverage by byte ranges; every record read back at its offset | extraction, step 02 | audit files in `saida/textos_origem/` | 02 | `textdoc/varredura.py` | validated | 241 binary files reviewed by format, not byte by byte |
 | `13_referencias_nam.py` | Tables that point into the `.NAM` string pools | extraction, step 02 | `saida/referencias_nam/nam_references.json` | 02 | `textdoc/compressao.py` | validated (data) | 128 strings have no known table; references in code may exist |
 | `14_validar_traducao.py` | Check a translation; with `--rom`, rebuild everything in memory | `.po`/`.tsv`, optional `--rom`, `--glyphs`, `--files` | `saida/validacao/problemas.tsv`, `resumo.json` (`level`, `not_checked`) | 02, 13 (and 00) | `kit/translation.py`, `codes.py`, `widths.py`, `nftr.py`, `rombuild.py`, `exepack.py` | validated | widths are checked against the widest original line, not each window |

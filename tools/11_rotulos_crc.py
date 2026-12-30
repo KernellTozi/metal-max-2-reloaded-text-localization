@@ -128,6 +128,7 @@ def main():
             mapa = pasta[-3] if len(pasta) >= 3 else ''
             origem[f'{h:08X}'] = 'inferido_mesmo_mapa' if s.split('_', 1)[0] == mapa else 'inferido_sem_confirmacao'
     esperadas = tentativas[0] * len(chaves) / 2 ** 32
+    SAIDA.mkdir(parents=True, exist_ok=True)          # step 11 can be the first one to write there
     (SAIDA / 'rotulos_crc_origem.json').write_text(json.dumps(dict(
         tentativas=tentativas[0], chaves=len(chaves), colisoes_esperadas=round(esperadas, 1),
         por_origem=dict(Counter(origem.values())), origem=origem), indent=0), encoding='utf-8', newline='\n')

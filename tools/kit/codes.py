@@ -9,7 +9,8 @@ text box must stay exactly as it is:
 |-------------|-----------------------------------------|---------------------------------------------------------|
 | page        | NUL (`{END TEXTBOX}`)                   | same number of pages                                    |
 | control     | `$WW $WP $WZ $WC $WQ $WT $WO`, `@k`,    | same sequence, page by page (same order, same values)   |
-|             | `@wN` (pause), `@xNNN` `@yNNN` (column) |                                                         |
+|             | `@wN` (pause), `@yNNN` (row)            |                                                         |
+| step back   | `@xNNN` (NNN pixels to the left)        | in the control sequence, but its number is free: it depends on the words before it (`step_changes`) |
 | choice      | `$WSA(…)`, `$WSA1(…)`, `$WSB(…)`         | in the control sequence; same number of options; each option keeps its own variables and conditions |
 | condition   | `$?s(…)`, `$?m(…)`, `$?r(…)`, `$?rN/D(…)` | same conditions per page (any position), same option count, same N/D; **each branch keeps its own variables and nested conditions, in branch order** |
 | variable    | `$_0…$_9 $_I $_K $_M $_N`, `$np… $nt…`,  | outside conditions/choices: same multiset per page (any position, any order); inside a branch or option: same multiset in THAT branch |
@@ -44,6 +45,7 @@ class Page:
     conditions: collections.Counter = field(default_factory=collections.Counter)  # (code, branch trees) at this level
     printf: list = field(default_factory=list)
     errors: list = field(default_factory=list)
+    steps: list = field(default_factory=list)            # the @xNNN codes with their numbers
 
 
 def _norm(code: str) -> str:
@@ -112,7 +114,10 @@ def _parse_into(t: str, page: Page, printf: bool, depth: int, variables=None, co
         if m:
             if not top:
                 page.errors.append(f'{m.group(0)} inside the options of a choice/condition')
-            page.control.append(('ctl', _norm(m.group(0))))
+            c = _norm(m.group(0))
+            page.control.append(('ctl', '@x' if c.startswith('@x') else c))
+            if c.startswith('@x'):
+                page.steps.append(c)
             i = m.end()
             continue
         m = VARIABLE.match(t, i)
@@ -186,6 +191,36 @@ def compare(original: str, translation: str, printf: bool | None = None) -> list
         if pa.printf != pb.printf:
             out.append(where + f'printf formats must keep their order: {pa.printf} -> {pb.printf}')
     return out
+
+
+def step_changes(original: str, translation: str) -> list[str]:
+    """@xNNN steps the drawing position back by NNN pixels: the number depends on the width of the words before it, so a
+    translation has to work out its own. Returns one note per page where the numbers changed or stayed although the text
+    before them changed (never an error; the code itself may not be added or removed: see compare)."""
+    out = []
+    a, b = parse(original), parse(translation)
+    for n, (pa, pb) in enumerate(zip(a, b)):
+        where = f'page {n + 1}: ' if len(a) > 1 else ''
+        if pa.steps and original != translation:
+            same = pa.steps == pb.steps
+            out.append(where + (f'{" ".join(pa.steps)} kept, but the words before them changed' if same else
+                                f'{" ".join(pa.steps)} -> {" ".join(pb.steps)}')
+                       + ': @xNNN goes back NNN pixels from the end of the text already drawn; work out each number')
+    return out
+
+
+# Seen in game: a help text with "5% n..." stopped the game, because the program passes the text to its printf.
+PERCENT_LEVEL = 'error'
+
+
+def percent_changes(original: str, translation: str) -> str | None:
+    """Text of the data files can go through the game's printf: an ASCII % that the original does not have is read as the
+    start of a format and can stop the game. Returns the problem, or None."""
+    a, b = original.count('%'), translation.count('%')
+    if a != b:
+        return (f'{b} ASCII % instead of {a}: the game reads % and the next letters as a printf format (it can stop the '
+                f'game). Write the full-width sign U+FF05')
+    return None
 
 
 def _fmt(seq):

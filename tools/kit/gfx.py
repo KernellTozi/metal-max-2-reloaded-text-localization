@@ -51,6 +51,18 @@ def _lz11(d: bytes):
     return lz11(d)
 
 
+def _packed_same_size(stored, usize):
+    """A compressed chunk whose stored size equals its decompressed size: the two sizes alone do not show it. It is LZ11
+    only if its own header gives that size and the whole chunk decodes to it."""
+    if stored[:1] != b'\x11' or len(stored) < 5 or int.from_bytes(stored[1:4], 'little') != usize:
+        return False
+    try:
+        body = _lz11(stored)
+    except (ValueError, IndexError):
+        return False
+    return body is not None and len(body) == usize
+
+
 def _dist(a, b):
     return sum((x - y) * (x - y) for x, y in zip(a, b))
 
@@ -97,7 +109,7 @@ class Tex:
             usize, tag, size = struct.unpack_from('<I4sI', d, i + 4)
             stored = d[i + 16:i + 16 + size]
             body = stored
-            if usize and usize != size:
+            if usize and (usize != size or _packed_same_size(stored, usize)):
                 body = _lz11(stored) if stored[:1] == b'\x11' else lz.rle_decompress(stored)
                 if body is None or len(body) != usize:
                     raise ValueError(f'TEX {tag!r}: only raw, LZ11 or RLE chunks are supported')
@@ -129,7 +141,7 @@ class Tex:
                     raise ValueError(f'TEX {tag}: size would change ({len(c[3])} -> {len(body)})')
                 if body != c[3]:
                     c[3] = body
-                    if c[2] and c[2] != len(c[1]):              # compressed: same method again
+                    if c[2] and (c[2] != len(c[1]) or _packed_same_size(c[1], c[2])):   # compressed: same method again
                         c[1] = lz.compress_lz11(body) if c[1][:1] == b'\x11' else lz.compress_rle(body)
                     else:
                         c[1] = body
@@ -139,7 +151,7 @@ class Tex:
     def build(self) -> bytes:
         out = bytearray()
         for tag, stored, usize, body in self.chunks:
-            us = usize if not usize or usize == len(stored) else len(body)
+            us = len(body) if usize else usize
             out += b'CHNK' + struct.pack('<I4sI', us, tag.encode('ascii'), len(stored)) + stored
         return _wrap(bytes(out), self.packed) if out != _unwrap(self.raw)[0] else self.raw
 
@@ -208,6 +220,23 @@ class Tex:
         return rgba, blocks
 
     # -- encoding
+    def encode_indices(self, indices):
+        """Write palette indices (formats 2, 3 and 4), row-major. Colours are not looked at: a palette may hold the same
+        colour twice (a transparent and an opaque black, for example), and only the index says which one is meant."""
+        if self.fmt not in (2, 3, 4):
+            raise ValueError(f'format {self.fmt} does not store plain palette indices')
+        if len(indices) != self.width * self.height:
+            raise ValueError(f'image must be {self.width}x{self.height} (the texture size)')
+        bpp = BPP[self.fmt]
+        px = bytearray(self.get('TXIM'))
+        used = (len(indices) * bpp + 7) // 8
+        px[:used] = bytes(used)
+        for k, v in enumerate(indices):
+            if not 0 <= v < 1 << bpp:
+                raise ValueError(f'palette index {v} does not fit format {self.fmt} ({1 << bpp} colours)')
+            px[k * bpp // 8] |= v << k * bpp % 8
+        self.set('TXIM', bytes(px))
+
     def encode(self, rgba, nearest=False, palette=None):
         """Write new pixels (row-major RGBA, same size). palette: optional new palette (same number of colours)."""
         w, h = self.width, self.height

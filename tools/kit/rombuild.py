@@ -300,9 +300,24 @@ class Build:
             ends = max(ends, z)
         # every original byte outside the allowed ranges is unchanged (up to the old used size)
         used = min(struct.unpack_from('<I', self.data, 0x80)[0], len(res))
+        end = len(self.data)
+        if len(res) > end:
+            # past the end of the original there is no original byte to compare with: everything there must be a file of
+            # the FAT or 0xFF padding (until 2.1.2 the alignment padding was reported as an unexpected change)
+            pos = end
+            for a, z in sorted((f['ini'], f['ini'] + f['tam']) for f in new.rom.arquivos if f['ini'] + f['tam'] > end):
+                if res[pos:a].strip(b'\xFF'):
+                    raise ValueError(f'bytes that belong to no file at 0x{pos:X}..0x{a:X}, past the end of the original')
+                pos = max(pos, z)
+            old_used = struct.unpack_from('<I', self.data, 0x80)[0]
+            tail = self.data[old_used:]                    # a signature after the used area is kept at the end
+            rest = res[pos:-len(tail)] if len(set(tail)) > 1 and res.endswith(tail) else res[pos:]
+            if rest.strip(b'\xFF'):
+                raise ValueError(f'bytes that belong to no file after 0x{pos:X}, past the end of the original')
         cur = 0
         for a, z in sorted(in_place):
-            if res[cur:a] != self.data[cur:a]:
+            a = min(a, end)
+            if res[cur:min(a, len(res))] != self.data[cur:min(a, len(res))]:
                 raise ValueError(f'unexpected change between 0x{cur:X} and 0x{a:X}')
             cur = max(cur, z)
         if res[cur:used] != self.data[cur:used]:

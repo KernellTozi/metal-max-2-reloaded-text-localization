@@ -71,7 +71,7 @@ def main():
                     if plausivel(t, P.PERFIL):
                         achados.append(dict(origem=origem, arquivo=rel, onde=f'{tipo}@0x{o:X}/{cod}@0x{oo:X}', texto=t[:80]))
 
-    progs = {g: Program(fl) for g, fl in programas.items()}
+    progs = {g: Program(fl, {k: c.get('codigo_ate') for k, c in P.EXECUTAVEIS.items()}) for g, fl in programas.items()}
     por_arquivo = collections.defaultdict(list)
     for chave, cfg, r in strings_exe:
         enc = r.info.get('codificacao', 'utf-16le')
@@ -83,7 +83,8 @@ def main():
         base = cfg['base']
         ini = blocos[chave].get(r.deslocamento)
         tipo, onde = progs[cfg['grupo']].classify(base + r.deslocamento, None if ini is None else base + ini)
-        todos = sorted(progs[cfg['grupo']].kinds(base + r.deslocamento))
+        fim = next(f for i, f in por_arquivo[chave] if i == r.deslocamento)
+        todos = sorted(progs[cfg['grupo']].kinds(base + r.deslocamento, fim - r.deslocamento))
         st[f'referencia: {tipo}'] += 1
         if len(todos) > 1:
             st['referencia: mais de um tipo'] += 1
@@ -92,13 +93,21 @@ def main():
                          referencia=tipo, todos_os_tipos=' '.join(todos), n_refs=len(onde),
                          onde_esta_a_referencia=' '.join(f'{k.rsplit("/", 1)[-1]}@0x{p:X}' for k, p in onde[:5]),
                          texto=r.texto[:120]))
+    # the other way round: from every pointer of the program to the text it leads to. What looks like text and is not in the
+    # export is listed for review (short Latin labels, text of one or two kanji: the shape filters miss them on purpose)
+    fora = []
+    for g, fl in programas.items():
+        for arq, desl, cod, t, onde in V.apontados_fora(fl, por_arquivo, progs[g].direct):
+            fora.append(dict(arquivo=arq, endereco=f'0x{desl:06X}', codificacao=cod, texto=t[:120],
+                             onde_esta_a_referencia=' '.join(f'{k.rsplit("/", 1)[-1]}@0x{p:X}' for k, p in onde[:5])))
     SAI = SAIDA / ('verificacao' + (f'_{nome}' if nome else ''))
     limpar_relatorios(SAI)
     gravar(SAI / 'achados.tsv', achados, campos=CAMPOS_ACHADOS)
     gravar(SAI / 'executaveis_referencias.tsv', refs, campos=CAMPOS_REFS)
+    gravar(SAI / 'apontados_fora_da_exportacao.tsv', fora, campos=['arquivo', 'endereco', 'codificacao', 'texto', 'onde_esta_a_referencia'])
     res = dict(segundos=round(time.time() - t0), estatisticas=st, achados=len(achados),
                por_arquivo=collections.Counter(a['arquivo'] for a in achados).most_common(30),
-               strings_executavel=len(refs),
+               strings_executavel=len(refs), apontados_fora_da_exportacao=len(fora),
                por_referencia=collections.Counter(r['referencia'] for r in refs),
                nota='referencia "none" = nenhum ponteiro/ADR/bloco achado; NÃO prova que a string não é usada')
     gravar_json(SAI / 'resumo.json', res, proveniencia(fs, folders=sorted(sub) or 'projeto.FONTES'))

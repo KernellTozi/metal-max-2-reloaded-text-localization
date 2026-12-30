@@ -1,5 +1,68 @@
 # Changelog
 
+## 2.2.0 — 2026-12-30 — what a complete translation taught us
+
+A complete translation (Japanese to Brazilian Portuguese,
+[published as patches](https://github.com/KernellTozi/metal-max-2-reloaded-pt-br)) was built with this toolkit and
+played. This version brings back every correction that it needed: texts left out, wrong explanations, limits of the
+program and defects of the tools. No key of 2.1.2 changed: a translation made with it still loads.
+
+### Read this first if you already have a build
+
+- **A drink with no name in a bar stops the game.** Until 2.1.2 step 13 took one field too many for the table of `WANTED_INFO`:
+  it is the first drink of the list of the bars, and any build that changed the length of those texts rewrote it. Run step 13
+  again and rebuild.
+- **`--allow-exe-repack` could move a string that is also the base of a table** (`0x02106B40`): the shop that gives the prizes
+  for stamps stops the game. Rebuild.
+- **An ASCII `%` in a text can stop the game** (seen in the help). Step 14 now refuses it; write `％` (U+FF05).
+
+### New
+
+- **[docs/IN_GAME_LIMITS.md](docs/IN_GAME_LIMITS.md)**: the limits of the program, with addresses and how each one is known. Names
+  cut at 11 characters, descriptions at 61, notices at 42, plates at 15; spacing of each kind of text; the usable width of
+  the speech window; what must not be done to the fonts; an area of the program that can be reused; a defect of the
+  original battle screen; texts that nobody sees.
+- **38 executable strings** that were left out: labels already in Latin letters or signs in the original (`exp:`, `gold:`,
+  `OK`…), the stamp of the WANTED poster, texts with only kanji, the signs of the naming keyboard. 32,705 texts, 1,890 in the
+  executables.
+- **121 images with text** that were missing from the list, and some classes corrected: 245 images, 138 with Japanese.
+- **Step 05 follows the pointers in the other direction** and lists pointed text that is not in the export
+  (`apontados_fora_da_exportacao.tsv`).
+- New warnings and errors in step 14: `@xNNN` to be worked out again, `%`.
+
+### Fixed
+
+- **`@xNNN` was explained wrong.** It is not a column: it steps back NNN pixels from the end of the text already drawn. A
+  translation has to change the number, and step 14 refused that. It is now a warning.
+- **Widths** (`kit/widths.py`): the program adds 1 pixel after every character and gives the space 6 pixels in the speech
+  window. Both were ignored, so a line of 35 letters came out about 35 pixels too short. The speech window (236 pixels) is
+  now a limit of its own.
+- **Executable strings** (`kit/exerefs.py`, `kit/exepack.py`): two new kinds of reference, `table_base` and `code_word`, stop a
+  relocation that would break the program.
+- **Five words of one letter** (an animal, two sizes, also in the Download Play program) were flagged as possible data and refused. They
+  are words of the game, checked by hand, and the 108 strings next to each pair of sizes can now be relocated.
+- **A pointer in the secure area** (the first 0x4000 bytes of the ARM9) cannot be rewritten: the run is now refused with that reason,
+  instead of failing at the end of the build.
+- **References of the `.NAM` pools** (step 13): the table of `WANTED_INFO` has 67 records, not 68; five disputed fields of
+  `SYSWORD_ZOKUSEI`, `SETUMEI_ZOKUSEI` and `SETUMEI_TOKUSEI` are decided. 5,732 of 5,855 strings reached.
+- **Images** (step 17, `kit/gfx.py`): an indexed PNG is imported by index, not by colour. Before, two palette entries of the same
+  colour were mixed, and outlines got transparent holes. A compressed texture whose compressed and original sizes are equal
+  was read as if it were not compressed: garbage on export.
+- **ROM larger than 64 MiB** (`kit/rombuild.py`): the final check stopped the build because of the padding after the old end. That
+  area is now checked for what it is: only files of the ROM or `0xFF`.
+- **Step 11** failed when it was the first one to run after the extraction (missing output folder).
+- **The `ITEM` font** is no longer a guess: it draws the title menu and several lists.
+- The page about relocation said how a step was "pending" that the CI has been doing since 2.1.0.
+
+### Tests
+
+- 19 new synthetic tests, one or more per correction (`test_corrections.py`; 135 in all).
+- Step 16 grows the first string of a run that can grow: runs that start with a one-letter word are now tested too.
+- The texts, images and fonts of that translation were built again with this version: 25,815 texts, 139 replaced files,
+  67,242,616 bytes, read back right. Two choices of that translation had to be allowed for the test: one message with four extra
+  pauses, which step 14 refuses, and a narrower space in the speech window, which it changes in the program.
+- The full round trip: see [docs/TESTING.md](docs/TESTING.md).
+
 ## 2.1.2 — 2026-12-11
 
 Corrections only, found while the same method was applied to another game.

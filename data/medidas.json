@@ -2,10 +2,10 @@
  "_provenance": {
   "tool": "04_codigos_e_medidas.py",
   "toolkit_version": "2.1.2",
-  "generated_utc": "2026-12-12T00:43:43Z",
+  "generated_utc": "2026-12-30T19:18:53Z",
   "source": {
    "rom_sha256": "72bc78befd3005901fce222ab10d30171ef0757ed87f05509a16b78823f1c528",
-   "manifest_sha256": "6e3cb01b09b90299c728576671a5e1495c98eed051ae4b5694b81fced5584bca",
+   "manifest_sha256": "e0d9af5aca4ee5a35e44ff778cb53753b082a43acf2e8426f111b0cad7037177",
    "code": "TMXJ",
    "title": "METALMAX2R"
   }
@@ -20,7 +20,7 @@
   "chars_linha_moda": 3
  },
  "executavel": {
-  "registros": 1852,
+  "registros": 1890,
   "max_linhas_pagina": 15,
   "linhas_pagina_p99": 9,
   "linhas_pagina_moda": 1,

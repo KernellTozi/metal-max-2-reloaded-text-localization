@@ -93,7 +93,8 @@ CATEGORIAS_INTERNAS = ('varredura_candidatos', 'listas_internas', 'scripts')
 # Executáveis/overlays: nome do arquivo -> base do endereço virtual e largura dos ponteiros (ver PLATAFORMAS.md)
 # ARM9 e overlays (descomprimidos no passo 0), chave 'origem/arquivo'. Todos os overlays carregam no mesmo endereço.
 # grupo = programa (ponteiros só valem dentro do mesmo programa: ROM principal ou ROM interna de Download Play).
-EXECUTAVEIS = {'rom/sys/arm9.bin': dict(base=0x02000000, largura=4, endian='<', grupo='principal'),
+# codigo_ate = deslocamento no ARM9 a partir do qual só há dados (kit/exerefs.py: base de tabela, palavra de código).
+EXECUTAVEIS = {'rom/sys/arm9.bin': dict(base=0x02000000, largura=4, endian='<', grupo='principal', codigo_ate=0xF9000),
                'child/rom/sys/arm9.bin': dict(base=0x02000000, largura=4, endian='<', grupo='child')}
 EXECUTAVEIS.update({f'rom/sys/overlay9/overlay9_{i:04d}.bin': dict(base=0x02274CC0, largura=4, endian='<', grupo='principal')
                     for i in range(9)})
@@ -134,7 +135,36 @@ RUIDO_TRECHOS = {
 EXE_RUIDO = {'rom/sys/arm9.bin': (0x118B5A, 0x11965E, 0x105D5C, 0x10667C, 0x110B00, 0x1178E8, 0x11843A, 0x118444),
              'child/rom/sys/arm9.bin': (0x5823A, 0x57FF6)}
 # Strings reais SEM ponteiro direto que o filtro automático recusa (kanji raro do JIS nível 2, sem kana).
-EXE_ACEITAR = {'rom/sys/arm9.bin': (0x113482, 0x113522, 0x11466e, 0x10676c)}   # o último: 2 kana e um algarismo, depois de um campo
+# Textos de uma letra só que o leitor marcaria como suspeitos (podem ser dados), conferidos: são palavras do jogo.
+EXE_CONFIRMADOS = {
+    'rom/sys/arm9.bin': (0x107EB2, 0x10B70A, 0x10B70E),     # animal; dois tamanhos
+    'child/rom/sys/arm9.bin': (0x54182, 0x54186),           # os mesmos dois tamanhos, no Download Play
+}
+EXE_ACEITAR = {
+    'rom/sys/arm9.bin': (
+        0x113482, 0x113522, 0x11466e, 0x10676c,             # o último: 2 kana e um algarismo, depois de um campo
+        # Achados na 2.2.0 seguindo os ponteiros (passo 05, apontados_fora_da_exportacao.tsv), todos com ponteiro direto:
+        0x1097B0,                                           # carimbo do cartaz WANTED: começa com letra latina e leva %d
+        0x11B63C, 0x11B65A, 0x11B662, 0x11B66C, 0x11B678, 0x11B682,   # rótulos da ficha de monstro, em inglês no original
+        0x106616, 0x107F78, 0x107F86, 0x10B736, 0x10B754, 0x11220C,   # moeda, nível de hunter, pontos, OK, NG, nível
+        0x111DD4, 0x111E86, 0x1123AC,                       # algarismos e sinais do teclado da tela de nome; nome desconhecido (só ？)
+        0x1094FA,                                           # número da revisão, no menu de desenvolvimento
+        0x1134A2, 0x113FC6, 0x11415E, 0x11416A, 0x114182, 0x1141D6, 0x114A92),   # nomes de efeitos do visualizador (só kanji)
+    'child/rom/sys/arm9.bin': (0x5278C, 0x541AE, 0x541CC, 0x5607C, 0x56660, 0x56712, 0x56A98, 0x56C38, 0x5824A, 0x58256, 0x5828C),
+    'rom/sys/overlay9/overlay9_0007.bin': (0x95AA, 0x95B6, 0x95EC),   # HP, SP e um rótulo só de kanji
+}
+
+# Campos das tabelas dos .NAM decididos olhando os bytes (passo 13, ajustar): cada um é provado de novo na ROM lida.
+_A9, _X = 'rom/sys/arm9.bin', 'pak/xls/data/pack_data.pak/'
+NAM_AJUSTES = {
+    # três vetores u16 seguidos: o valor pequeno da fronteira é começo de texto nos dois vizinhos
+    _X + '072_SYSWORD_ZOKUSEI.NAM': [('add', _A9, 0xFB1A2, 1)],
+    _X + '053_SETUMEI_ZOKUSEI.NAM': [('add', _A9, 0xFB1B4, 2)],
+    _X + '052_SETUMEI_TOKUSEI.NAM': [('add', _A9, 0xFB3B8, 2)],
+    # 67 procurados; o "2" que vem depois é a 1ª bebida da lista dos bares (105 números de 32 bits). Reescrito como se fosse
+    # referência, o bar mostra uma bebida sem nome e o jogo trava quando ela é escolhida (visto no jogo).
+    _X + '076_WANTED_INFO.NAM': [('drop_last', _A9, 0x107470, 67, 0x10757C, 38)],
+}
 
 # Resíduos (passo 6): regras extras do jogo, antes das padrão. (função(registro) -> bool, visibilidade, motivo)
 from textdoc.residuos import regra  # noqa: E402
@@ -171,8 +201,9 @@ PROIBIDO_PUBLICO = ()
 #   -> CONFIRMED by data: the general text font (dialogue, menus, descriptions).
 # - 015_WTD16.NFTR (15x16, 104 glyphs) holds exactly the characters of the 42 names of 075_WANTED_DATA.NAM and
 #   nothing else; the executable names it next to the WANTED poster textures -> the poster name font (CONFIRMED by data).
-# - 004_ITEM.NFTR (13x14, 3724 glyphs) is named "Item" in the executable's font table; the screens that use it are
-#   NOT known (HYPOTHESIS: some item/menu screens). Missing glyphs there are warnings.
+# - 004_ITEM.NFTR (13x14, 3724 glyphs) is named "Item" in the executable's font table. Seen in game: the menu of the title
+#   screen and the lists of items, skills and status screens. A character missing there is a warning, because the list of
+#   those screens may not be complete.
 # - debug_LC_10.NFTR: same character set as LC12, 9x9; named by the debug menus (HYPOTHESIS: debug only).
 ARQUIVOS_DE_FONTE = ('rom/LC12.NFTR', 'rom/debug_LC_10.NFTR', 'pak/pack_data.pak/004_ITEM.NFTR',
                      'pak/pack_data.pak/015_WTD16.NFTR')
@@ -190,15 +221,21 @@ def _jogo(f, rec):
 FONTES_DO_TEXTO = [
     ('LC12.NFTR', _jogo, 'error', 'general text font'),
     ('015_WTD16.NFTR', _wanted, 'error', 'WANTED poster name font'),
-    ('004_ITEM.NFTR', _jogo, 'warning', '"Item" font: screens not identified, may draw this text'),
+    ('004_ITEM.NFTR', _jogo, 'warning', '"Item" font: title menu and the item, skill and status lists'),
 ]
 
 # Width groups (step 14, kit/widths.py): the widest ORIGINAL line of each group is the reference limit.
+# 5th element = how the program draws the group (docs/IN_GAME_LIMITS.md): 1 pixel after every character of LC12; the speech
+# window moves 6 pixels for an ASCII space whatever the font says (0x020C6D7E) and shows 236 pixels of text (measured: the
+# text starts at 11, the frame at 248, and the widest original line draws 236).
+_LC = dict(gap=1)
+_FALA = dict(gap=1, space=6, window=236)
 LARGURAS = [
     (lambda f, r: 'WANTED poster names', _wanted, '015_WTD16.NFTR'),
-    (lambda f, r: f'table {f.rsplit("/", 1)[-1]}', lambda f, r: r['categoria'] == 'tabelas', 'LC12.NFTR'),
-    (lambda f, r: f'executable {f.rsplit("/", 1)[-1]}', lambda f, r: r['categoria'] == 'executavel', 'LC12.NFTR'),
-    (lambda f, r: r['categoria'], _jogo, 'LC12.NFTR'),
+    (lambda f, r: f'table {f.rsplit("/", 1)[-1]}', lambda f, r: r['categoria'] == 'tabelas', 'LC12.NFTR', 'error', _LC),
+    (lambda f, r: f'executable {f.rsplit("/", 1)[-1]}', lambda f, r: r['categoria'] == 'executavel', 'LC12.NFTR', 'error', _LC),
+    ('dialogos', lambda f, r: r['categoria'] == 'dialogos', 'LC12.NFTR', 'error', _FALA),
+    (lambda f, r: r['categoria'], _jogo, 'LC12.NFTR', 'error', _LC),
 ]
 # Estimated width of one substitution ($_0, $np, %s…) in characters of the widest glyph (an ESTIMATE).
 LARGURA_SUBSTITUICAO = 6

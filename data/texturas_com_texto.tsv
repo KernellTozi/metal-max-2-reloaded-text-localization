@@ -1,12 +1,30 @@
 pak	membro	classe	screen
+Menu/pack_data.pak	000_BT_CR.TEX	numeros	digits
+Menu/pack_data.pak	001_BT_GR.TEX	numeros	digits
+Menu/pack_data.pak	002_BT_WH.TEX	numeros	digits
+Menu/pack_data.pak	003_BT_YE.TEX	numeros	digits
 Menu/pack_data.pak	028_ICON05.TEX	jp_texto	field menu
 Menu/pack_data.pak	039_ICON101.TEX	outro_idioma	status screen
 Menu/pack_data.pak	046_ICON108.TEX	jp_texto	status screen (personality)
 Menu/pack_data.pak	053_ICON11.TEX	jp_texto	item/vehicle menu
-Menu/pack_data.pak	067_ICON136_01.TEX	outro_idioma	elevator panel
+Menu/pack_data.pak	055_ICON113.TEX	outro_idioma	camouflage / notice marks
+Menu/pack_data.pak	058_ICON128_01.TEX	jp_texto	"""now"" marker"
+Menu/pack_data.pak	059_ICON128_02.TEX	jp_texto	"""now"" marker"
+Menu/pack_data.pak	060_ICON128_03.TEX	jp_texto	"""now"" marker"
+Menu/pack_data.pak	061_ICON128_04.TEX	jp_texto	"""now"" marker"
+Menu/pack_data.pak	064_ICON134.TEX	outro_idioma	G / Ex labels
+Menu/pack_data.pak	067_ICON136_01.TEX	jp_texto	lift down button
+Menu/pack_data.pak	068_ICON136_02.TEX	jp_texto	lift down button
+Menu/pack_data.pak	070_ICON137_01.TEX	jp_texto	lift up button
+Menu/pack_data.pak	071_ICON137_02.TEX	jp_texto	lift up button
+Menu/pack_data.pak	073_ICON139_01.TEX	outro_idioma	start button
+Menu/pack_data.pak	074_ICON139_02.TEX	outro_idioma	start button
+Menu/pack_data.pak	077_ICON140_01.TEX	outro_idioma	exit button
+Menu/pack_data.pak	078_ICON140_02.TEX	outro_idioma	exit button
 Menu/pack_data.pak	083_ICON157.TEX	jp_texto	gauge
 Menu/pack_data.pak	084_ICON158.TEX	jp_texto	crafting
 Menu/pack_data.pak	085_ICON159.TEX	jp_texto	crafting
+Menu/pack_data.pak	086_ICON16.TEX	numeros	No. 1-12
 Menu/pack_data.pak	090_ICON167.TEX	jp_texto	vehicle menu
 Menu/pack_data.pak	091_ICON168.TEX	logo	logo
 Menu/pack_data.pak	092_ICON169.TEX	logo	logo
@@ -14,15 +32,36 @@ Menu/pack_data.pak	095_ICON171.TEX	jp_texto	services menu
 Menu/pack_data.pak	096_ICON172.TEX	jp_texto	ranking
 Menu/pack_data.pak	105_ICON20.TEX	jp_texto	battle commands
 Menu/pack_data.pak	107_ICON200_01.TEX	jp_texto	control panel
+Menu/pack_data.pak	108_ICON200_02.TEX	jp_texto	control panel title
+Menu/pack_data.pak	109_ICON200_03.TEX	jp_texto	control panel title
+Menu/pack_data.pak	110_ICON200_04.TEX	jp_texto	control panel title
+Menu/pack_data.pak	111_ICON200_05.TEX	jp_texto	control panel title
+Menu/pack_data.pak	112_ICON200_06.TEX	jp_texto	control panel title
+Menu/pack_data.pak	113_ICON200_07.TEX	jp_texto	control panel title
+Menu/pack_data.pak	114_ICON200_08.TEX	jp_texto	control panel title
+Menu/pack_data.pak	115_ICON200_09.TEX	jp_texto	control panel title
+Menu/pack_data.pak	116_ICON200_10.TEX	jp_texto	control panel title
 Menu/pack_data.pak	118_ICON201_01.TEX	jp_texto	control panel
 Menu/pack_data.pak	119_ICON201_02.TEX	jp_texto	control panel
+Menu/pack_data.pak	121_ICON202_01.TEX	outro_idioma	on / off buttons
+Menu/pack_data.pak	122_ICON202_02.TEX	outro_idioma	on / off buttons
+Menu/pack_data.pak	124_ICON203_01.TEX	outro_idioma	on / off buttons
+Menu/pack_data.pak	125_ICON203_02.TEX	outro_idioma	on / off buttons
 Menu/pack_data.pak	128_ICON206.TEX	jp_texto	control panel
+Menu/pack_data.pak	130_ICON208.TEX	outro_idioma	on / off buttons
+Menu/pack_data.pak	132_ICON218.TEX	outro_idioma	on / off buttons
+Menu/pack_data.pak	142_ICON23.TEX	outro_idioma	action mark
 Menu/pack_data.pak	143_ICON230.TEX	jp_texto	control panel
 Menu/pack_data.pak	144_ICON231.TEX	jp_texto	control panel
 Menu/pack_data.pak	145_ICON232.TEX	jp_texto	control panel
+Menu/pack_data.pak	146_ICON233.TEX	outro_idioma	exit button
+Menu/pack_data.pak	148_ICON234_01.TEX	outro_idioma	on / off buttons
+Menu/pack_data.pak	149_ICON234_02.TEX	outro_idioma	on / off buttons
 Menu/pack_data.pak	151_ICON25.TEX	jp_texto	equipment
+Menu/pack_data.pak	154_ICON28.TEX	numeros	digits
 Menu/pack_data.pak	155_ICON30.TEX	jp_texto	part condition
 Menu/pack_data.pak	164_ICON309.TEX	jp_texto	bonus
+Menu/pack_data.pak	166_ICON310.TEX	jp_texto	bonus wheel
 Menu/pack_data.pak	169_ICON32.TEX	jp_texto	weapon types
 Menu/pack_data.pak	170_ICON33.TEX	jp_texto	attributes
 Menu/pack_data.pak	171_ICON34.TEX	jp_texto	equipment categories
@@ -30,21 +69,56 @@ Menu/pack_data.pak	172_ICON36.TEX	jp_texto	part condition
 Menu/pack_data.pak	173_ICON37.TEX	jp_texto	range
 Menu/pack_data.pak	175_ICON40.TEX	jp_texto	bounty hunt (WANTED)
 Menu/pack_data.pak	176_ICON41.TEX	jp_texto	slots
+Menu/pack_data.pak	177_ICON42.TEX	jp_texto	part labels
+Menu/pack_data.pak	178_ICON43.TEX	jp_texto	attack / defence labels
+Menu/pack_data.pak	179_ICON44.TEX	jp_texto	damage state labels
+Menu/pack_data.pak	180_ICON45.TEX	outro_idioma	LV / EXP labels
 Menu/pack_data.pak	181_ICON46.TEX	jp_texto	garage
 Menu/pack_data.pak	182_ICON48.TEX	jp_texto	skills
 Menu/pack_data.pak	183_ICON49.TEX	jp_texto	status screen
 Menu/pack_data.pak	185_ICON51.TEX	jp_texto	shop
+Menu/pack_data.pak	188_ICON57.TEX	jp_texto	range labels
 Menu/pack_data.pak	191_ICON60.TEX	jp_texto	menu
+Menu/pack_data.pak	192_ICON61.TEX	outro_idioma	complete label
 Menu/pack_data.pak	195_ICON64.TEX	jp_texto	guide
+Menu/pack_data.pak	198_ICON68.TEX	outro_idioma	elevator floor buttons
+Menu/pack_data.pak	199_ICON69.TEX	outro_idioma	elevator floor display
 Menu/pack_data.pak	200_ICON71.TEX	jp_texto	shop
 Menu/pack_data.pak	205_ICON76.TEX	jp_texto	roulette
+Menu/pack_data.pak	209_ICON80_01.TEX	outro_idioma	open / close buttons
+Menu/pack_data.pak	210_ICON80_02.TEX	outro_idioma	open / close buttons
+Menu/pack_data.pak	211_ICON80_03.TEX	outro_idioma	open / close buttons
+Menu/pack_data.pak	212_ICON80_04.TEX	outro_idioma	open / close buttons
+Menu/pack_data.pak	214_ICON81_01.TEX	outro_idioma	on / off buttons
+Menu/pack_data.pak	215_ICON81_02.TEX	outro_idioma	on / off buttons
+Menu/pack_data.pak	216_ICON81_03.TEX	outro_idioma	on / off buttons
+Menu/pack_data.pak	217_ICON81_04.TEX	outro_idioma	on / off buttons
+Menu/pack_data.pak	218_ICON81_05.TEX	outro_idioma	on / off buttons
+Menu/pack_data.pak	219_ICON81_06.TEX	outro_idioma	on / off buttons
+Menu/pack_data.pak	220_ICON81_07.TEX	outro_idioma	on / off buttons
+Menu/pack_data.pak	221_ICON81_08.TEX	outro_idioma	on / off buttons
+Menu/pack_data.pak	223_ICON83.TEX	outro_idioma	start / exit / on / off labels
+Menu/pack_data.pak	224_ICON86.TEX	numeros	digits
+Menu/pack_data.pak	225_ICON88.TEX	numeros	digits
+Menu/pack_data.pak	230_ICON93.TEX	outro_idioma	LV / HP / SP labels
 Menu/pack_data.pak	231_ICON94.TEX	jp_texto	garage
 Menu/pack_data.pak	232_ICON95.TEX	jp_texto	rental
 Menu/pack_data.pak	239_ICON98.TEX	jp_texto	status screen
 Menu/pack_data.pak	240_ICON99.TEX	jp_texto	status screen
+Menu/pack_data.pak	254_NUM_L.TEX	numeros	digits
+Menu/pack_data.pak	256_NUM_M.TEX	numeros	digits
+Menu/pack_data.pak	257_NUM_S.TEX	numeros	digits
+Menu/pack_data.pak	258_NUM_STP.TEX	numeros	digits
+Menu/pack_data.pak	259_NUM_WSM.TEX	numeros	digits
+Menu/pack_data.pak	260_NUM_WSS.TEX	numeros	digits
+Menu/pack_data.pak	261_NUM_WTD.TEX	numeros	digits
+Menu/pack_data.pak	262_NUM_XL.TEX	numeros	digits
+Menu/pack_data.pak	263_NUM_XLL.TEX	numeros	digits
+Menu/pack_data.pak	264_NUM_XXL.TEX	numeros	digits
 Menu/pack_data.pak	277_PIC102.TEX	outro_idioma	panel
 Menu/pack_data.pak	278_PIC103.TEX	outro_idioma	panel
 Menu/pack_data.pak	279_PIC104.TEX	jp_texto	panel (organizer)
+Menu/pack_data.pak	287_PIC111.TEX	outro_idioma	elevator floor display
 Menu/pack_data.pak	288_PIC112.TEX	jp_texto	tank status
 Menu/pack_data.pak	289_PIC113.TEX	jp_texto	bounty stamp
 Menu/pack_data.pak	295_PIC119.TEX	jp_texto	Download Play
@@ -54,7 +128,7 @@ Menu/pack_data.pak	310_PIC60.TEX	outro_idioma	poster
 Menu/pack_data.pak	314_PIC82.TEX	logo	boot screen
 Menu/pack_data.pak	315_PIC83.TEX	logo	boot screen
 Menu/pack_data.pak	316_PIC85.TEX	jp_texto	panel
-Menu/pack_data.pak	317_PIC88.TEX	outro_idioma	panel
+Menu/pack_data.pak	317_PIC88.TEX	numeros	No. 1-12
 Menu/pack_data.pak	318_PIC90.TEX	jp_texto	panel (download)
 Menu/pack_data.pak	319_PIC91.TEX	jp_texto	panel
 Menu/pack_data.pak	322_PIC95.TEX	jp_texto	panel
@@ -70,13 +144,28 @@ SubMenu/pack_data.pak	012_H_ST_B3.NCGR	jp_texto	shop
 SubMenu/pack_data.pak	054_LOVE_BG0.NCGR	jp_texto	affinity
 SubMenu/pack_data.pak	097_SPR_OBJ.NCGR	jp_texto	classes
 SubMenu/pack_data.pak	128_VENDOR1.NCGR	jp_texto	ranking
+SubMenu/pack_data.pak	130_VENDOR1.NSCR	outro_idioma	vending machine (decorative lettering)
 SubMenu/pack_data.pak	131_VENDORKINGAKU.NSCR	jp_texto	ranking
-SubMenu/Town/pack_data.pak	(several)	jp_texto	town map
+SubMenu/Town/pack_data.pak	000_CESA_ATTENTION.NSCR	jp_texto	CESA notice (drawn with the tile set 007_LOGO_INC.NCGR)
+SubMenu/Town/pack_data.pak	001_H04_TOWNMAP.NCGR	jp_texto	town map
+SubMenu/Town/pack_data.pak	005_LOGO_CATTLE.NSCR, 006_LOGO_EB.NSCR, 009_LOGO_INC.NSCR, 010_LOGO_KADO.NSCR, 003_LOGO.NCGR, 007_LOGO_INC.NCGR	logo	boot logos
+SubMenu/Town/pack_data.pak	011_T01_TOWNMAP.NCGR	jp_texto	town map
+SubMenu/Town/pack_data.pak	013_T02_TOWNMAP.NCGR	jp_texto	town map
+SubMenu/Town/pack_data.pak	015_T03_TOWNMAP.NCGR	jp_texto	town map
+SubMenu/Town/pack_data.pak	017_T04_TOWNMAP.NCGR	jp_texto	town map
+SubMenu/Town/pack_data.pak	019_T05D_TOWNMAP.NCGR	jp_texto	town map
+SubMenu/Town/pack_data.pak	021_T05U_TOWNMAP.NCGR	jp_texto	town map
+SubMenu/Town/pack_data.pak	023_T06_TOWNMAP.NCGR	jp_texto	town map
+SubMenu/Town/pack_data.pak	025_T07_TOWNMAP.NCGR	jp_texto	town map
+SubMenu/Town/pack_data.pak	027_T08_TOWNMAP.NCGR	jp_texto	town map
+SubMenu/Town/pack_data.pak	029_T09_TOWNMAP.NCGR	jp_texto	town map
+SubMenu/Town/pack_data.pak	031_T10_TOWNMAP.NCGR	jp_texto	town map
+SubMenu/Town/pack_data.pak	033_T11B_TOWNMAP.NCGR	jp_texto	town map
+SubMenu/Town/pack_data.pak	035_T11_TOWNMAP.NCGR	jp_texto	town map
+SubMenu/Town/pack_data.pak	037_T12_TOWNMAP.NCGR	jp_texto	town map
+SubMenu/Town/pack_data.pak	039_TAKION_SETUMEI.NCGR	jp_texto	Download Play
 SubMenu/Town/pack_data.pak	041_TAKION_SETUMEI.NSCR	jp_texto	Download Play
 SubMenu/Town/pack_data.pak	042_TITLE_D.NCGR	jp_texto	title screen
-SubMenu/Town/pack_data.pak	005_LOGO_CATTLE.NSCR, 006_LOGO_EB.NSCR, 009_LOGO_INC.NSCR, 010_LOGO_KADO.NSCR, 003_LOGO.NCGR, 007_LOGO_INC.NCGR	logo	boot logos
-SubMenu/Town/pack_data.pak	000_CESA_ATTENTION.NSCR	jp_texto	CESA notice
-SubMenu/Town/pack_data.pak	039_TAKION_SETUMEI.NCGR	jp_texto	CESA notice
 EVENT/TXT01/pack_data.pak	000_OP_FONT.NCGR	jp_texto	opening
 EVENT/tex/pack_data.pak	070_EVE01FONT01.TEX	jp_texto	opening
 EVENT/tex/pack_data.pak	071_EVE01FONT02.TEX	jp_texto	opening
@@ -99,20 +188,41 @@ Mini/TANK/tex/pack_data.pak	000_BANG_A.TEX	jp_texto	tank minigame (title)
 Mini/TANK/tex/pack_data.pak	021_SENSHA_SCREEN.TEX	jp_texto	tank minigame
 Mini/TANK/tex/pack_data.pak	022_SENSHA_TIMEUP.TEX	outro_idioma	tank minigame
 Mini/SLOT/tex/pack_data.pak	008_SLOT_F01.TEX	outro_idioma	slot machine
+Mini/SLOT/tex/pack_data.pak	009_SLOT_F02.TEX	outro_idioma	slot machine
 Mini/SLOT/tex/pack_data.pak	010_SLOT_F11.TEX	outro_idioma	slot machine
+Mini/SLOT/tex/pack_data.pak	011_SLOT_F12.TEX	outro_idioma	slot machine
 Mini/SLOT/tex/pack_data.pak	012_SLOT_F21.TEX	outro_idioma	slot machine
+Mini/SLOT/tex/pack_data.pak	013_SLOT_F22.TEX	outro_idioma	slot machine
 Mini/SLOT/tex/pack_data.pak	062_SLOT_X01.TEX	jp_texto	slot machine
 Mini/SHARE/tex/pack_data.pak	003_COUNT_04.TEX	outro_idioma	minigames
 Battle/enemy/ez356/tex/pack_data.pak	023_MOJI_01.TEX	jp_texto	boss (roulette)
+Battle/enemy/ez356/tex/pack_data.pak	024_MOJI_02.TEX	jp_texto	boss (roulette)
+Battle/enemy/ez356/tex/pack_data.pak	025_MOJI_03.TEX	jp_texto	boss (roulette)
+Battle/enemy/ez356/tex/pack_data.pak	026_MOJI_04.TEX	jp_texto	boss (roulette)
+Battle/enemy/ez356/tex/pack_data.pak	027_MOJI_05.TEX	jp_texto	boss (roulette)
+Battle/enemy/ez356/tex/pack_data.pak	028_MOJI_06.TEX	jp_texto	boss (roulette)
 SubMap/tex/pack_data.pak	1231_H08R01F01KAN4.TEX	outro_idioma	sign
 SubMap/tex/pack_data.pak	1420_H15F01NEON01.TEX	outro_idioma	neon sign
 SubMap/tex/pack_data.pak	1421_H15F01NEON02.TEX	outro_idioma	neon sign
 SubMap/tex/pack_data.pak	1703_H26B01NUM01.TEX	numeros	floor sign
+SubMap/tex/pack_data.pak	1857_H30DNO1.TEX	numeros	room and floor numbers
+SubMap/tex/pack_data.pak	1858_H30DNO10.TEX	numeros	room and floor numbers
+SubMap/tex/pack_data.pak	1859_H30DNO11.TEX	numeros	room and floor numbers
+SubMap/tex/pack_data.pak	1860_H30DNO12.TEX	numeros	room and floor numbers
+SubMap/tex/pack_data.pak	1861_H30DNO2.TEX	numeros	room and floor numbers
+SubMap/tex/pack_data.pak	1862_H30DNO3.TEX	numeros	room and floor numbers
+SubMap/tex/pack_data.pak	1863_H30DNO4.TEX	numeros	room and floor numbers
+SubMap/tex/pack_data.pak	1864_H30DNO5.TEX	numeros	room and floor numbers
+SubMap/tex/pack_data.pak	1865_H30DNO6.TEX	numeros	room and floor numbers
+SubMap/tex/pack_data.pak	1866_H30DNO7.TEX	numeros	room and floor numbers
+SubMap/tex/pack_data.pak	1867_H30DNO8.TEX	numeros	room and floor numbers
 SubMap/tex/pack_data.pak	1924_H31KAN01.TEX	jp_texto	sign (salon)
 SubMap/tex/pack_data.pak	2158_HA_WANTEDA.TEX	outro_idioma	poster
 SubMap/tex/pack_data.pak	2161_HOUSE_OBJ01.TEX	outro_idioma	sign
 SubMap/tex/pack_data.pak	2193_IN24_CON.TEX	jp_texto	sign
+SubMap/tex/pack_data.pak	2204_KANBAN.TEX	jp_texto	sign (same picture as the one of the world map)
 SubMap/tex/pack_data.pak	2397_T01R02B01TAT01.TEX	jp_texto	sign (car wash)
+SubMap/tex/pack_data.pak	2589_T02R01KAN01.TEX	jp_texto	sign
 SubMap/tex/pack_data.pak	2643_T03HOU06.TEX	outro_idioma	sign
 SubMap/tex/pack_data.pak	3223_T11R01KAMIB01.TEX	jp_texto	shop icons
 SubMap/tex/pack_data.pak	3224_T11R01KAMIB02.TEX	jp_texto	shop icons
@@ -120,6 +230,17 @@ SubMap/tex/pack_data.pak	3290_T12R01KAMIA01.TEX	jp_texto	shop icon
 SubMap/tex/pack_data.pak	3291_T12R01KAMIA02.TEX	jp_texto	shop icon
 SubMap/tex/pack_data.pak	784_D14F03NUM10N.TEX	numeros	floor sign
 SubMap/tex/pack_data.pak	818_D14MOZI02.TEX	outro_idioma	sign
-SubMap/tex/pack_data.pak	2589_T02R01KAN01.TEX	jp_texto	sign
 World/tex/pack_data.pak	192_KANBAN.TEX	jp_texto	sign (world map)
+pack_data.pak	013_WL_ICON.NCGR	outro_idioma	now loading
 pack_data.pak	015_WTD16.NFTR	jp_texto	WANTED poster font
+Battle/effect/tex/pack_data.pak	216_EFG84_A.TEX	jp_texto	out-of-ammo lettering
+Battle/effect/tex/pack_data.pak	217_EFG84_B.TEX	jp_texto	out-of-ammo lettering
+Battle/effect/tex/pack_data.pak	218_EFG84_C.TEX	jp_texto	out-of-ammo lettering
+Battle/effect/tex/pack_data.pak	219_EFG85_A.TEX	jp_texto	out-of-ammo lettering
+Battle/effect/tex/pack_data.pak	220_EFG85_B.TEX	jp_texto	out-of-ammo lettering
+Battle/effect/tex/pack_data.pak	221_EFG85_C.TEX	jp_texto	out-of-ammo lettering
+Battle/enemy/ez085/tex/pack_data.pak	010_EZ085_G01.TEX	outro_idioma	enemy sign
+Battle/enemy/ez085/tex/pack_data.pak	011_EZ085_G02.TEX	outro_idioma	enemy sign
+Battle/enemy/ez085/tex/pack_data.pak	012_EZ085_G03.TEX	outro_idioma	enemy sign
+Battle/MAP/tex/pack_data.pak	079_BGB16_WANTED.TEX	outro_idioma	poster (battle background)
+SubMenu/Status4/pack_data.pak	040_STATUS_HPLVSP.NCBR	outro_idioma	HP / LV / SP labels

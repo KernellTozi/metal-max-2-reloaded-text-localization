@@ -46,7 +46,7 @@ replaces exactly the original it was made from.
 
 | Format | Read | Write | How it is written |
 |---|---|---|---|
-| `.TEX` palette 4 / 16 / 256 colours (formats 2, 3, 4) | yes | yes | indexes from the PNG. With `--nearest`, a colour that is not in the palette becomes the closest palette colour; without it, such a colour is an error. |
+| `.TEX` palette 4 / 16 / 256 colours (formats 2, 3, 4) | yes | yes | the indexes of the PNG are used as they are while its palette is still the one of the game: two palette entries of the same colour (a transparent black and an opaque one) stay apart. If the editor reordered the palette or saved RGBA, pixels are matched by colour. With `--nearest`, a colour that is not in the palette becomes the closest palette colour; without it, such a colour is an error. |
 | `.TEX` A3I5 / A5I3 (formats 1, 6) | yes | yes | palette index plus alpha level, both from the RGBA PNG |
 | `.TEX` 4×4 compressed (format 5) | yes | yes | every 4×4 block is encoded again. Unchanged blocks keep their stored bytes; changed blocks pick palette entries and one of the four block modes, then are checked by decoding them. |
 | `.TEX` direct colour (format 7) | yes | yes | RGB555 + alpha bit |

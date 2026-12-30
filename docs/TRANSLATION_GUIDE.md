@@ -7,7 +7,6 @@ A practical path from the Japanese cartridge to a translated, playable build.
 - Your own dump of the Japanese cartridge; check it against [SOURCES.md](SOURCES.md).
 - Python 3.11+ (standard library only; Pillow only for contact sheets).
 - A gettext editor (Poedit, Weblate, Lokalize…), a hex editor, a DS emulator.
-- A tool to rebuild the NitroFS of a DS ROM (any common NDS file-system tool). These tools read the ROM; they do not write it.
 
 ## 1. Extract everything
 
@@ -29,8 +28,8 @@ python -X utf8 -B tools/04_codigos_e_medidas.py
 | 1 | Dialogue (`dialogos`) | 19,973 pages | 337 `.MSG` files. Watch the choice and conditional codes. |
 | 1 | System, battle, shop and WANTED messages (`mensagens_sistema`) | 2,182 | Shown constantly; heavy use of `$BN`, `$_I`, `$WW`. |
 | 1 | Name lists (`tabelas`) | 3,032 | Items (1,580), enemies, skills, vehicles, classes, titles, paints, NPC and town names. Names are reused inside dialogue through codes, so fix them first. |
-| 1 | **Executable strings** (`executavel`) | 1,852 | Options, save/load, naming screen, shops, minigames, Download Play. Fixed slots: must fit the original bytes (§5). |
-| 1 | **Text in images** | 90 images | Menus, battle commands, town map, title screen, opening text: [TEXT_IN_IMAGES.md](TEXT_IN_IMAGES.md) |
+| 1 | **Executable strings** (`executavel`) | 1,890 | Options, save/load, naming screen, shops, minigames, Download Play. Fixed slots: must fit the original bytes (§5). |
+| 1 | **Text in images** | 138 images | Menus, battle commands, town map, title screen, opening text: [TEXT_IN_IMAGES.md](TEXT_IN_IMAGES.md) |
 | 2 | Descriptions and hunting guide (`descricoes`) | 1,908 | Item/skill/class help and the monster guide. |
 | 2 | Shop window titles (`nomes_falantes`) | 225 | `NAME` section of shop `.MSG` files. |
 | 2 | Staff credits (`creditos`) | 450 | Mostly names; translate the job titles. |
@@ -60,7 +59,12 @@ Rules for the codes are in [CONTROL_CODES.md](CONTROL_CODES.md). In short:
 
 - copy every `$…` and `@…` code;
 - translate the arguments of `$WSA(…)`/`$WSB(…)` (they are menu options) and of `$?s(…)`, `$?m(…)` and `$?r(…)`;
-- stay within 3 lines per dialogue page.
+- stay within 3 lines per dialogue page, and 236 pixels per line;
+- write `％` (full width), never `%`, unless the original has it;
+- work out the number of every `@xNNN` again: it steps back from the end of your words.
+
+Read [IN_GAME_LIMITS.md](IN_GAME_LIMITS.md) **before** choosing names: an item, enemy or skill name of more than 11 characters is cut unless the program is
+changed.
 
 The script label (`info.rotulo`, e.g. `T11_CBL_N8_SEL20`) usually tells you the place (`T11`), the NPC (`N8`) and the kind of line (`SEL` seems to mark a choice prompt) of an entry. `info.rotulo_origem` says whether the label was found as text (`direto`) or rebuilt by variation (`inferido_…`, a hint only). `tools/18_traducao.py` groups lines by map, speaker or event and exports every entry with its context as JSON lines: see [TRANSLATOR_TOOLS.md](TRANSLATOR_TOOLS.md).
 
@@ -89,7 +93,7 @@ python -X utf8 -B tools/07_volumes.py textos_mybuild "My language"
 
 ## 7. Easy to miss
 
-- The **Download Play child** (`child.srl`) has its own executable (399 strings) and banner.
+- The **Download Play child** (`child.srl`) has its own executable (413 strings) and banner.
 - **Choice arguments** (`$WSB(…)`) are text.
 - The **frog-race names** in overlay 1 are Shift-JIS fixed fields, not UTF-16.
 - **Battle commands and the field menu** are pictures (`Menu/pack_data.pak`).

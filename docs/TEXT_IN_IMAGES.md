@@ -9,29 +9,32 @@ All **12,498 images** were decoded and inspected visually, through contact sheet
 - 12,309 3D textures (`.TEX`, Nitro texture formats: palette 4/16/256 colours, A3I5, A5I3, 4×4 compressed, direct colour);
 - 63 tile sets (`NCGR`) with their 126 screens (`NSCR`) and palettes (`NCLR`), drawn on the 2D layers.
 
-124 images have text. The list (package, file, class and the screen where it appears) is [`data/texturas_com_texto.tsv`](../data/texturas_com_texto.tsv). The words themselves are not published; open the image from your own copy.
+245 images have text. The list (package, file, class and the screen where it appears) is [`data/texturas_com_texto.tsv`](../data/texturas_com_texto.tsv). The words themselves are not published; open the image from your own copy.
 
 | Class | Images | Meaning |
 |---|---:|---|
-| `jp_texto` | 90 | Japanese to translate |
-| `outro_idioma` | 23 | English or Latin letters (`STATUS`, `GOAL`, `TIME UP`, neon signs…). Translate only if you want them localized. |
+| `jp_texto` | 138 | Japanese to translate |
+| `outro_idioma` | 66 | English or Latin letters (`STATUS`, `GOAL`, `EXIT`, `ON`/`OFF` buttons, neon signs…). Translate only if you want them localized. |
 | `logo` | 9 | Publisher/developer logos and the game logo |
-| `numeros` | 2 | Floor numbers |
+| `numeros` | 32 | Digits, room and floor numbers |
 
-The other images were checked and have no text to translate: portraits, maps, effects, digits, icons.
+The other images were checked and have no text to translate: portraits, maps, effects, icons. Until 2.1.2 the list had 124 images: buttons
+and panels in English, digits, the "now" marker, the bonus wheel, the out-of-ammo lettering, 14 town maps (one line called
+"several") and others were missing or in the wrong class.
 
 ### Where the Japanese in images is
 
 | Area | Images | What |
 |---|---:|---|
-| `Menu/pack_data.pak` | 50 | <ul><li>Field menu and battle command column (`ICON05`, battle command plates);</li><li>status, equipment and tank-status headings;</li><li>shop, garage, rental, crafting and services tabs;</li><li>weapon types and range labels;</li><li>the **control panels** of in-game terminals (7) and other panels;</li><li>WANTED stamp and bounty screen, roulette, ranking, guide, gauges, bonus, Download Play.</li></ul> |
+| `Menu/pack_data.pak` | 72 | <ul><li>Field menu and battle command column (`ICON05`, battle command plates);</li><li>status, equipment and tank-status headings;</li><li>shop, garage, rental, crafting and services tabs;</li><li>weapon types and range labels;</li><li>the **control panels** of in-game terminals, their titles (10) and the lift buttons;</li><li>WANTED stamp and bounty screen, roulette, ranking, guide, gauges, bonus, Download Play.</li></ul> |
 | `SubMenu/pack_data.pak` | 9 | Status, classes, affinity, shop/equipment, ranking and hunter-name screens |
-| `SubMenu/Town/pack_data.pak` | 5 | **2D screens:** the town map with town names, the title screen menu, the Download Play screen, the content-rating notice (2) |
+| `SubMenu/Town/pack_data.pak` | 19 | **2D screens:** 15 town maps with their names, the title screen menu, the Download Play screen, the content-rating notice (`000_CESA_ATTENTION.NSCR`, drawn with the tile set `007_LOGO_INC.NCGR`) |
+| `Battle/effect/tex` | 6 | Lettering shown as a battle effect (out of ammo) |
 | `Mini/**` | 11 | Frog race (titles, labels), tank minigame (title, labels), slot machine score board |
-| `SubMap/tex/pack_data.pak` | 8 | Shop icons and signs inside towns (salon, car wash…) |
+| `SubMap/tex/pack_data.pak` | 9 | Shop icons and signs inside towns (salon, car wash…) |
 | `EVENT/tex`, `EVENT/TXT01` | 3 | **Opening story text** (drawn as textures) |
 | `ED/tex` | 1 | Ending |
-| `Battle/enemy/…/tex` | 1 | Letters on the roulette of one boss |
+| `Battle/enemy/ez356/tex` | 6 | Letters on the roulette of one boss |
 | `World/tex` | 1 | A sign on the world map |
 | `pack_data.pak` | 1 | The **WANTED poster font** `WTD16.NFTR` (see below) |
 
@@ -45,7 +48,7 @@ There are four `NFTR` fonts, all with **UTF-16** character maps:
 |---|---:|---:|---|---|
 | `LC12.NFTR` (NitroFS root) | 11 | 7,111 | Dialogue and menus: it has every character of every original text (proven) | ASCII + `§ ¨ ° ± ´ ¶ × ÷`, Greek, Cyrillic, full-width forms |
 | `debug_LC_10.NFTR` (NitroFS root) | 9 | 7,111 | Debug screens | same as LC12 |
-| `ITEM.NFTR` (`pack_data.pak`) | 14 | 3,724 | named "Item" in the executable's font table; which screens use it is **not known** (hypothesis) | same Latin set, fewer kanji |
+| `ITEM.NFTR` (`pack_data.pak`) | 14 | 3,724 | the menu of the title screen and the lists of items, skills and status screens (seen in game) | same Latin set, fewer kanji |
 | `WTD16.NFTR` (`pack_data.pak`) | 16 | 104 | WANTED poster names: exactly the characters of the 42 names in `WANTED_DATA.NAM` (proven by data) | **only** the kana and kanji of the bosses' names, 3 ASCII signs |
 
 - **None of them has accented Latin letters** (`á é ç ã ñ ü`…). A translation into a European language must add glyphs. Two options:

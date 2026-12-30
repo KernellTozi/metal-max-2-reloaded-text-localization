@@ -19,6 +19,9 @@ A run is repacked only when all of this holds (otherwise the build stops and nam
 - the bytes between the strings are zero (padding, not data);
 - in an overlay, every pointer to the run is in that same overlay (overlays share one address range, so a pointer
   from elsewhere could mean another overlay);
+- no literal holding its address is also the base of a table that the code reads past the string, and no word of the code
+  area equals its address without being loaded by an LDR (kit/exerefs.py: table_base, code_word; need codigo_ate);
+- no pointer to the run is in the secure area (the first 0x4000 bytes of the ARM9);
 - no string of the run is flagged as suspicious (may be data); the run uses one encoding.
 Residual risk (HYPOTHESIS, not verified without gameplay): a u32 that equals a string address by coincidence and is
 not a pointer would be changed too; code that reaches a string by base + offset of an earlier string is not seen.
@@ -30,6 +33,8 @@ import bisect
 import struct
 
 from kit.exerefs import Program, runs
+
+SECURE_AREA = 0x4000       # first bytes of the ARM9: encrypted in the cartridge, covered by a header checksum, never rewritten
 
 
 class RepackError(ValueError):
@@ -107,9 +112,11 @@ def run_blockers(prog: Program, key, data, base, items, text_spans=None):
         i = bisect.bisect_right(sp, (pos, float('inf'))) - 1
         return i >= 0 and sp[i][0] <= pos < sp[i][1]
     out = []
+    size = {n: len(d) for n, d, _ in prog.files}
     starts = {base + a for a, _, _, _ in items}
-    for a, _, k, r in items:
-        kinds = {kd: [h for h in hs if kd == 'direct' or not in_text(h)] for kd, hs in prog.kinds(base + a).items()}
+    for a, b, k, r in items:
+        kinds = {kd: [h for h in hs if kd == 'direct' or not in_text(h)] for kd, hs in
+                 prog.kinds(base + a, b - a).items()}
         kinds = {kd: hs for kd, hs in kinds.items() if hs}
         if 'direct' not in kinds:
             out.append(f'{k}: reached by {", ".join(kinds) or "no known reference"}, not by a direct pointer')
@@ -118,6 +125,9 @@ def run_blockers(prog: Program, key, data, base, items, text_spans=None):
             h = kinds[other[0]][0]
             out.append(f'{k}: also reached by {", ".join(other)} (at {h[0].rsplit("/", 1)[-1]}@0x{h[1]:X}), '
                        f'which cannot be rewritten')
+        low = [h for h in kinds.get('direct', ()) if h[0].endswith('sys/arm9.bin') and h[1] < SECURE_AREA < size[h[0]]]
+        if low:
+            out.append(f'{k}: its pointer at 0x{low[0][1]:X} is in the secure area of the ARM9, which cannot be rewritten')
         if 'direct' in kinds and 'overlay9_' in key and any(h[0] != key for h in kinds['direct']):
             out.append(f'{k}: pointer outside this overlay ({kinds["direct"][0][0].rsplit("/", 1)[-1]})')
         if r['info'].get('suspeito'):
@@ -138,11 +148,11 @@ def run_blockers(prog: Program, key, data, base, items, text_spans=None):
     return out
 
 
-def repack_program(files: dict, cfg: dict, records: dict, changes: dict, allow=True):
+def repack_program(files: dict, cfg: dict, records: dict, changes: dict, allow=True, code_end=None):
     """files = {key: bytes} of every executable of ONE program; cfg = {key: base}; records/changes per key.
     Strings that fit stay in place; runs holding a string that does not fit are laid out again.
     Returns ({key: new bytes}, report, pointers rewritten). Raises RepackError naming the blocker."""
-    prog = Program([(k, d, cfg[k]) for k, d in files.items()])
+    prog = Program([(k, d, cfg[k]) for k, d in files.items()], code_end)
     out = {k: bytearray(d) for k, d in files.items()}
     all_spans = {k: string_spans(records.get(k, {})) for k in files}
     text_spans = {k: [(a, b) for a, b, _, _ in sp] for k, sp in all_spans.items()}

@@ -83,6 +83,8 @@ A `msgid` that differs from your extraction is also an error (`--allow-changed-m
 | ROM, extraction, export, reference map or `.po` header from different ROMs (SHA-256) | error (`--allow-other-source`: warning) |
 | `msgid` different from your extraction | error (`--allow-changed-msgid`: warning) |
 | Control codes: the window/page sequence (`$WZ $WW $WP $WC $WQ $WT $WO`, `@wN`, `@k`, `@x…`, `@y…`) changed | error |
+| The number in `@xNNN` changed, or kept although the words before it changed | warning: it steps back NNN pixels from the end of those words, so it has to be worked out again |
+| An ASCII `%` more or less than in the original, outside the executables and scripts | error: the game may read it as a printf format and stop. Write `％` (U+FF05) |
 | Choices `$WSA(…)`/`$WSB(…)`: missing, added, or with another number of options | error |
 | Conditions `$?r(…)`, `$?s(…)`, `$?m(…)`: missing, added, other number of alternatives, or nested differently | error |
 | Substitutions (`$_N`, names, numbers) missing or added | error. Reordering is allowed: they are filled by index, and 16 original texts already use them out of order. |
@@ -91,7 +93,7 @@ A `msgid` that differs from your extraction is also an error (`--allow-changed-m
 | Number of pages (`\0`) changed | error |
 | Character that the font which draws this text cannot draw (after the glyphs of `--glyphs`, which are really added to the fonts during the check) | error |
 | Line wider than the screen (256 pixels) in the font that draws it | error |
-| Line wider than the widest original line of its group | warning |
+| Line wider than the speech window (236 pixels), or than the widest original line of its group | warning |
 | Line that may pass that width after a name or number is substituted (6 characters assumed) | warning |
 | Script literal (`.NUT`) with a character Shift-JIS cannot hold (accented Latin letters) | error |
 | Script literal that is an NPC/town lookup key | error |
@@ -110,10 +112,13 @@ A `msgid` that differs from your extraction is also an error (`--allow-changed-m
 |---|---|---|
 | `LC12.NFTR` (12×11, 1 bpp) | every text in the game files and the executables | confirmed: it has every character of every original text |
 | `015_WTD16.NFTR` (15×16, 2 bpp, 104 glyphs) | WANTED boss names (`075_WANTED_DATA.NAM`) | confirmed by data: it holds exactly the characters of the 42 names |
-| `004_ITEM.NFTR` (13×14, 2 bpp) | named "Item" in the ARM9 font table; which screens use it is not known | hypothesis: a character missing there is a **warning**, not an error |
+| `004_ITEM.NFTR` (13×14, 2 bpp) | the menu of the title screen and the lists of items, skills and status screens | seen; other screens may use it: a character missing there is a **warning**, not an error |
 | `debug_LC_10.NFTR` (9×9) | debug screens | hypothesis |
 
-Widths are measured with the advance widths of the font (`CWDH`):
+Widths are measured with the advance widths of the font (`CWDH`) **and the spacing of the program**: with `LC12` it adds
+1 pixel after every character, and the speech window moves a fixed 6 pixels for an ASCII space
+([IN_GAME_LIMITS.md](IN_GAME_LIMITS.md) §2). Until 2.1.2 only the font widths were added up, so a line of 35 letters came out about 35 pixels too short. The rule
+of each group is in `projeto.LARGURAS`. A change to the font or to those instructions changes the result: adjust it there.
 
 - a line ends at a line break, a new page (`\0`) or `$WP` (a new page in the same window);
 - every choice option is a line of its own;
@@ -123,12 +128,12 @@ The limit of each group is the widest original line that still fits the 256-pixe
 
 | Group | Limit (px) |
 |---|---:|
-| dialogue | 250 |
-| system messages | 255 |
-| descriptions | 232 |
-| credits | 198 |
-| shop window titles | 98 |
-| menus | 150 |
+| dialogue | 236 (the window) |
+| system messages | 235 |
+| descriptions | 253 |
+| credits | 215 |
+| shop window titles | 106 |
+| DS menu title | 164 |
 | WANTED names (`WTD16`) | 144 |
 | name tables | widest original of each file |
 
@@ -136,8 +141,8 @@ Development notes wider than the screen are left out.
 
 What these limits do not know:
 
-- the real window of each screen, which may be narrower than the widest original line;
-- the size of the name buffers in memory.
+- the real window of each other screen, which may be narrower than the widest original line;
+- the size of the name buffers in memory: they are listed in [IN_GAME_LIMITS.md](IN_GAME_LIMITS.md) §1, and step 14 does not check them.
 
 So a warning means "look at it", and no warning does not mean "fits": test in an emulator.
 
@@ -162,7 +167,8 @@ So a warning means "look at it", and no warning does not mean "fits": test in an
 | Pictures (`.TEX`, `NCGR`/`NSCR`/`NCLR`) | Step 17: same size and format, unchanged pixels keep their stored values, new tiles appended when safe ([GRAPHICS.md](GRAPHICS.md)) | technically validated |
 
 "Technically validated" means: tested on the real files by the round trip of step 16 and by the synthetic tests.
-It does **not** mean the game was played with the result. See [TESTING.md](TESTING.md).
+It does **not** mean that every screen was seen in game. A complete translation built this way was played: what it showed is
+in [IN_GAME_LIMITS.md](IN_GAME_LIMITS.md). See also [TESTING.md](TESTING.md).
 
 ## 4. The `.NAM` pools and their references
 
@@ -170,11 +176,11 @@ A `.NAM` file is only a list of strings. Other files hold the position where eac
 records: `.ARR` tables in `xls/data`, the ARM9 and overlay 6. Step 13 finds those tables from the data alone:
 a run of fields at a constant stride whose values are all string starts of one pool.
 
-- Result on the Japanese ROM: 33 tables, 5,727 of the 5,855 non-empty strings reached. Most fields are
+- Result on the Japanese ROM: 33 tables, 5,732 of the 5,855 non-empty strings reached. Most fields are
   **byte** offsets; the `ENCOUNT_DATA` table in overlay 6 uses character offsets.
 - No table was found for `HUNT_DATA` (1 string), `SAKUSEI_BASHO` (77), `SYSWORD_SUBABILITYNAME` (24),
-  `SYSWORD_SUBCLASSNAME` (7) and the last 10 strings of `MAP_INFOW`; 9 more lost their only field in a dispute
-  (below). These 128 strings can only change in place (same length or shorter; shorter ones are padded with
+  `SYSWORD_SUBCLASSNAME` (7) and the last 10 strings of `MAP_INFOW`; 4 more lost their only field in a dispute
+  (below). These 123 strings can only change in place (same length or shorter; shorter ones are padded with
   spaces).
 - Version 2.1 searched again for these pools, in **all** 16,628 extracted files:
   - every file type, every package, the executables, the child;
@@ -191,10 +197,14 @@ a run of fields at a constant stride whose values are all string starts of one p
   it is treated as fixed slots on purpose.
 - Adjacent tables of different pools sometimes run into each other (the ARM9 arrays of the `SYSWORD_*` and
   `SETUMEI_*` pools, and an array in overlay 6 that runs into the first record of the skill table): a small
-  value at the boundary is a valid start in both pools. 13 such disputed fields are **left out of both tables**
+  value at the boundary is a valid start in both pools. 8 such disputed fields are **left out of both tables**
   and never rewritten; the pools involved are never repacked, so those fields keep pointing at the old, still
-  valid text. Their strings can grow only if another field also reaches them. *Pending:* decide each boundary
-  from the code that reads the arrays.
+  valid text. Their strings can grow only if another field also reaches them.
+- Five fields that were disputed until 2.1.2 (`SYSWORD_ZOKUSEI`, `SETUMEI_ZOKUSEI`, `SETUMEI_TOKUSEI`) are now decided: the field before
+  them is 0, their values are the first strings of the pool in order, and the table goes on right after. The rules are in
+  `projeto.NAM_AJUSTES`; step 13 proves each one again on your files and prints it.
+- **Correction:** the table of `WANTED_INFO` has 67 records, not 68. The field after the last one belongs to the list of
+  drinks of the bars. See [KNOWN_ISSUES.md](KNOWN_ISSUES.md#data-and-formats) for what it did.
 - The Download Play ARM9 contains copies of some of these tables but not the pools; they are reported and never
   changed.
 - A table found this way is real (its values hit every string start), but **other references may exist**
@@ -217,6 +227,8 @@ The fonts cover ASCII, kana, kanji and full-width forms, but no accented Latin l
 - `15` writes `<out>.glyphs.png` so you can look at them. `kit.nftr.compose_accent()` draws a first version
   from the base letter of the same font; small fonts need hand touches.
 - Pass the same file to `14` with `--glyphs=` so it stops reporting those characters as missing.
+- **Only add characters.** If you edit the font by other means, never point ASCII or kana of `LC12` to other glyph
+  numbers: the game stops on a black screen ([IN_GAME_LIMITS.md](IN_GAME_LIMITS.md) §4). Changing the drawing or the width in place is safe.
 
 ## 6. Patches
 
@@ -227,8 +239,7 @@ The fonts cover ASCII, kana, kanji and full-width forms, but no accented Latin l
   new ROM.
 - The synthetic tests also decode both formats with a second decoder written separately from the format documents
   (`tools/testes/test_patches.py`).
-- The Linux CI job is set up to apply every VCDIFF test patch with the **xdelta3** program (pending until the
-  first CI run on GitHub).
+- The Linux CI job applies every VCDIFF test patch with the **xdelta3** program.
 
 ## 7. Known limits
 
@@ -237,7 +248,7 @@ See [KNOWN_ISSUES.md](KNOWN_ISSUES.md). In short:
 - executable strings grow only inside their run, only with `--allow-exe-repack`, and only where every string of the
   run has direct pointers alone. A data word that looks like an address would be rewritten too: check in game;
 - script literals are Shift-JIS (no accented Latin letters);
-- widths are checked against the widest original line, not against each real window; name buffers are not
-  measured;
+- widths are checked against the speech window and, elsewhere, against the widest original line; the sizes of the name
+  buffers are documented ([IN_GAME_LIMITS.md](IN_GAME_LIMITS.md)) but not checked;
 - larger tile sets (step 17) are not checked against video memory;
 - the Download Play child keeps its old RSA signature, which a real DS checks.

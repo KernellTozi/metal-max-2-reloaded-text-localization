@@ -25,10 +25,11 @@ ROM, game file or translation is used: every fixture is built inside the tests.
 | `test_readers.py` | <ul><li>executable strings that follow a data field or an ASCII name, full-width text, strings with no pointer;</li><li>machine code that looks like a short text, a pointer into the middle of a text.</li></ul> |
 | `test_translator_tools.py` | progress, repeated translations, glossary file and check, speaker inference |
 | `test_consolidation.py` | One test or more per point fixed in 2.1.1:<ul><li>a string with a direct pointer and an `ADR`; Thumb look-alikes inside text;</li><li>mixed encodings; original bytes, terminator, alignment, overlap, unencodable characters;</li><li>substitutions swapped between branches of a condition or a choice;</li><li>widest branch with substitutions;</li><li>optional TSV provenance (column, side file, conflicts, plain TSV);</li><li>mixed or leftover extractions, step 00 refusal;</li><li>stale reports after an error; all-or-nothing delivery of step 15.</li></ul> |
+| `test_corrections.py` | One test or more per point fixed in 2.2.0:<ul><li>`@xNNN` as a free number, ASCII `%`;</li><li>widths with the spacing of the program and the speech window;</li><li>a string address that is also the base of a table; a word of code that looks like an address;</li><li>short labels and Shift-JIS texts accepted by hand; pointed text outside the export;</li><li>`.NAM` fields decided by structure, and refused without proof;</li><li>a compressed texture of the same size; palette index kept;</li><li>a ROM that grows past the original end.</li></ul> |
 | `test_docs_examples.py` | every `python` example of [MODULES.md](MODULES.md) runs |
 | `test_repository.py` | The publication audit, inside the public repository only, on the files git would commit:<ul><li>`.gitignore` blocks every game-file extension and the output folders;</li><li>no game files, ROMs, patches or images outside `docs/img/`;</li><li>no Japanese characters, local paths or e-mail addresses;</li><li>every relative Markdown link resolves.</li></ul>Also: empty reports with provenance. |
 
-Result of this version: 116 tests, run on Windows with Python 3.13 (101 in 2.1.1).
+Result of this version: 135 tests, run on Windows with Python 3.13 (116 in 2.1.2).
 
 - In the maintainers' working folder, 6 are skipped: the 5 publication-audit tests, which run only inside the
   repository, and the xdelta3 test.
@@ -46,10 +47,12 @@ python -X utf8 -B tools/16_ida_e_volta.py --rom="D:\dumps\mm2r.nds"          # ~
 Everything happens in memory except a temporary extraction, deleted at the end. Result in
 `saida/ida_e_volta/resultado.json`.
 
-Result of 2.1.2 on the Japanese ROM: `ok: true`, 0 failures. Rebuild with no change identical; 1,011/1,011 text files
-identical; 720 `NCPS` members; 30,953 strings pseudo-translated, 25,552 read back right and 0 wrong (see below);
-7,448 `.NAM` reference fields followed; 72 executable runs relocated, 1,438 pointers followed (3,101 s).
-The new ROM has 66,758,732 bytes: it fits the 64 MiB of the original chip (2.1.1 gave 70,072,782 bytes for the same test).
+Result of 2.2.0 on the Japanese ROM: `ok: true`, 0 failures. Rebuild with no change identical; 1,011/1,011 text files
+identical; 720 `NCPS` members; 30,996 strings pseudo-translated, 25,585 read back right and 0 wrong (see below);
+7,452 `.NAM` reference fields followed; 63 executable runs relocated, 1,230 pointers followed (3,415 s for a full run).
+The `NCPS` part comes from a full run made the same day; everything else was run again with `--quick` after a last change that does
+not touch the compressor.
+The new ROM has 66,758,732 bytes: it fits the 64 MiB of the original chip.
 
 | Part | Check | What it proves |
 |---|---|---|
@@ -62,8 +65,8 @@ The new ROM has 66,758,732 bytes: it fits the 64 MiB of the original chip (2.1.1
 
 ### Why "pseudo-translated" and "read back" give different numbers
 
-Part B pseudo-translates 30,953 strings: every text except 587 in development files, 263 script lookup keys and
-38 suspicious executable strings. They are checked in three ways, and `read_back_breakdown` in the result counts
+Part B pseudo-translates 30,996 strings: every text except 587 in development files, 263 script lookup keys and
+33 suspicious executable strings. They are checked in three ways, and `read_back_breakdown` in the result counts
 each:
 
 1. **directly at their key:** read back from the new ROM and compared, together with every untranslated text;
@@ -76,26 +79,27 @@ On the Japanese ROM (`read_back_breakdown`):
 
 | How it is checked | Strings |
 |---|---:|
-| compared directly at their key (translated and untranslated) | 25,327 |
+| compared directly at their key (translated and untranslated) | 25,360 |
 | MSG shop-window names, compared in order | 225 |
-| = "read back" | **25,552** |
-| `.NAM` strings with a known reference, checked through 7,448 reference fields | 5,727 |
+| = "read back" | **25,585** |
+| `.NAM` strings with a known reference, checked through 7,452 reference fields | 5,732 |
 | in development files, not part of the game | 562 |
 
-So 25,552 is not "30,953 minus failures": it counts a different set. Every pseudo-translated string is covered by
+So 25,585 is not "30,996 minus failures": it counts a different set. Every pseudo-translated string is covered by
 one of the rows above.
 
 The pseudo-translation keeps every code that the step 14 checks parse (choices with their parentheses and commas,
-conditions, substitutions, printf formats), and all 30,953 entries pass those checks before the build.
+conditions, substitutions, printf formats), and all 30,996 entries pass those checks before the build.
 
 ## 3. In game (by people)
 
-Not automated and not done by the maintainers' tools. For a release, at least:
+Not automated and not done by the maintainers' tools. One complete translation was played this way by its translator; what it
+showed is in [IN_GAME_LIMITS.md](IN_GAME_LIMITS.md). For a release, at least:
 
 1. title screen, new game, naming screen, first dialogues (accents, line breaks, 3-line pages);
 2. shop (item names, prices, shop window titles), equipment and item menus (name lengths);
 3. a battle (commands, battle messages with names inside, enemy names);
-4. hunter office / WANTED list, hunting guide, options menu (`@x` column codes), save and load;
+4. hunter office / WANTED list, hunting guide, options menu (`@x` codes), save and load;
 5. every screen with an edited image (step 17) and every screen with relocated executable strings;
 6. Download Play, only if the child program was translated (see [KNOWN_ISSUES.md](KNOWN_ISSUES.md)).
 

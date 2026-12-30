@@ -14,8 +14,8 @@ $_2	$_	171	171	dialogos,mensagens_sistema	xls/data/pack_data.pak/064_SYSMSG_MESS
 $WZ	$WZ	144	140	executavel,mensagens_sistema	sys/arm9.bin#0x02118CCE xls/data/pack_data.pak/064_SYSMSG_MESSAGE.NAM#c107 xls/data/pack_data.pak/064_SYSMSG_MESSAGE.NAM#c145
 $_M	$_M	128	128	dialogos	xls/npc/C19/pack_data.pak/000_C19_ETENT.MSG#B12ACCD0:p0 xls/npc/C19/pack_data.pak/000_C19_ETENT.MSG#3952FCC2:p0 xls/npc/C19/pack_data.pak/000_C19_ETENT.MSG#F3765ADD:p0
 $np	$np	119	118	dialogos,mensagens_sistema	xls/data/pack_data.pak/064_SYSMSG_MESSAGE.NAM#c4948 xls/data/pack_data.pak/064_SYSMSG_MESSAGE.NAM#c4977 xls/data/pack_data.pak/064_SYSMSG_MESSAGE.NAM#c5847
+%d	%d	115	101	executavel,scripts	sys/arm9.bin#0x02106606 sys/arm9.bin#0x0210660E sys/arm9.bin#0x02106624
 @w60	@w	113	33	dialogos	xls/npc/C16/pack_data.pak/000_C16.MSG#41A23A37:p0 xls/npc/C16/pack_data.pak/000_C16.MSG#3CD5CE72:p0 xls/npc/C16/pack_data.pak/000_C16.MSG#BB4DD2BD:p0
-%d	%d	111	97	executavel,scripts	sys/arm9.bin#0x02106606 sys/arm9.bin#0x0210660E sys/arm9.bin#0x02106624
 $WC	$WC	97	97	mensagens_sistema	xls/data/pack_data.pak/064_SYSMSG_MESSAGE.NAM#c169 xls/data/pack_data.pak/064_SYSMSG_MESSAGE.NAM#c194 xls/data/pack_data.pak/064_SYSMSG_MESSAGE.NAM#c219
 $_K	$_K	91	89	descricoes,dialogos,mensagens_sistema	xls/data/pack_data.pak/017_GUIDE_SHOUSAI.NAM#c16448 xls/data/pack_data.pak/017_GUIDE_SHOUSAI.NAM#c16999 xls/data/pack_data.pak/064_SYSMSG_MESSAGE.NAM#c254
 $?s(	$?s	88	85	dialogos	xls/npc/C01/pack_data.pak/001_C01_OUT.MSG#114DAE58:p0 xls/npc/C02/pack_data.pak/001_C02_OUT.MSG#5ECD5BF5:p0 xls/npc/C02/pack_data.pak/002_C02_WTENT.MSG#BE2BF8B8:p0

@@ -81,7 +81,8 @@ def exe_part(d, records, res, fails):
                runs_skipped_no_room=0)
     for g, cfg in sorted(groups.items()):
         files = {k: b.get(k) for k in cfg}
-        prog = Program([(k, files[k], cfg[k]) for k in cfg])
+        ends = {k: P.EXECUTAVEIS[k].get('codigo_ate') for k in cfg}
+        prog = Program([(k, files[k], cfg[k]) for k in cfg], ends)
         text_spans = {k: [(a, z) for a, z, _, _ in X.string_spans(records[k])] for k in cfg}
         changes, expect = collections.defaultdict(dict), {}
         for key in cfg:
@@ -100,12 +101,15 @@ def exe_part(d, records, res, fails):
                 codec, z = X._codec(enc)
                 alpha = ASCII if enc == 'shift_jis' else PSEUDO
                 align = 4 if all(a % 4 == 0 for a, *_ in items) else z
+                # the first string that can grow gets longer (a one-letter word cannot), the others shorter
+                lead = next((n for n, (_, _, _, r) in enumerate(items)
+                             if len(pseudo(r['texto'], rx, 1.6, alpha)) > len(r['texto'])), 0)
                 for grow in (1.6, 1.25):
-                    new = {k: pseudo(r['texto'], rx, grow if n == 0 else 0.5, alpha)
+                    new = {k: pseudo(r['texto'], rx, grow if n == lead else 0.5, alpha)
                            for n, (_, _, k, r) in enumerate(items)}
-                    first = items[0]
+                    first = items[lead]
                     if len(new[first[2]].encode(codec)) <= len(first[3]['texto'].encode(codec)):
-                        continue                    # the first string must really grow
+                        continue                    # that string must really grow
                     pos = start
                     for a, _, k, _ in items:
                         pos += -pos % align
@@ -123,7 +127,7 @@ def exe_part(d, records, res, fails):
         if not changes:
             continue
         try:
-            new_files, rep, n_ptr = X.repack_program(files, cfg, records, dict(changes), allow=True)
+            new_files, rep, n_ptr = X.repack_program(files, cfg, records, dict(changes), allow=True, code_end=ends)
         except X.RepackError as e:
             fails.append(f'exe repack {g}: {e}')
             continue
